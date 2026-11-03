@@ -7,6 +7,7 @@
 -D js-es=6
 -D no-traces
 -D sim
+-D botdebug
 --dce full
 -main ai.MainAi
 --js dest/ai.js

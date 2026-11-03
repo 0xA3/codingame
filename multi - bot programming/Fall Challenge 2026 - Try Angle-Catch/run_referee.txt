@@ -1,1 +1,21 @@
-java -jar cgarena/referee.jar -p1 "node dest/ai_local.js" -p2 "node dest/aiWait_local.js" -s -seed 1
+Local matches use the official referee built from https://github.com/eulerscheZahl/TryAngle-Catch
+(see cgarena/referee.jar).
+
+1. compile the bot:
+
+   haxe ai_bench.hxml        (no debug output, for matches and submissions -> dest/ai_bench.js)
+   haxe ai.hxml              (with -D botdebug, stderr trace -> dest/ai.js)
+
+2. play a series of local games (league 1 = Bronze rules, 2 = Silver rules):
+
+   cd cgarena
+   python run_matches.py --bot0 "node shim.js ../dest/ai_bench.js" --bot1 "python boss_level2.py" --seeds 1-40 --league 2 --jobs 6
+
+3. a single game with the bot's stderr trace (ai.hxml build, cgarena/run_bot.bat redirects stderr):
+
+   cd cgarena
+   java --add-opens java.base/java.lang=ALL-UNNAMED -jar referee.jar 5 2 ".\run_bot.bat" "python boss_level2.py"
+   type bot_stderr.log
+
+Note: the referee CLI is `<seed> <league> <cmd0> <cmd1>` (local.LocalMatch in the jar),
+not the brutaltester -p1/-p2 layout used by older games.
