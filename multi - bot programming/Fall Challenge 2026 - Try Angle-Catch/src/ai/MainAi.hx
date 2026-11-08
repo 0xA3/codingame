@@ -74,6 +74,7 @@ class MainAi {
 			for( i in 0...linkableCount ) readline();
 
 			final board = new Board( nodes, triangles );
+			TimeBudget.start( 200 );
 			final output = ai.process( board, scores );
 
 			#if botdebug

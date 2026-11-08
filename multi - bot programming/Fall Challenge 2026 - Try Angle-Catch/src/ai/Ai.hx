@@ -563,6 +563,7 @@ class Ai {
 		final available = owned.copy();
 		final top = boardSim.top;
 		for( k in 0...budget ) {
+			if( TimeBudget.expired()) break;
 			var bestT = -1;
 			var bestCorner = -1;
 			var bestUtility = -1e9;

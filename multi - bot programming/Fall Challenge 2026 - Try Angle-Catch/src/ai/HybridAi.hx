@@ -39,6 +39,7 @@ class HybridAi {
 		final searcher = new MoveSearch( baselineSim, moves );
 		final baselineValue = searcher.evaluate( baselineSim );
 
+		if( TimeBudget.expired()) return baseline;
 		final improved = searcher.optimize();
 		var improvedSim = sim.clone();
 		for( move in improved ) improvedSim.applyMove( 0, move.from, move.next, move.amount );

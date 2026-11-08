@@ -3,3 +3,4 @@
 41623218	2026-11-03	Silver: rank 807/939 overall, league 318/346	6.45
 41667392	2026-11-08	Silver: rank 744/1000 overall, league 197/347 (hybrid + anti-stack spawn)	15.22
 41667612	2026-11-08	Silver: rank 744/1004 overall, league 196/347 (completable extra target)	15.18
+41668388	2026-11-08	Silver: rank ~755/1011 overall, league ~205/350 at 96% (same bot + 200ms turn guard, no lost timeouts)	14.92
