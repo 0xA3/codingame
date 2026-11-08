@@ -13,3 +13,9 @@
 Experiment note: coverage inside the opponent-modelled rollout (-D coverage_rollout, ai_rollout_coverage.hxml)
 was implemented but rejected: 7-13 local vs the submitted rollout build; not submitted. Default ai_hybrid.hxml
 builds the proven variant.
+
+Experiment: whole-turn plan comparison using the coverage-aware opponent-modelled rollout
+(-D plan_rollout, ai_plan_rollout.hxml). Baseline vs MoveSearch movement plans and every
+spawn-count prefix are simulated and scored. Result: 9-11 then 10-10 when movement variants are
+compared; 7-13 when isolating spawn-prefix decisions locally. Not submitted. Default ai_hybrid.hxml
+was verified to reproduce the saved best build's scores exactly.

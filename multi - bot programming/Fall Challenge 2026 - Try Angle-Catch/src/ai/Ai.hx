@@ -77,6 +77,7 @@ class Ai {
 
 	var units:Array<MyUnit> = [];
 	var turn = 0;
+	var rolloutCoverageEnabled = false;
 	final blockedTriangles:Map<Int,Int> = [];
 
 	public function new() {}
@@ -422,6 +423,13 @@ class Ai {
 			+ ATTACK_W_NODE * ( sim.countOwnedNodes( 0 ) - sim.countOwnedNodes( 1 ));
 	}
 
+	public function evaluateWithRollout( sim:Sim, coverage:Bool ):Float {
+		rolloutCoverageEnabled = coverage;
+		final value = attackValue( sim ) + rolloutValue( sim, POST_ATTACK_DEPTH );
+		rolloutCoverageEnabled = false;
+		return value;
+	}
+
 	function syncBoard( board:Board, sim:Sim ) {
 		for( node in board.nodes ) {
 			node.my = sim.units[0][node.id];
@@ -468,7 +476,7 @@ class Ai {
 			}
 		}
 
-		if( ROLLOUT_COVERAGE && player == 0 ) applyRolloutCoverage( sim, player );
+		if(( ROLLOUT_COVERAGE || rolloutCoverageEnabled ) && player == 0 ) applyRolloutCoverage( sim, player );
 
 		var spawned = 0;
 		for( t in 0...sim.owner.length ) {
