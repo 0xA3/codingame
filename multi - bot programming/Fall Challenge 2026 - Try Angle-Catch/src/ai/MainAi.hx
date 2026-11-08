@@ -24,7 +24,15 @@ class MainAi {
 
 		var turn = 0;
 		var startTime = 0.0;
+		#if greedy
 		final ai = new Ai();
+		#elseif search
+		final ai = new SearchAi();
+		#elseif rush
+		final ai = new RushAi();
+		#else
+		final ai = new HybridAi();
+		#end
 
 		// game loop
 		while( true ) {

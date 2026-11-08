@@ -124,8 +124,13 @@ class Sim {
 		return true;
 	}
 
-	public function applySpawn( player:Int, triangle:Int, corner:Int ):Bool {
-		if( owner[triangle] != player ) return false;
+	/**
+	 * prevalidated=true is used for multiple commands in the same turn: the
+	 * referee validates every spawn before applying any of them, so the same
+	 * owned triangle can be used more than once.
+	 */
+	public function applySpawn( player:Int, triangle:Int, corner:Int, ?prevalidated:Bool = false ):Bool {
+		if( !prevalidated && owner[triangle] != player ) return false;
 		final corners = top.tris[triangle];
 		if( corners[0] != corner && corners[1] != corner && corners[2] != corner ) return false;
 		units[player][corner]++;

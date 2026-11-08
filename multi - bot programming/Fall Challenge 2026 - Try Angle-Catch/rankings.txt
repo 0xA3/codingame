@@ -1,3 +1,5 @@
-Bot		Date		Position Score
-41622345	2026-11-03	Bronze: promoted (rank 10/69, boss rank 12) / Silver 4.99 rank 381	4.99
-41623218	2026-11-03	Silver: submitted, ranking in progress	?
+﻿Bot	Date	Result	Score
+41622345	2026-11-03	Bronze: promoted (league rank 10/69, boss 12); Silver: rank 381/395	4.99
+41623218	2026-11-03	Silver: rank 807/939 overall, league 318/346	6.45
+41667392	2026-11-08	Silver: rank 744/1000 overall, league 197/347 (hybrid + anti-stack spawn)	15.22
+41667612	2026-11-08	Silver: rank 744/1004 overall, league 196/347 (completable extra target)	15.18

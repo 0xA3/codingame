@@ -1,0 +1,13 @@
+-lib compiletime
+-lib xa3.format
+-cp ../../codingame_extension/
+-cp src
+-D analyzer-optimize
+-D message-reporting=pretty
+-D js-es=6
+-D no-traces
+-D sim
+-D greedy
+--dce full
+-main ai.MainAi
+--js dest/ai_greedy.js

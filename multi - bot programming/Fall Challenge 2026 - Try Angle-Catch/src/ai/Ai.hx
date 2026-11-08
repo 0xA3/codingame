@@ -22,6 +22,7 @@ class MyUnit {
 	public var node:Int;
 	public var target:Int = -1;
 	public var triangle:Int = -1;
+	public var wait:Int = 0;
 
 	public function new( node:Int ) {
 		this.node = node;
@@ -58,16 +59,24 @@ class Ai {
 
 	/** attacks are implemented but disabled: they cost far more than they gain for this bot */
 	static inline final USE_ATTACK = false;
+	static inline final MAX_SPAWNS = 4;
+	static inline final EXTRA_TARGETS = 1;
+	static inline final EXTRA_MIN_UNITS = 8;
+	static inline final RETREAT = true;
 	static inline final ATTACK_THRESHOLD = 10.0;
 	static inline final SPREAD_LEFTOVERS = false;
 
 	var units:Array<MyUnit> = [];
+	var turn = 0;
+	final blockedTriangles:Map<Int,Int> = [];
 
 	public function new() {}
 
 	public function process( board:Board, scores:Array<Int> ):String {
+		turn++;
 		reconcile( board );
 		dropInvalidTargets( board );
+		releaseStalledUnits( board );
 		assignTargets( board );
 
 		final commands:Array<String> = [];
@@ -75,9 +84,13 @@ class Ai {
 			final attacks = findAttacks( board );
 			for( attack in attacks ) commands.push( attack );
 		}
+		if( RETREAT ) retreatUnits( board );
+
 		final counts:Map<String,Int> = [];
 		final order:Array<String> = [];
 
+		// simulate the planned moves before placing spawns
+		final sim = Sim.fromBoard( board );
 		for( unit in units ) {
 			if( unit.target < 0 || unit.target == unit.node ) continue;
 			final next = board.nextStep( board.nodes[unit.node], board.nodes[unit.target] );
@@ -89,17 +102,24 @@ class Ai {
 			}
 			counts[key]++;
 			unit.node = next.id;
+			sim.applyMove( 0, Std.parseInt( key.split( "_" )[0] ), next.id, 1 );
 		}
 		for( key in order ) {
 			final parts = key.split( "_" );
 			commands.push( 'MOVE ${parts[0]} ${parts[1]} ${counts[key]}' );
 		}
 
-		final spawns = findSpawns( board );
+		final spawns = findSpawns( sim );
 		for( spawn in spawns ) commands.push( spawn );
 
 		#if botdebug
 		printErr( 'units ${units.join( " " )}  spawns $spawns  tri ${countTriangles( board, 0 )}:${countTriangles( board, 1 )}' );
+		final mine = [for( n in board.nodes ) if( n.my > 0 ) '${n.id}:${n.my}/${n.opp}'];
+		printErr( 'mine ' + mine.join( " " ));
+		final opp = [for( n in board.nodes ) if( n.opp > 0 ) '${n.id}:${n.my}/${n.opp}'];
+		printErr( 'opp ' + opp.join( " " ));
+		final tris = [for( triangle in board.triangles ) '${triangle.a.id},${triangle.b.id},${triangle.c.id}:${triangle.owner}:${triangle.meCanCapture ? 1 : 0}'];
+		printErr( 'tris ' + tris.join( " " ));
 		#end
 
 		if( commands.length == 0 ) return "WAIT";
@@ -132,6 +152,61 @@ class Ai {
 			final have = now.exists( node.id ) ? now[node.id] : 0;
 			for( i in have...node.my ) units.push( new MyUnit( node.id ));
 		}
+	}
+
+	/** pull units out of houses that are about to be wiped by a surround */
+	function retreatUnits( board:Board ) {
+		for( unit in units ) {
+			final here = board.nodes[unit.node];
+			if( !isDeathTrap( board, here )) continue;
+			var best:Node = null;
+			var bestScore = -1e9;
+			for( neighbor in here.neighbors ) {
+				if( isDeathTrap( board, neighbor )) continue;
+				final score = neighbor.my * 5.0 - neighbor.opp * 4.0;
+				if( score > bestScore ) {
+					bestScore = score;
+					best = neighbor;
+				}
+			}
+			if( best != null ) {
+				unit.target = best.id;
+				unit.triangle = -1;
+			}
+		}
+	}
+
+	/** units that reached their house but the triangle never completed must be freed */
+	function releaseStalledUnits( board:Board ) {
+		for( unit in units ) {
+			if( unit.target < 0 ) {
+				unit.wait = 0;
+				continue;
+			}
+			if( unit.target != unit.node ) {
+				unit.wait = 0;
+				continue;
+			}
+			unit.wait++;
+			if( unit.wait < 1 ) continue;
+			if( unit.triangle >= 0 ) {
+				final t = board.triangles[unit.triangle];
+				if( t.owner == 0 ) continue;
+				blockedTriangles.set( unit.triangle, turn + 2 );
+			}
+			unit.target = -1;
+			unit.triangle = -1;
+			unit.wait = 0;
+		}
+	}
+
+	function isBlocked( triangleId:Int ):Bool {
+		if( !blockedTriangles.exists( triangleId )) return false;
+		if( blockedTriangles[triangleId] < turn ) {
+			blockedTriangles.remove( triangleId );
+			return false;
+		}
+		return true;
 	}
 
 	function dropInvalidTargets( board:Board ) {
@@ -167,9 +242,10 @@ class Ai {
 		for( triangle in board.triangles ) {
 			if( triangle.owner == 0 ) continue;
 			if( !triangle.meCanCapture ) continue;
+			if( isBlocked( triangle.id )) continue;
 			final demands = demandsFor( board, triangle );
 			if( demands == null || demands.length == 0 ) continue;
-			final match = matchUnits( board, idle, demands );
+			final match = matchUnits( board, idle, demands, triangle );
 			if( match.pairs.length == 0 ) continue;
 
 			var ownedCorners = 0;
@@ -195,6 +271,47 @@ class Ai {
 		for( pair in bestPairs ) {
 			pair.unit.target = pair.node;
 			pair.unit.triangle = bestTriangle;
+		}
+
+		// with a large army, push the units that are not needed at the main target
+		// towards the next completable triangles as well
+		if( EXTRA_TARGETS > 0 && board.myTotalUnits() >= EXTRA_MIN_UNITS ) {
+			final used = new Map<MyUnit,Bool>();
+			for( pair in bestPairs ) used.set( pair.unit, true );
+			var remaining = [for( unit in idle ) if( !used.exists( unit )) unit];
+			for( round in 0...EXTRA_TARGETS ) {
+				if( remaining.length == 0 ) break;
+				var bestScore2 = 1e9;
+				var bestPairs2:Array<Assigned> = null;
+				var bestT2 = -1;
+				for( triangle in board.triangles ) {
+					if( triangle.owner == 0 || !triangle.meCanCapture || triangle.id == bestTriangle ) continue;
+					if( isBlocked( triangle.id )) continue;
+					final demands = demandsFor( board, triangle );
+					if( demands == null || demands.length == 0 ) continue;
+					final match = matchUnits( board, remaining, demands, triangle );
+					if( match.pairs.length == 0 || match.unmet > 0 ) continue;
+					var ownedCorners = 0;
+					for( corner in triangle.corners()) if( board.ownerOf( corner ) == 0 ) ownedCorners++;
+					var score = -40.0 * ownedCorners + match.turns * 12.0;
+					if( triangle.owner == 1 ) score -= 15;
+					if( score < bestScore2 ) {
+						bestScore2 = score;
+						bestPairs2 = match.pairs;
+						bestT2 = triangle.id;
+					}
+				}
+				if( bestT2 < 0 ) break;
+				for( pair in bestPairs2 ) {
+					pair.unit.target = pair.node;
+					pair.unit.triangle = bestT2;
+					used.set( pair.unit, true );
+				}
+				#if botdebug
+				printErr( 'extra target $bestT2 pairs ${[for( p in bestPairs2 ) '${p.unit.node}->${p.node}'].join( "," )}' );
+				#end
+				remaining = [for( unit in remaining ) if( !used.exists( unit )) unit];
+			}
 		}
 
 		if( SPREAD_LEFTOVERS ) {
@@ -369,7 +486,7 @@ class Ai {
 		}
 	}
 
-	function matchUnits( board:Board, idle:Array<MyUnit>, demands:Array<Demand> ):MatchResult {
+	function matchUnits( board:Board, idle:Array<MyUnit>, demands:Array<Demand>, triangle:Triangle ):MatchResult {
 		final used:Map<MyUnit,Bool> = [];
 		final pairs:Array<Assigned> = [];
 		var turns = 0;
@@ -379,12 +496,19 @@ class Ai {
 		sorted.sort(( a, b ) -> b.amount - a.amount );
 
 		for( demand in sorted ) {
+			// a house whose every neighbour is opponent-majority kills all our units
+			// there, no matter how many arrive: only flip those neighbours instead
+			if( isDeathTrap( board, board.nodes[demand.node] )) {
+				unmet += demand.amount;
+				continue;
+			}
 			for( k in 0...demand.amount ) {
 				var bestUnit:MyUnit = null;
 				var bestDist = 9999;
 				for( unit in idle ) {
 					if( used.exists( unit )) continue;
 					if( unit.node == demand.node ) continue;
+					if( triangle.hasNode( board.nodes[unit.node] ) && board.ownerOf( board.nodes[unit.node] ) == 0 ) continue;
 					final d = board.dist[unit.node][demand.node];
 					if( d <= 0 ) continue;
 					if( d < bestDist ) {
@@ -404,65 +528,79 @@ class Ai {
 		return new MatchResult( pairs, turns, unmet );
 	}
 
-	function findSpawns( board:Board ):Array<String> {
+	function isDeathTrap( board:Board, node:Node ):Bool {
+		if( node.neighbors.length == 0 ) return false;
+		for( neighbor in node.neighbors ) {
+			if( !( neighbor.opp > neighbor.my )) return false;
+		}
+		return true;
+	}
+
+	function isDeathTrapSim( sim:Sim, node:Int ):Bool {
+		final neighbors = sim.top.neighbors[node];
+		if( neighbors.length == 0 ) return false;
+		for( neighbor in neighbors ) {
+			if( !( sim.units[1][neighbor] > sim.units[0][neighbor] )) return false;
+		}
+		return true;
+	}
+
+	function findSpawns( boardSim:Sim ):Array<String> {
 		final owned = [];
-		for( t in board.triangles ) if( t.owner == 0 ) owned.push( t );
+		for( t in 0...boardSim.owner.length ) if( boardSim.owner[t] == 0 ) owned.push( t );
 		if( owned.length == 0 ) return [];
 
-		final myUnits = board.myTotalUnits();
-		final oppUnits = board.oppTotalUnits();
+		final myUnits = boardSim.countUnits( 0 );
+		final oppUnits = boardSim.countUnits( 1 );
 
-		var budget = oppUnits + 8 - myUnits;
+		var budget = oppUnits + 4 - myUnits;
 		if( budget < 1 && owned.length > 3 ) budget = 1;
 		if( myUnits >= 45 ) budget = 0;
+		if( budget > MAX_SPAWNS ) budget = MAX_SPAWNS;
 		if( budget <= 0 ) return [];
-		if( budget > owned.length ) budget = owned.length;
-
-		// value of a node: corners of uncaptured triangles it contributes to
-		final bonus:Map<Int,Int> = [];
-		for( corner in board.nodes ) {
-			final owned = board.ownerOf( corner ) == 0;
-			if( owned ) continue;
-			var complete = 0;
-			for( triangle in board.triangles ) {
-				if( triangle.owner == 0 ) continue;
-				if( !triangle.hasNode( corner )) continue;
-				var othersOwned = true;
-				for( other in triangle.corners()) {
-					if( other == corner ) continue;
-					if( board.ownerOf( other ) != 0 ) othersOwned = false;
-				}
-				if( othersOwned ) complete++;
-			}
-			if( complete > 0 ) bonus.set( corner.id, complete );
-		}
 
 		final spawns:Array<String> = [];
-		final available = [for( t in owned ) t];
+		final available = owned.copy();
+		final top = boardSim.top;
 		for( k in 0...budget ) {
-			var bestTri:Triangle = null;
-			var bestCorner:Node = null;
-			var bestScore = -1e9;
-			for( triangle in available ) {
-				for( corner in triangle.corners()) {
-					var score = 0.0;
-					if( bonus.exists( corner.id )) score += bonus[corner.id] * 40.0;
-					score -= corner.my * 4.0;
-					if( score > bestScore ) {
-						bestScore = score;
-						bestTri = triangle;
+			var bestT = -1;
+			var bestCorner = -1;
+			var bestUtility = -1e9;
+			for( t in available ) {
+				for( corner in top.tris[t] ) {
+					if( isDeathTrapSim( boardSim, corner )) continue;
+					final candidate = boardSim.clone();
+					candidate.applySpawn( 0, t, corner, true );
+					final beforeOpp = boardSim.countOwned( 1 );
+					candidate.resolve();
+					var utility = 120.0 * ( candidate.countOwned( 0 ) - boardSim.countOwned( 0 ));
+					utility += 30.0 * ( candidate.countOwnedNodes( 0 ) - boardSim.countOwnedNodes( 0 ));
+					utility -= 20.0 * ( candidate.countOwned( 1 ) - beforeOpp );
+					var supportMine = 0;
+					var supportOpp = 0;
+					for( neighbor in top.neighbors[corner] ) {
+						if( boardSim.units[0][neighbor] >= boardSim.units[1][neighbor] ) supportMine++;
+						else supportOpp++;
+					}
+					utility += 90.0 * supportMine - 110.0 * supportOpp - 1000.0 * boardSim.units[0][corner];
+					if( utility > bestUtility ) {
+						bestUtility = utility;
+						bestT = t;
 						bestCorner = corner;
 					}
 				}
 			}
-			if( bestTri == null ) break;
-			final others = [for( corner in bestTri.corners()) if( corner != bestCorner ) corner];
-			spawns.push( 'SPAWN ${bestCorner.id} ${others[0].id} ${others[1].id}' );
-			available.remove( bestTri );
+			if( bestT < 0 ) break;
+			boardSim.applySpawn( 0, bestT, bestCorner, true );
+			final corners = top.tris[bestT];
+			final others = [for( c in corners ) if( c != bestCorner ) c];
+			spawns.push( 'SPAWN $bestCorner ${others[0]} ${others[1]}' );
+			// keep the triangle available: every command is validated before any is applied,
+			// so one owned triangle can be used for several spawns in the same turn
+
 		}
 		return spawns;
 	}
-
 	public static function countTriangles( board:Board, owner:Int ):Int {
 		var count = 0;
 		for( triangle in board.triangles ) if( triangle.owner == owner ) count++;

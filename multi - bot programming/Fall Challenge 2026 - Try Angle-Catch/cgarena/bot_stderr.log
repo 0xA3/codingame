@@ -1,546 +1,734 @@
-2026-11-03 14:07:26
-target tri 13 score -56 pairs 20->9
-units u9->9(t13) u22->-1(t-1) u39->-1(t-1)  spawns []  tri 0:0
-turn 1 3ms score 0:0 units 3:3 tris 0/22 -> MOVE 20 9 1
-target tri 13 score -56 pairs 39->20
-units u9->9(t13) u22->-1(t-1) u20->20(t13)  spawns []  tri 0:0
-turn 2 23ms score 0:0 units 3:3 tris 0/22 -> MOVE 39 20 1
-target tri 12 score -32 pairs 22->29
-units u9->-1(t-1) u20->-1(t-1) u34->29(t12)  spawns [SPAWN 39 9 20]  tri 1:1
-turn 3 20ms score 1:1 units 3:3 tris 1/22 -> MOVE 22 34 1;SPAWN 39 9 20
-target tri 12 score -56 pairs 9->29
-units u29->29(t12) u20->-1(t-1) u20->29(t12) u39->-1(t-1)  spawns []  tri 0:1
-turn 4 21ms score 1:2 units 4:4 tris 0/22 -> MOVE 9 29 1;MOVE 34 20 1
-target tri 5 score -56 pairs 20->1
-units u1->1(t5) u29->29(t12) u29->29(t12) u39->-1(t-1)  spawns []  tri 0:1
-turn 5 17ms score 1:3 units 4:5 tris 0/22 -> MOVE 20 1 1;MOVE 20 29 1
-target tri 5 score -56 pairs 39->20
-units u1->1(t5) u29->29(t12) u29->29(t12) u20->20(t5)  spawns []  tri 0:1
-turn 6 16ms score 1:4 units 4:6 tris 0/22 -> MOVE 39 20 1
-units u1->-1(t-1) u20->-1(t-1) u29->29(t12) u29->29(t12)  spawns [SPAWN 1 20 29]  tri 1:2
-turn 7 15ms score 2:6 units 4:7 tris 1/22 -> SPAWN 1 20 29
-target tri 4 score -56 pairs 1->14
-units u14->14(t4) u20->-1(t-1) u29->29(t12) u29->29(t12) u1->-1(t-1)  spawns []  tri 0:3
-turn 8 18ms score 2:9 units 5:8 tris 0/22 -> MOVE 1 14 1
-target tri 12 score -56 pairs 20->9
-units u1->-1(t-1) u14->-1(t-1) u9->9(t12) u29->29(t12) u29->29(t12)  spawns [SPAWN 1 14 29]  tri 1:4
-turn 9 16ms score 3:13 units 5:9 tris 1/22 -> MOVE 20 9 1;SPAWN 1 14 29
-target tri 12 score -56 pairs 1->20
-units u20->20(t12) u9->9(t12) u14->-1(t-1) u29->29(t12) u29->29(t12) u1->-1(t-1)  spawns []  tri 0:4
-turn 10 16ms score 3:17 units 6:10 tris 0/22 -> MOVE 1 20 1
-target tri 3 score -10 pairs 1->3,14->25
-units u3->3(t3) u9->-1(t-1) u1->25(t3) u20->-1(t-1) u29->-1(t-1) u29->-1(t-1)  spawns [SPAWN 9 20 29]  tri 1:3
-turn 11 18ms score 4:20 units 6:11 tris 1/22 -> MOVE 1 3 1;MOVE 14 1 1;SPAWN 9 20 29
-target tri 3 score -44 pairs 20->25
-units u25->25(t3) u3->3(t3) u9->-1(t-1) u1->25(t3) u29->-1(t-1) u29->-1(t-1) u9->-1(t-1)  spawns []  tri 0:4
-turn 12 17ms score 4:24 units 7:12 tris 0/22 -> MOVE 1 25 1;MOVE 20 1 1
-target tri 9 score -32 pairs 29->4
-units u1->-1(t-1) u3->-1(t-1) u9->-1(t-1) u9->-1(t-1) u25->-1(t-1) u1->4(t9) u29->-1(t-1)  spawns [SPAWN 1 3 25]  tri 1:3
-turn 13 18ms score 5:27 units 7:13 tris 1/22 -> MOVE 29 1 1;SPAWN 1 3 25
-target tri 9 score -56 pairs 3->4
-units u1->-1(t-1) u3->4(t9) u4->4(t9) u9->-1(t-1) u9->-1(t-1) u25->-1(t-1) u29->-1(t-1) u1->-1(t-1)  spawns []  tri 0:3
-turn 14 15ms score 5:30 units 8:14 tris 0/22 -> MOVE 1 3 1;MOVE 3 4 1
-target tri 8 score -44 pairs 1->10
-units u3->10(t8) u1->-1(t-1) u3->-1(t-1) u4->-1(t-1) u9->-1(t-1) u9->-1(t-1) u25->-1(t-1) u29->-1(t-1)  spawns [SPAWN 3 4 25]  tri 1:2
-turn 15 15ms score 6:32 units 8:15 tris 1/22 -> MOVE 1 3 1;SPAWN 3 4 25
-target tri 8 score -56 pairs 3->10
-units u1->-1(t-1) u10->10(t8) u10->10(t8) u4->-1(t-1) u9->-1(t-1) u9->-1(t-1) u25->-1(t-1) u29->-1(t-1) u3->-1(t-1)  spawns []  tri 0:1
-turn 16 13ms score 6:33 units 9:16 tris 0/22 -> MOVE 3 10 2
-target tri 21 score -10 pairs 25->34,1->44
-units u20->44(t21) u3->-1(t-1) u4->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u34->34(t21) u29->-1(t-1)  spawns [SPAWN 3 4 10]  tri 1:1
-turn 17 15ms score 7:34 units 9:17 tris 1/22 -> MOVE 1 20 1;MOVE 25 34 1;SPAWN 3 4 10
-target tri 16 score -44 pairs 3->44
-units u25->44(t16) u4->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u44->44(t21) u29->-1(t-1) u34->34(t21) u3->-1(t-1)  spawns []  tri 0:0
-turn 18 9ms score 7:34 units 10:18 tris 0/22 -> MOVE 3 25 1;MOVE 20 44 1
-target tri 16 score -56 pairs 9->20
-units u3->-1(t-1) u4->-1(t-1) u20->20(t16) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u44->44(t16) u29->-1(t-1) u34->-1(t-1) u44->-1(t-1)  spawns [SPAWN 25 34 44]  tri 1:1
-turn 19 12ms score 8:35 units 10:18 tris 1/22 -> MOVE 9 20 1;MOVE 25 44 1;SPAWN 25 34 44
-target tri 16 score -56 pairs 9->20
-units u3->-1(t-1) u4->-1(t-1) u20->20(t16) u10->-1(t-1) u10->-1(t-1) u20->20(t16) u29->-1(t-1) u34->-1(t-1) u44->44(t16) u44->-1(t-1) u25->-1(t-1)  spawns []  tri 0:0
-turn 20 12ms score 8:35 units 11:19 tris 0/22 -> MOVE 9 20 1
-target tri 18 score -10 pairs 4->22,3->37
-units u4->37(t18) u37->22(t18) u10->-1(t-1) u10->-1(t-1) u20->-1(t-1) u20->-1(t-1) u25->-1(t-1) u29->-1(t-1) u34->-1(t-1) u44->-1(t-1) u44->-1(t-1)  spawns [SPAWN 34 20 44]  tri 1:0
-turn 21 14ms score 9:35 units 11:19 tris 1/22 -> MOVE 3 4 1;MOVE 4 37 1;SPAWN 34 20 44
-target tri 4 score 24 pairs 20->1,20->1,29->14,25->14,44->29,44->29
-units u4->-1(t-1) u10->-1(t-1) u10->-1(t-1) u1->1(t4) u1->1(t4) u1->14(t4) u14->14(t4) u34->-1(t-1) u37->-1(t-1) u20->29(t4) u20->29(t4) u34->-1(t-1)  spawns [SPAWN 22 34 37]  tri 1:0
-turn 22 17ms score 10:35 units 12:19 tris 1/22 -> MOVE 20 1 2;MOVE 25 1 1;MOVE 29 14 1;MOVE 44 20 2;SPAWN 22 34 37
-target tri 4 score -32 pairs 34->29,34->29,4->29
-units u1->1(t4) u1->1(t4) u14->14(t4) u3->29(t4) u10->-1(t-1) u10->-1(t-1) u14->14(t4) u29->29(t4) u29->29(t4) u20->29(t4) u20->29(t4) u37->-1(t-1) u22->-1(t-1)  spawns []  tri 0:0
-turn 23 15ms score 10:35 units 13:19 tris 0/22 -> MOVE 1 14 1;MOVE 4 3 1;MOVE 20 29 2;MOVE 34 20 2
-target tri 14 score -10 pairs 3->27,10->31
-units u1->-1(t-1) u1->-1(t-1) u31->27(t14) u3->31(t14) u10->-1(t-1) u14->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u29->-1(t-1) u29->-1(t-1) u37->-1(t-1)  spawns [SPAWN 1 14 29]  tri 1:0
-turn 24 14ms score 11:35 units 13:19 tris 1/22 -> MOVE 3 31 1;MOVE 10 3 1;SPAWN 1 14 29
-target tri 14 score -56 pairs 14->27
-units u1->-1(t-1) u1->-1(t-1) u31->31(t14) u10->-1(t-1) u27->27(t14) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u29->-1(t-1) u29->-1(t-1) u27->27(t14) u37->-1(t-1) u1->-1(t-1)  spawns []  tri 0:0
-turn 25 17ms score 11:35 units 14:19 tris 0/22 -> MOVE 3 31 1;MOVE 14 27 1;MOVE 31 27 1
-target tri 14 score -56 pairs 1->14
-units u14->14(t14) u1->-1(t-1) u1->-1(t-1) u10->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u27->27(t14) u27->27(t14) u29->-1(t-1) u29->-1(t-1) u31->31(t14) u37->-1(t-1)  spawns []  tri 0:1
-turn 26 11ms score 11:36 units 14:19 tris 0/22 -> MOVE 1 14 1
-target tri 14 score -22 pairs 1->14,14->31
-units u14->14(t14) u1->-1(t-1) u10->-1(t-1) u14->14(t14) u31->31(t14) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u27->27(t14) u27->27(t14) u29->-1(t-1) u29->-1(t-1) u31->31(t14) u37->-1(t-1)  spawns []  tri 0:1
-turn 27 12ms score 11:37 units 14:20 tris 0/22 -> MOVE 1 14 1;MOVE 14 31 1
-target tri 14 score -44 pairs 1->27
-units u14->27(t14) u10->-1(t-1) u14->14(t14) u14->14(t14) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u27->27(t14) u27->27(t14) u29->-1(t-1) u29->-1(t-1) u31->31(t14) u31->31(t14) u37->-1(t-1)  spawns []  tri 0:0
-turn 28 13ms score 11:37 units 14:21 tris 0/22 -> MOVE 1 14 1
-target tri 3 score 24 pairs 20->1,20->1,10->3,29->3,22->25
-units u3->3(t3) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u1->1(t3) u1->1(t3) u34->25(t3) u27->-1(t-1) u27->-1(t-1) u1->3(t3) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u37->-1(t-1)  spawns [SPAWN 27 14 31]  tri 1:0
-turn 29 15ms score 12:37 units 14:21 tris 1/22 -> MOVE 10 3 1;MOVE 20 1 2;MOVE 22 34 1;MOVE 29 1 1;SPAWN 27 14 31
-target tri 3 score -44 pairs 14->25
-units u1->1(t3) u1->1(t3) u3->3(t3) u3->3(t3) u1->25(t3) u14->-1(t-1) u14->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u25->25(t3) u37->-1(t-1) u27->-1(t-1)  spawns []  tri 0:1
-turn 30 14ms score 12:38 units 15:21 tris 0/22 -> MOVE 1 3 1;MOVE 14 1 1;MOVE 34 25 1
-target tri 9 score -56 pairs 37->4
-units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u3->-1(t-1) u3->-1(t-1) u14->-1(t-1) u14->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u4->4(t9)  spawns [SPAWN 25 1 3]  tri 1:0
-turn 31 14ms score 13:38 units 15:22 tris 1/22 -> MOVE 37 4 1;SPAWN 25 1 3
-target tri 21 score -10 pairs 1->34,1->44
-units u20->34(t21) u20->44(t21) u1->-1(t-1) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u14->-1(t-1) u14->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u25->-1(t-1)  spawns [SPAWN 4 3 25]  tri 1:0
-turn 32 16ms score 14:38 units 16:22 tris 1/22 -> MOVE 1 20 2;SPAWN 4 3 25
-target tri 16 score -22 pairs 25->34,25->44
-units u1->-1(t-1) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u14->-1(t-1) u14->-1(t-1) u34->34(t21) u44->44(t21) u34->34(t16) u44->44(t16) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u4->-1(t-1)  spawns []  tri 0:2
-turn 33 20ms score 14:40 units 17:22 tris 0/22 -> MOVE 20 34 1;MOVE 20 44 1;MOVE 25 34 1;MOVE 25 44 1
-target tri 16 score -56 pairs 1->20
-units u20->20(t16) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u4->-1(t-1) u14->-1(t-1) u14->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u34->34(t21) u34->34(t16) u44->44(t21) u44->44(t16)  spawns []  tri 0:3
-turn 34 18ms score 14:43 units 17:23 tris 0/22 -> MOVE 1 20 1
-target tri 21 score -56 pairs 3->25
-units u25->25(t21) u3->-1(t-1) u4->-1(t-1) u4->-1(t-1) u14->-1(t-1) u14->-1(t-1) u20->20(t16) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u34->34(t21) u34->34(t16) u44->44(t21) u44->44(t16)  spawns []  tri 0:3
-turn 35 19ms score 14:46 units 17:24 tris 0/22 -> MOVE 3 25 1
-target tri 21 score -56 pairs 3->25,4->25
-units u25->25(t21) u25->25(t21) u4->-1(t-1) u14->-1(t-1) u14->-1(t-1) u20->-1(t-1) u25->25(t21) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u34->34(t21) u34->-1(t-1) u44->44(t21) u44->-1(t-1)  spawns [SPAWN 20 34 44]  tri 1:2
-turn 36 21ms score 15:48 units 17:25 tris 1/22 -> MOVE 3 25 1;MOVE 4 25 1;SPAWN 20 34 44
-target tri 13 score -22 pairs 20->9,20->39
-units u4->-1(t-1) u14->-1(t-1) u14->-1(t-1) u9->9(t13) u25->-1(t-1) u25->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u34->-1(t-1) u34->-1(t-1) u44->-1(t-1) u44->-1(t-1) u39->39(t13)  spawns [SPAWN 34 25 44]  tri 1:1
-turn 37 21ms score 16:49 units 18:26 tris 1/22 -> MOVE 20 9 1;MOVE 20 39 1;SPAWN 34 25 44
-target tri 18 score -22 pairs 4->37,34->37,34->37,34->22
-units u37->37(t18) u9->9(t13) u14->-1(t-1) u14->-1(t-1) u25->-1(t-1) u25->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u29->-1(t-1) u31->-1(t-1) u31->-1(t-1) u37->37(t18) u37->37(t18) u39->39(t13) u44->-1(t-1) u44->-1(t-1) u22->22(t18)  spawns []  tri 0:0
-turn 38 21ms score 16:49 units 19:27 tris 0/22 -> MOVE 4 37 1;MOVE 34 37 2;MOVE 34 22 1
-target tri 13 score -56 pairs 29->20,44->20
-units u9->9(t13) u14->-1(t-1) u14->-1(t-1) u22->22(t18) u25->-1(t-1) u25->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u20->20(t13) u31->-1(t-1) u31->-1(t-1) u37->37(t18) u37->37(t18) u37->37(t18) u39->39(t13) u20->20(t13) u44->-1(t-1)  spawns []  tri 0:0
-turn 39 14ms score 16:49 units 19:27 tris 0/22 -> MOVE 29 20 1;MOVE 44 20 1
-target tri 18 score -56 pairs 25->34
-units u9->-1(t-1) u14->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->22(t18) u34->34(t18) u25->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u31->-1(t-1) u37->37(t18) u37->37(t18) u37->37(t18) u39->-1(t-1) u44->-1(t-1)  spawns [SPAWN 9 20 39]  tri 1:0
-turn 40 14ms score 17:49 units 19:27 tris 1/22 -> MOVE 25 34 1;SPAWN 9 20 39
-target tri 8 score 36 pairs 25->3,25->3,31->4,31->4,14->10
-units u9->-1(t-1) u1->10(t8) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u3->3(t8) u3->3(t8) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u3->4(t8) u3->4(t8) u34->-1(t-1) u37->-1(t-1) u37->-1(t-1) u37->-1(t-1) u39->-1(t-1) u44->-1(t-1) u9->-1(t-1)  spawns [SPAWN 22 34 37]  tri 1:0
-turn 41 19ms score 18:49 units 20:26 tris 1/22 -> MOVE 14 1 1;MOVE 25 3 2;MOVE 31 3 2;SPAWN 22 34 37
-target tri 8 score -10 pairs 37->4,37->10
-units u3->10(t8) u3->3(t8) u3->3(t8) u4->4(t8) u4->4(t8) u9->-1(t-1) u9->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u34->-1(t-1) u4->4(t8) u4->10(t8) u37->-1(t-1) u39->-1(t-1) u44->-1(t-1) u22->-1(t-1)  spawns []  tri 0:0
-turn 42 14ms score 18:49 units 21:26 tris 0/22 -> MOVE 1 3 1;MOVE 3 4 2;MOVE 37 4 2
-target tri 8 score -44 pairs 37->10
-units u10->10(t8) u3->3(t8) u3->3(t8) u4->4(t8) u4->4(t8) u4->4(t8) u10->10(t8) u9->-1(t-1) u9->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u34->-1(t-1) u4->10(t8) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 0:0
-turn 43 12ms score 18:49 units 21:26 tris 0/22 -> MOVE 3 10 1;MOVE 4 10 1;MOVE 37 4 1
-target tri 8 score -44 pairs 14->3
-units u3->3(t8) u3->3(t8) u4->4(t8) u4->4(t8) u4->4(t8) u10->10(t8) u9->-1(t-1) u9->-1(t-1) u10->10(t8) u10->10(t8) u1->3(t8) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 0:0
-turn 44 15ms score 18:49 units 21:26 tris 0/22 -> MOVE 4 10 1;MOVE 14 1 1
-target tri 11 score 72 pairs 27->8,27->8,27->21,1->21
-units u14->21(t11) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u4->-1(t-1) u4->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u22->-1(t-1) u26->8(t11) u26->8(t11) u26->21(t11) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns [SPAWN 3 4 10]  tri 1:1
-turn 45 15ms score 19:50 units 21:26 tris 1/22 -> ATTACK 3 4 10 25;MOVE 1 14 1;MOVE 27 26 3;SPAWN 3 4 10
-target tri 15 score 26 pairs 3->15,4->15,4->15,9->30
-units u31->15(t15) u3->15(t15) u3->15(t15) u29->30(t15) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u27->21(t11) u20->-1(t-1) u20->-1(t-1) u22->-1(t-1) u22->-1(t-1) u15->8(t11) u15->8(t11) u15->21(t11) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 0:0
-turn 46 21ms score 19:50 units 18:24 tris 0/22 -> MOVE 3 31 1;MOVE 4 3 2;MOVE 9 29 1;MOVE 14 27 1;MOVE 26 15 3
-target tri 15 score 26 pairs 9->26,10->26,10->30,20->30
-units u31->15(t15) u31->15(t15) u29->26(t15) u3->26(t15) u3->30(t15) u28->8(t11) u28->8(t11) u0->21(t11) u1->30(t15) u20->-1(t-1) u22->-1(t-1) u22->-1(t-1) u26->21(t11) u14->30(t15) u27->15(t15) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 0:1
-turn 47 21ms score 19:51 units 18:23 tris 0/22 -> MOVE 3 31 2;MOVE 9 29 1;MOVE 10 3 2;MOVE 15 28 2;MOVE 15 0 1;MOVE 20 1 1;MOVE 27 26 1;MOVE 29 14 1;MOVE 31 27 1
-target tri 1 score 62 pairs 20->15,34->15,39->15,44->15,22->15,22->28
-units u21->21(t11) u14->30(t15) u31->26(t15) u31->30(t15) u27->30(t15) u1->15(t1) u34->15(t1) u34->28(t1) u15->21(t11) u26->15(t15) u8->8(t11) u8->8(t11) u14->26(t15) u27->15(t15) u27->15(t15) u20->15(t1) u9->15(t1) u20->15(t1)  spawns []  tri 0:0
-turn 48 16ms score 19:51 units 18:24 tris 0/22 -> MOVE 0 21 1;MOVE 1 14 1;MOVE 3 31 2;MOVE 14 27 1;MOVE 20 1 1;MOVE 22 34 2;MOVE 26 15 1;MOVE 27 26 1;MOVE 28 8 2;MOVE 29 14 1;MOVE 31 27 2;MOVE 34 20 1;MOVE 39 9 1;MOVE 44 20 1
-units u14->15(t1) u8->8(t11) u8->8(t11) u29->15(t1) u27->30(t15) u27->26(t15) u0->21(t11) u1->15(t1) u1->15(t1) u21->21(t11) u15->15(t15) u26->30(t15) u26->15(t15) u26->15(t15) u27->26(t15) u27->30(t15) u20->15(t1) u20->28(t1)  spawns []  tri 0:0
-turn 49 16ms score 19:51 units 18:24 tris 0/22 -> MOVE 1 14 1;MOVE 9 29 1;MOVE 14 27 2;MOVE 15 0 1;MOVE 20 1 2;MOVE 26 15 1;MOVE 27 26 3;MOVE 31 27 2;MOVE 34 20 2
-units u21->21(t11) u14->15(t1) u14->15(t1) u8->8(t11) u8->8(t11) u27->15(t1) u15->15(t15) u1->15(t1) u1->28(t1) u21->21(t11) u30->30(t15) u15->15(t15) u15->15(t15) u26->30(t15) u26->26(t15) u26->26(t15) u26->30(t15) u14->15(t1)  spawns []  tri 0:1
-turn 50 15ms score 19:52 units 18:24 tris 0/22 -> MOVE 0 21 1;MOVE 1 14 2;MOVE 14 27 1;MOVE 20 1 2;MOVE 26 30 1;MOVE 26 15 2;MOVE 27 26 4;MOVE 29 14 1
-units u14->15(t1) u14->28(t1) u8->8(t11) u8->8(t11) u27->15(t1) u27->15(t1) u27->15(t1) u15->15(t15) u15->15(t15) u15->15(t15) u21->21(t11) u21->21(t11) u30->30(t15) u26->26(t15) u26->26(t15) u30->30(t15) u26->15(t1) u30->30(t15)  spawns []  tri 0:0
-turn 51 15ms score 19:52 units 18:25 tris 0/22 -> MOVE 1 14 2;MOVE 14 27 3;MOVE 26 30 2;MOVE 27 26 1
-units u8->8(t11) u8->8(t11) u27->15(t1) u27->28(t1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u21->21(t11) u21->21(t11) u26->-1(t-1) u26->-1(t-1) u15->15(t1) u26->15(t1) u26->15(t1) u26->15(t1) u30->-1(t-1) u30->-1(t-1) u30->-1(t-1)  spawns [SPAWN 15 26 30]  tri 1:1
-turn 52 17ms score 20:53 units 18:23 tris 1/22 -> ATTACK 15 26 30 0;MOVE 14 27 2;MOVE 26 15 1;MOVE 27 26 3;SPAWN 15 26 30
-target tri 1 score -10 pairs 15->28,15->28,15->28,26->0
-units u8->8(t11) u8->8(t11) u28->28(t1) u28->28(t1) u28->28(t1) u21->21(t11) u21->21(t11) u15->0(t1) u26->-1(t-1) u15->15(t1) u15->15(t1) u26->15(t1) u26->28(t1) u30->-1(t-1) u30->-1(t-1)  spawns []  tri 0:1
-turn 53 18ms score 20:54 units 15:21 tris 0/22 -> MOVE 15 28 3;MOVE 26 15 3;MOVE 27 26 2
-target tri 1 score -44 pairs 26->0
-units u8->-1(t-1) u8->-1(t-1) u0->0(t1) u15->15(t1) u15->15(t1) u21->-1(t-1) u21->-1(t-1) u15->0(t1) u15->15(t1) u15->28(t1) u28->28(t1) u28->28(t1) u28->28(t1) u30->-1(t-1) u30->-1(t-1)  spawns [SPAWN 8 21 28,SPAWN 38 8 21]  tri 2:0
-turn 54 17ms score 22:54 units 15:20 tris 2/22 -> MOVE 15 0 1;MOVE 26 15 3;SPAWN 8 21 28;SPAWN 38 8 21
-target tri 2 score -56 pairs 8->21
-units u0->-1(t-1) u21->21(t2) u8->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u21->-1(t-1) u21->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u30->-1(t-1) u30->-1(t-1) u8->-1(t-1) u38->-1(t-1)  spawns [SPAWN 0 15 28]  tri 1:0
-turn 55 15ms score 23:54 units 17:20 tris 1/22 -> MOVE 8 21 1;SPAWN 0 15 28
-target tri 0 score -10 pairs 15->24,15->24,15->24,15->24,30->2
-units u0->-1(t-1) u8->-1(t-1) u8->-1(t-1) u0->24(t0) u0->24(t0) u0->24(t0) u0->24(t0) u15->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u2->2(t0) u30->-1(t-1) u38->-1(t-1) u0->-1(t-1)  spawns [SPAWN 0 21 28]  tri 1:1
-turn 56 17ms score 24:55 units 18:20 tris 1/22 -> MOVE 15 0 4;MOVE 30 2 1;SPAWN 0 21 28
-target tri 0 score -22 pairs 0->2,0->24
-units u2->2(t0) u24->24(t0) u24->24(t0) u24->24(t0) u24->24(t0) u24->24(t0) u2->2(t0) u8->-1(t-1) u8->-1(t-1) u15->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u30->-1(t-1) u38->-1(t-1) u0->-1(t-1)  spawns []  tri 0:2
-turn 57 15ms score 24:57 units 19:21 tris 0/22 -> MOVE 0 2 1;MOVE 0 24 5
-target tri 0 score -56 pairs 15->0
-units u0->-1(t-1) u2->2(t0) u2->2(t0) u8->-1(t-1) u8->-1(t-1) u0->0(t0) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->24(t0) u24->24(t0) u24->24(t0) u24->24(t0) u24->24(t0) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u30->-1(t-1) u38->-1(t-1)  spawns []  tri 0:1
-turn 58 21ms score 24:58 units 19:22 tris 0/22 -> MOVE 15 0 1
-target tri 7 score -32 pairs 30->5,21->5
-units u0->-1(t-1) u0->-1(t-1) u2->-1(t-1) u2->-1(t-1) u8->-1(t-1) u8->-1(t-1) u0->5(t7) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u2->5(t7) u38->-1(t-1)  spawns [SPAWN 0 2 24]  tri 1:4
-turn 59 16ms score 25:62 units 19:23 tris 1/22 -> MOVE 21 0 1;MOVE 30 2 1;SPAWN 0 2 24
-target tri 7 score -56 pairs 2->5
-units u0->-1(t-1) u0->-1(t-1) u2->5(t7) u5->5(t7) u2->-1(t-1) u5->5(t7) u8->-1(t-1) u8->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u38->-1(t-1) u0->-1(t-1)  spawns []  tri 0:3
-turn 60 17ms score 25:65 units 20:24 tris 0/22 -> MOVE 0 2 1;MOVE 2 5 2
-target tri 6 score -44 pairs 0->11,0->11
-units u2->11(t6) u2->11(t6) u0->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u38->-1(t-1)  spawns [SPAWN 2 5 24]  tri 1:5
-turn 61 16ms score 26:70 units 20:25 tris 1/22 -> MOVE 0 2 2;SPAWN 2 5 24
-target tri 6 score -56 pairs 2->11
-units u0->-1(t-1) u11->11(t6) u11->11(t6) u11->11(t6) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u38->-1(t-1) u2->-1(t-1)  spawns []  tri 0:5
-turn 62 14ms score 26:75 units 21:26 tris 0/22 -> MOVE 2 11 3
-target tri 17 score -22 pairs 21->35,21->35,24->45
-units u0->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u35->35(t17) u35->35(t17) u45->45(t17) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u38->-1(t-1)  spawns [SPAWN 2 5 11]  tri 1:4
-turn 63 16ms score 27:79 units 21:27 tris 1/22 -> MOVE 21 35 2;MOVE 24 45 1;SPAWN 2 5 11
-target tri 17 score -56 pairs 0->21,8->21
-units u21->21(t17) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u21->21(t17) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u35->35(t17) u35->35(t17) u38->-1(t-1) u45->45(t17) u2->-1(t-1)  spawns [SPAWN 45 24 35]  tri 1:3
-turn 64 21ms score 28:82 units 22:28 tris 1/22 -> MOVE 0 21 1;MOVE 8 21 1;SPAWN 45 24 35
-target tri 19 score -10 pairs 5->23,5->36
-units u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u36->23(t19) u36->36(t19) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u35->-1(t-1) u35->-1(t-1) u38->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 21 35 45]  tri 1:2
-turn 65 19ms score 29:84 units 23:29 tris 1/22 -> MOVE 5 36 2;SPAWN 21 35 45
-target tri 15 score 24 pairs 28->15,28->15,2->30,2->30,2->26
-units u30->30(t15) u30->30(t15) u30->26(t15) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u15->15(t15) u15->15(t15) u28->-1(t-1) u35->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u38->-1(t-1) u45->-1(t-1) u45->-1(t-1) u21->-1(t-1)  spawns [SPAWN 23 35 36]  tri 1:1
-turn 66 18ms score 30:85 units 24:29 tris 1/22 -> MOVE 2 30 3;MOVE 28 15 2;SPAWN 23 35 36
-target tri 15 score -32 pairs 28->26,8->26
-units u28->26(t15) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u15->15(t15) u15->15(t15) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u15->26(t15) u30->30(t15) u30->30(t15) u26->26(t15) u35->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u38->-1(t-1) u45->-1(t-1) u45->-1(t-1) u23->-1(t-1)  spawns []  tri 0:0
-turn 67 17ms score 30:85 units 25:28 tris 0/22 -> MOVE 8 28 1;MOVE 28 15 1;MOVE 30 26 1
-target tri 14 score 60 pairs 28->27,11->27,11->27,11->31,21->31,21->31,21->14,24->14
-units u2->27(t14) u2->27(t14) u2->31(t14) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u0->31(t14) u0->31(t14) u0->14(t14) u23->-1(t-1) u0->14(t14) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u26->-1(t-1) u15->27(t14) u30->-1(t-1) u30->-1(t-1) u35->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u38->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 26 15 30]  tri 1:1
-turn 68 13ms score 31:86 units 25:28 tris 1/22 -> MOVE 11 2 3;MOVE 21 0 3;MOVE 24 0 1;MOVE 28 15 1;SPAWN 26 15 30
-target tri 10 score 24 pairs 38->8,15->8,35->21,15->28
-units u15->31(t14) u15->31(t14) u15->14(t14) u15->14(t14) u30->27(t14) u30->27(t14) u30->31(t14) u28->8(t10) u28->28(t10) u15->-1(t-1) u26->27(t14) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u26->-1(t-1) u30->-1(t-1) u30->-1(t-1) u21->21(t10) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u8->8(t10) u45->-1(t-1) u45->-1(t-1) u26->-1(t-1)  spawns []  tri 0:0
-turn 69 16ms score 31:86 units 26:29 tris 0/22 -> MOVE 0 15 4;MOVE 2 30 3;MOVE 15 28 2;MOVE 15 26 1;MOVE 35 21 1;MOVE 38 8 1
-target tri 10 score -44 pairs 15->8
-units u8->8(t10) u26->31(t14) u26->31(t14) u26->14(t14) u26->14(t14) u28->8(t10) u21->21(t10) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u27->27(t14) u26->-1(t-1) u26->-1(t-1) u8->8(t10) u28->28(t10) u26->27(t14) u26->27(t14) u26->31(t14) u30->-1(t-1) u30->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 70 15ms score 31:86 units 26:29 tris 0/22 -> MOVE 15 26 4;MOVE 15 28 1;MOVE 26 27 1;MOVE 28 8 1;MOVE 30 26 3
-target tri 10 score -56 pairs 35->21
-units u8->8(t10) u8->8(t10) u21->21(t10) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u27->31(t14) u27->31(t14) u27->14(t14) u27->14(t14) u26->-1(t-1) u26->-1(t-1) u27->27(t14) u27->27(t14) u27->31(t14) u27->27(t14) u8->8(t10) u28->28(t10) u30->-1(t-1) u30->-1(t-1) u21->21(t10) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 71 12ms score 31:86 units 26:29 tris 0/22 -> MOVE 26 27 7;MOVE 28 8 1;MOVE 35 21 1
-target tri 14 score 2 pairs 26->14,26->14,30->31,30->31
-units u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u27->14(t14) u27->14(t14) u31->31(t14) u31->31(t14) u14->14(t14) u14->14(t14) u27->27(t14) u27->27(t14) u31->31(t14) u27->27(t14) u28->-1(t-1) u26->31(t14) u26->31(t14) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 28 8 21]  tri 1:3
-turn 72 12ms score 32:89 units 26:29 tris 1/22 -> MOVE 26 27 2;MOVE 27 31 3;MOVE 27 14 2;MOVE 30 26 2;SPAWN 28 8 21
-target tri 6 score 24 pairs 24->2,24->2,24->2,36->5,36->11
-units u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u14->-1(t-1) u14->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u2->2(t6) u2->2(t6) u2->2(t6) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u28->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u5->5(t6) u5->11(t6) u45->-1(t-1) u45->-1(t-1) u28->-1(t-1)  spawns [SPAWN 14 27 31]  tri 1:2
-turn 73 21ms score 33:91 units 27:29 tris 1/22 -> MOVE 24 2 3;MOVE 36 5 2;SPAWN 14 27 31
-target tri 6 score -32 pairs 21->11,21->11
-units u2->2(t6) u2->2(t6) u2->2(t6) u5->5(t6) u11->11(t6) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u14->-1(t-1) u14->-1(t-1) u0->11(t6) u0->11(t6) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u28->-1(t-1) u28->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u45->-1(t-1) u45->-1(t-1) u14->-1(t-1)  spawns []  tri 0:1
-turn 74 14ms score 33:92 units 28:30 tris 0/22 -> MOVE 5 11 1;MOVE 21 0 2
-target tri 6 score -44 pairs 23->5
-units u2->11(t6) u2->11(t6) u2->2(t6) u2->2(t6) u2->2(t6) u5->5(t6) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->11(t6) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u36->5(t6) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u28->-1(t-1) u28->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 75 12ms score 33:92 units 28:31 tris 0/22 -> MOVE 0 2 2;MOVE 23 36 1
-target tri 6 score -32 pairs 26->11
-units u11->11(t6) u11->11(t6) u2->2(t6) u2->2(t6) u2->2(t6) u5->5(t6) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->11(t6) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u30->11(t6) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u28->-1(t-1) u28->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u5->5(t6) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 76 12ms score 33:92 units 28:31 tris 0/22 -> MOVE 2 11 2;MOVE 26 30 1;MOVE 36 5 1
-target tri 4 score -22 pairs 14->1,14->1,14->29
-units u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u1->1(t4) u1->1(t4) u29->29(t4) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u28->-1(t-1) u28->-1(t-1) u30->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 5 2 11]  tri 1:0
-turn 77 12ms score 34:92 units 28:31 tris 1/22 -> MOVE 14 1 2;MOVE 14 29 1;SPAWN 5 2 11
-target tri 4 score -10 pairs 27->14,27->14,27->29
-units u1->1(t4) u1->1(t4) u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u26->-1(t-1) u14->14(t4) u14->14(t4) u14->29(t4) u27->-1(t-1) u27->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t4) u30->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u45->-1(t-1) u45->-1(t-1) u5->-1(t-1)  spawns []  tri 0:0
-turn 78 14ms score 34:92 units 29:31 tris 0/22 -> MOVE 27 14 3
-target tri 4 score -44 pairs 27->29
-units u1->1(t4) u1->1(t4) u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u14->14(t4) u14->14(t4) u29->29(t4) u26->-1(t-1) u14->29(t4) u27->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t4) u30->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 79 12ms score 34:92 units 29:31 tris 0/22 -> MOVE 14 29 1;MOVE 27 14 1
-target tri 5 score -32 pairs 27->20,31->20,31->20,31->20
-units u1->-1(t-1) u1->-1(t-1) u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u26->-1(t-1) u14->20(t5) u28->-1(t-1) u28->-1(t-1) u29->-1(t-1) u29->-1(t-1) u30->-1(t-1) u3->20(t5) u3->20(t5) u3->20(t5)  spawns [SPAWN 1 14 29]  tri 1:3
-turn 80 15ms score 35:95 units 27:30 tris 1/22 -> ATTACK 1 14 29 20;MOVE 27 14 1;MOVE 31 3 3;SPAWN 1 14 29
-target tri 5 score -22 pairs 14->1,1->20
-units u20->20(t5) u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u1->20(t5) u1->20(t5) u1->20(t5) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u1->1(t5) u14->-1(t-1) u14->-1(t-1) u26->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->-1(t-1) u30->-1(t-1)  spawns []  tri 0:2
-turn 81 21ms score 35:97 units 24:28 tris 0/22 -> MOVE 1 20 1;MOVE 3 1 3;MOVE 14 1 1
-target tri 5 score -22 pairs 29->20,14->29
-units u20->20(t5) u20->20(t5) u20->20(t5) u1->1(t5) u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u29->29(t5) u14->-1(t-1) u20->20(t5) u26->-1(t-1) u28->-1(t-1) u28->-1(t-1) u20->20(t5) u30->-1(t-1)  spawns []  tri 0:1
-turn 82 14ms score 35:98 units 24:29 tris 0/22 -> MOVE 1 20 3;MOVE 14 29 1;MOVE 29 20 1
-target tri 5 score -56 pairs 14->1
-units u1->1(t5) u2->-1(t-1) u2->-1(t-1) u2->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u1->1(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u26->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u30->-1(t-1)  spawns []  tri 0:0
-turn 83 16ms score 35:98 units 24:30 tris 0/22 -> MOVE 14 1 1
-target tri 17 score 24 pairs 8->21,8->21,2->45,2->45,2->35
-units u1->1(t5) u1->1(t5) u24->45(t17) u24->45(t17) u24->35(t17) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u21->21(t17) u21->21(t17) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u26->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u30->-1(t-1)  spawns []  tri 0:0
-turn 84 13ms score 35:98 units 24:30 tris 0/22 -> MOVE 2 24 3;MOVE 8 21 2
-target tri 17 score -10 pairs 5->35,5->45
-units u1->1(t5) u1->1(t5) u24->35(t17) u24->45(t17) u5->-1(t-1) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u21->21(t17) u21->21(t17) u45->45(t17) u45->45(t17) u35->35(t17) u26->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u30->-1(t-1)  spawns []  tri 0:0
-turn 85 11ms score 35:98 units 24:30 tris 0/22 -> MOVE 5 24 2;MOVE 24 45 2;MOVE 24 35 1
-target tri 20 score -56 pairs 5->24
-units u1->1(t5) u1->1(t5) u24->24(t20) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u26->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u30->-1(t-1) u35->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 35 21 45]  tri 1:1
-turn 86 14ms score 36:99 units 24:29 tris 1/22 -> MOVE 5 24 1;SPAWN 35 21 45
-target tri 5 score -32 pairs 26->1
-units u1->1(t5) u1->1(t5) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u27->1(t5) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u30->-1(t-1) u35->-1(t-1) u45->-1(t-1) u45->-1(t-1) u35->-1(t-1)  spawns [SPAWN 35 24 45]  tri 1:0
-turn 87 18ms score 37:99 units 25:30 tris 1/22 -> MOVE 26 27 1;SPAWN 35 24 45
-target tri 19 score -22 pairs 35->36,35->36,35->23
-units u1->1(t5) u1->1(t5) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u21->-1(t-1) u21->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u14->1(t5) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u30->-1(t-1) u36->36(t19) u36->36(t19) u45->-1(t-1) u45->-1(t-1) u23->23(t19)  spawns []  tri 0:0
-turn 88 10ms score 37:99 units 26:30 tris 0/22 -> MOVE 27 14 1;MOVE 35 36 2;MOVE 35 23 1
-target tri 5 score -20 pairs 30->1
-units u1->1(t5) u1->1(t5) u8->-1(t-1) u11->-1(t-1) u11->-1(t-1) u11->-1(t-1) u1->1(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u21->-1(t-1) u21->-1(t-1) u23->23(t19) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u28->-1(t-1) u28->-1(t-1) u29->29(t5) u26->1(t5) u36->36(t19) u36->36(t19) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 89 9ms score 37:99 units 26:30 tris 0/22 -> MOVE 14 1 1;MOVE 30 26 1
-target tri 5 score 4 pairs 28->29,28->29,8->29,11->29
-units u1->1(t5) u1->1(t5) u1->1(t5) u28->29(t5) u2->29(t5) u11->-1(t-1) u11->-1(t-1) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u20->20(t5) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u27->1(t5) u15->29(t5) u15->29(t5) u29->29(t5) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 35 23 36]  tri 1:0
-turn 90 12ms score 38:99 units 26:30 tris 1/22 -> MOVE 8 28 1;MOVE 11 2 1;MOVE 26 27 1;MOVE 28 15 2;SPAWN 35 23 36
-target tri 12 score -8 pairs 27->9,15->9,15->9
-units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u2->-1(t-1) u11->-1(t-1) u11->-1(t-1) u26->9(t12) u26->9(t12) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u14->9(t12) u28->-1(t-1) u29->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1) u35->-1(t-1)  spawns [SPAWN 29 1 20]  tri 1:0
-turn 91 16ms score 39:99 units 27:30 tris 1/22 -> ATTACK 1 20 29 34;MOVE 15 26 2;MOVE 27 14 1;SPAWN 29 1 20
-target tri 12 score -22 pairs 1->29,1->29,20->9
-units u29->29(t12) u29->29(t12) u2->-1(t-1) u11->-1(t-1) u11->-1(t-1) u29->9(t12) u9->9(t12) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u27->9(t12) u27->9(t12) u28->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 92 17ms score 39:99 units 24:26 tris 0/22 -> MOVE 1 29 2;MOVE 14 29 1;MOVE 20 9 1;MOVE 26 27 2
-target tri 14 score 14 pairs 20->31,20->31,20->31,2->14
-units u30->14(t14) u9->9(t12) u11->-1(t-1) u11->-1(t-1) u1->31(t14) u1->31(t14) u1->31(t14) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u14->9(t12) u14->9(t12) u28->-1(t-1) u29->29(t12) u29->29(t12) u9->9(t12) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 93 17ms score 39:99 units 24:25 tris 0/22 -> MOVE 2 30 1;MOVE 20 1 3;MOVE 27 14 2;MOVE 29 9 1
-target tri 15 score 2 pairs 28->15,21->15,21->15,11->26
-units u3->31(t14) u3->31(t14) u3->31(t14) u9->9(t12) u9->9(t12) u2->26(t15) u11->-1(t-1) u29->9(t12) u29->9(t12) u0->15(t15) u0->15(t15) u23->-1(t-1) u24->-1(t-1) u24->-1(t-1) u24->-1(t-1) u15->15(t15) u29->29(t12) u29->29(t12) u26->14(t14) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 94 16ms score 39:99 units 24:24 tris 0/22 -> MOVE 1 3 3;MOVE 11 2 1;MOVE 14 29 2;MOVE 21 0 2;MOVE 28 15 1;MOVE 30 26 1
-target tri 15 score 2 pairs 11->30,24->30,24->26
-units u15->15(t15) u15->15(t15) u30->26(t15) u31->31(t14) u31->31(t14) u31->31(t14) u9->9(t12) u9->9(t12) u2->30(t15) u15->15(t15) u23->-1(t-1) u2->30(t15) u0->26(t15) u24->-1(t-1) u27->14(t14) u9->9(t12) u9->9(t12) u29->29(t12) u29->29(t12) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 95 11ms score 39:99 units 24:24 tris 0/22 -> MOVE 0 15 2;MOVE 2 30 1;MOVE 3 31 3;MOVE 11 2 1;MOVE 24 2 1;MOVE 24 0 1;MOVE 26 27 1;MOVE 29 9 2
-target tri 14 score -20 pairs 0->14
-units u15->14(t14) u2->-1(t-1) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u23->-1(t-1) u24->-1(t-1) u14->14(t14) u29->29(t12) u29->29(t12) u30->-1(t-1) u31->31(t14) u31->31(t14) u31->31(t14) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns [SPAWN 26 15 30]  tri 1:0
-turn 96 15ms score 40:99 units 24:24 tris 1/22 -> MOVE 0 15 1;MOVE 27 14 1;SPAWN 26 15 30
-target tri 14 score -10 pairs 26->14,15->27
-units u2->-1(t-1) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->14(t14) u26->14(t14) u26->27(t14) u15->-1(t-1) u15->-1(t-1) u23->-1(t-1) u24->-1(t-1) u29->29(t12) u29->29(t12) u30->-1(t-1) u31->31(t14) u31->31(t14) u31->31(t14) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1) u27->14(t14)  spawns []  tri 0:0
-turn 97 13ms score 40:99 units 25:24 tris 0/22 -> MOVE 15 26 2;MOVE 26 27 1
-target tri 14 score -32 pairs 15->14
-units u2->-1(t-1) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->14(t14) u26->14(t14) u15->-1(t-1) u23->-1(t-1) u24->-1(t-1) u27->14(t14) u27->27(t14) u14->14(t14) u29->29(t12) u29->29(t12) u30->-1(t-1) u31->31(t14) u31->31(t14) u31->31(t14) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 0:0
-turn 98 10ms score 40:99 units 25:24 tris 0/22 -> MOVE 15 26 1;MOVE 26 27 2;MOVE 27 14 1
-target tri 12 score -20 pairs 26->20
-units u2->-1(t-1) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u23->-1(t-1) u24->-1(t-1) u27->20(t12) u27->-1(t-1) u27->-1(t-1) u29->29(t12) u29->29(t12) u30->-1(t-1) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 1:0
-turn 99 16ms score 41:99 units 25:23 tris 1/22 -> MOVE 26 27 1
-target tri 12 score -8 pairs 15->20,30->20
-units u2->-1(t-1) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->-1(t-1) u14->-1(t-1) u26->20(t12) u23->-1(t-1) u24->-1(t-1) u14->20(t12) u27->-1(t-1) u27->-1(t-1) u29->29(t12) u29->29(t12) u26->20(t12) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 1:0
-turn 100 10ms score 42:99 units 25:23 tris 1/22 -> MOVE 15 26 1;MOVE 27 14 1;MOVE 30 26 1
-target tri 12 score 16 pairs 2->20,2->20,24->20
-units u30->20(t12) u30->20(t12) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->-1(t-1) u14->-1(t-1) u1->20(t12) u23->-1(t-1) u0->20(t12) u27->20(t12) u27->20(t12) u27->-1(t-1) u27->-1(t-1) u29->29(t12) u29->29(t12) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u35->-1(t-1) u36->-1(t-1) u36->-1(t-1) u45->-1(t-1) u45->-1(t-1)  spawns []  tri 1:0
-turn 101 11ms score 43:99 units 25:23 tris 1/22 -> MOVE 2 30 2;MOVE 14 1 1;MOVE 24 0 1;MOVE 26 27 2
-target tri 0 score 9 pairs 35->0,45->0,36->2,36->2,45->24,23->24
-units u15->20(t12) u20->20(t12) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->-1(t-1) u14->-1(t-1) u35->24(t0) u14->20(t12) u14->20(t12) u27->-1(t-1) u27->-1(t-1) u29->29(t12) u29->29(t12) u26->20(t12) u26->20(t12) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u21->0(t0) u5->2(t0) u5->2(t0) u21->0(t0) u24->24(t0)  spawns []  tri 1:1
-turn 102 11ms score 44:100 units 25:23 tris 1/22 -> MOVE 0 15 1;MOVE 1 20 1;MOVE 23 35 1;MOVE 27 14 2;MOVE 30 26 2;MOVE 35 21 1;MOVE 36 5 2;MOVE 45 21 1;MOVE 45 24 1
-units u2->2(t0) u2->2(t0) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u14->-1(t-1) u14->-1(t-1) u1->20(t12) u1->20(t12) u26->20(t12) u20->20(t12) u0->0(t0) u0->0(t0) u24->24(t0) u27->20(t12) u27->20(t12) u27->-1(t-1) u27->-1(t-1) u29->29(t12) u29->29(t12) u31->-1(t-1) u31->-1(t-1) u31->-1(t-1) u24->24(t0)  spawns [SPAWN 27 14 31]  tri 1:0
-turn 103 11ms score 45:100 units 25:24 tris 1/22 -> ATTACK 14 27 31 3;MOVE 5 2 2;MOVE 14 1 2;MOVE 15 26 1;MOVE 21 0 2;MOVE 26 27 2;MOVE 35 24 1;SPAWN 27 14 31
-target tri 12 score -32 pairs 14->20,27->20
-units u0->0(t0) u0->0(t0) u20->20(t12) u20->20(t12) u2->2(t0) u2->2(t0) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u1->20(t12) u20->20(t12) u24->24(t0) u24->24(t0) u27->20(t12) u14->20(t12) u14->20(t12) u14->20(t12) u29->29(t12) u29->29(t12) u31->-1(t-1) u31->-1(t-1)  spawns []  tri 0:0
-turn 104 16ms score 45:100 units 22:19 tris 0/22 -> MOVE 1 20 2;MOVE 14 1 1;MOVE 26 27 1;MOVE 27 14 3
-target tri 12 score -44 pairs 31->29
-units u0->-1(t-1) u0->-1(t-1) u20->20(t12) u2->-1(t-1) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u1->20(t12) u1->20(t12) u1->20(t12) u20->20(t12) u20->20(t12) u20->20(t12) u24->-1(t-1) u24->-1(t-1) u14->20(t12) u29->29(t12) u29->29(t12) u14->29(t12) u31->-1(t-1)  spawns []  tri 2:1
-turn 105 12ms score 47:101 units 22:19 tris 2/22 -> ATTACK 0 2 24 21;MOVE 1 20 1;MOVE 14 1 3;MOVE 27 14 1;MOVE 31 14 1
-target tri 12 score -44 pairs 31->29
-units u0->-1(t-1) u20->20(t12) u20->20(t12) u20->20(t12) u2->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u1->20(t12) u29->29(t12) u20->20(t12) u20->20(t12) u20->20(t12) u20->20(t12) u24->-1(t-1) u29->29(t12) u29->29(t12) u14->29(t12)  spawns [SPAWN 39 9 20]  tri 1:0
-turn 106 16ms score 48:101 units 19:19 tris 1/22 -> MOVE 1 20 3;MOVE 14 1 1;MOVE 14 29 1;MOVE 31 14 1;SPAWN 39 9 20
-target tri 7 score -22 pairs 0->2,24->2,2->5
-units u2->2(t7) u1->-1(t-1) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u2->2(t7) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u39->-1(t-1)  spawns [SPAWN 29 9 20]  tri 1:0
-turn 107 14ms score 49:101 units 20:19 tris 1/22 -> MOVE 0 2 1;MOVE 2 5 1;MOVE 24 2 1;SPAWN 29 9 20
-target tri 16 score -22 pairs 20->34,20->44
-units u1->-1(t-1) u2->2(t7) u2->2(t7) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u14->-1(t-1) u34->34(t16) u44->44(t16) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u39->-1(t-1) u29->-1(t-1)  spawns []  tri 0:0
-turn 108 12ms score 49:101 units 21:19 tris 0/22 -> MOVE 20 34 1;MOVE 20 44 1
-target tri 21 score -56 pairs 1->25
-units u25->25(t21) u2->2(t7) u2->2(t7) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u14->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 1:2
-turn 109 12ms score 50:103 units 21:19 tris 1/22 -> MOVE 1 25 1
-target tri 21 score -44 pairs 14->25
-units u2->2(t7) u2->2(t7) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u1->25(t21) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u25->25(t21) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 1:3
-turn 110 16ms score 51:106 units 21:19 tris 1/22 -> MOVE 14 1 1
-target tri 3 score -22 pairs 29->1,29->1,1->3
-units u3->3(t3) u2->2(t7) u2->2(t7) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u25->-1(t-1) u1->1(t3) u1->1(t3) u29->-1(t-1) u29->-1(t-1) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns []  tri 2:4
-turn 111 16ms score 53:110 units 21:19 tris 2/22 -> ATTACK 25 34 44 1;MOVE 1 3 1;MOVE 29 1 2
-target tri 3 score -44 pairs 29->25
-units u1->1(t3) u1->1(t3) u2->2(t7) u2->2(t7) u3->3(t3) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u1->25(t3) u29->-1(t-1) u39->-1(t-1)  spawns [SPAWN 34 20 44]  tri 1:3
-turn 112 14ms score 54:113 units 18:18 tris 1/22 -> MOVE 29 1 1;SPAWN 34 20 44
-target tri 3 score -56 pairs 34->25
-units u1->1(t3) u1->1(t3) u25->25(t3) u2->2(t7) u2->2(t7) u3->3(t3) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u29->-1(t-1) u39->-1(t-1) u25->25(t3)  spawns []  tri 0:4
-turn 113 16ms score 54:117 units 19:19 tris 0/22 -> MOVE 1 25 1;MOVE 34 25 1
-target tri 3 score -44 pairs 20->3,20->3
-units u1->1(t3) u1->1(t3) u2->2(t7) u2->2(t7) u3->3(t3) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u1->3(t3) u1->3(t3) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u25->25(t3) u25->25(t3) u29->-1(t-1) u39->-1(t-1)  spawns []  tri 0:3
-turn 114 12ms score 54:120 units 19:20 tris 0/22 -> MOVE 20 1 2
-target tri 3 score -44 pairs 20->3
-units u1->1(t3) u1->1(t3) u3->3(t3) u3->3(t3) u2->2(t7) u2->2(t7) u3->3(t3) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u1->3(t3) u20->-1(t-1) u20->-1(t-1) u25->25(t3) u25->25(t3) u29->-1(t-1) u39->-1(t-1)  spawns []  tri 0:2
-turn 115 11ms score 54:122 units 19:21 tris 0/22 -> MOVE 1 3 2;MOVE 20 1 1
-target tri 9 score -32 pairs 20->4
-units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u2->2(t7) u2->2(t7) u3->-1(t-1) u3->-1(t-1) u3->-1(t-1) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u1->4(t9) u20->-1(t-1) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u39->-1(t-1)  spawns [SPAWN 25 1 3]  tri 1:1
-turn 116 16ms score 55:123 units 19:22 tris 1/22 -> MOVE 20 1 1;SPAWN 25 1 3
-target tri 9 score -56 pairs 3->4
-units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u3->4(t9) u2->2(t7) u2->2(t7) u4->4(t9) u3->-1(t-1) u3->-1(t-1) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u39->-1(t-1) u25->-1(t-1)  spawns []  tri 0:0
-turn 117 12ms score 55:123 units 20:23 tris 0/22 -> MOVE 1 3 1;MOVE 3 4 1
-target tri 8 score -44 pairs 1->10
-units u3->10(t8) u1->-1(t-1) u1->-1(t-1) u2->2(t7) u2->2(t7) u3->-1(t-1) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u25->-1(t-1) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u39->-1(t-1)  spawns [SPAWN 4 3 25]  tri 1:0
-turn 118 12ms score 56:123 units 20:23 tris 1/22 -> MOVE 1 3 1;SPAWN 4 3 25
-target tri 8 score -56 pairs 3->10
-units u1->-1(t-1) u1->-1(t-1) u2->2(t7) u2->2(t7) u10->10(t8) u10->10(t8) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u25->-1(t-1) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u39->-1(t-1) u4->-1(t-1)  spawns []  tri 0:2
-turn 119 13ms score 56:125 units 21:23 tris 0/22 -> MOVE 3 10 2
-target tri 21 score -22 pairs 20->34,25->44
-units u1->-1(t-1) u1->-1(t-1) u2->2(t7) u2->2(t7) u3->-1(t-1) u3->-1(t-1) u4->-1(t-1) u4->-1(t-1) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u34->34(t21) u44->44(t21) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u39->-1(t-1)  spawns [SPAWN 3 4 10]  tri 1:2
-turn 120 18ms score 57:127 units 21:24 tris 1/22 -> MOVE 20 34 1;MOVE 25 44 1;SPAWN 3 4 10
-target tri 18 score -10 pairs 4->22,4->37
-units u1->-1(t-1) u1->-1(t-1) u3->-1(t-1) u3->-1(t-1) u37->22(t18) u37->37(t18) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u34->-1(t-1) u39->-1(t-1) u44->-1(t-1) u3->-1(t-1)  spawns [SPAWN 34 25 44]  tri 1:3
-turn 121 16ms score 58:130 units 20:25 tris 1/22 -> MOVE 4 37 2;SPAWN 34 25 44
-target tri 14 score 24 pairs 1->14,1->14,3->27,3->27,3->31
-units u14->14(t14) u14->14(t14) u31->27(t14) u31->27(t14) u31->31(t14) u5->5(t7) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u25->-1(t-1) u25->-1(t-1) u29->-1(t-1) u34->-1(t-1) u37->-1(t-1) u37->-1(t-1) u39->-1(t-1) u44->-1(t-1) u34->-1(t-1)  spawns [SPAWN 22 34 37]  tri 1:3
-turn 122 14ms score 59:133 units 21:26 tris 1/22 -> MOVE 1 14 2;MOVE 3 31 3;SPAWN 22 34 37
-target tri 14 score -32 pairs 29->27,9->27
-units u5->5(t7) u29->27(t14) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u14->14(t14) u14->14(t14) u25->-1(t-1) u25->-1(t-1) u14->27(t14) u27->27(t14) u27->27(t14) u31->31(t14) u34->-1(t-1) u34->-1(t-1) u37->-1(t-1) u37->-1(t-1) u39->-1(t-1) u44->-1(t-1) u22->-1(t-1)  spawns []  tri 0:2
-turn 123 13ms score 59:135 units 22:27 tris 0/22 -> MOVE 9 29 1;MOVE 29 14 1;MOVE 31 27 2
-target tri 15 score 60 pairs 29->15,9->15,9->26,9->26,10->30,10->30
-units u5->5(t7) u29->15(t15) u29->26(t15) u29->26(t15) u3->30(t15) u3->30(t15) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u22->-1(t-1) u25->-1(t-1) u25->-1(t-1) u27->-1(t-1) u27->-1(t-1) u14->15(t15) u31->-1(t-1) u34->-1(t-1) u34->-1(t-1) u37->-1(t-1) u37->-1(t-1) u39->-1(t-1) u44->-1(t-1)  spawns [SPAWN 31 14 27]  tri 1:1
-turn 124 17ms score 60:136 units 22:28 tris 1/22 -> MOVE 9 29 3;MOVE 10 3 2;MOVE 29 14 1;SPAWN 31 14 27
-target tri 15 score 36 pairs 27->15,27->15,14->15,14->30,14->30,31->26
-units u31->30(t15) u31->30(t15) u5->5(t7) u27->15(t15) u27->30(t15) u27->30(t15) u27->15(t15) u22->-1(t-1) u25->-1(t-1) u25->-1(t-1) u26->15(t15) u26->15(t15) u14->15(t15) u14->26(t15) u14->26(t15) u27->26(t15) u34->-1(t-1) u34->-1(t-1) u37->-1(t-1) u37->-1(t-1) u39->-1(t-1) u44->-1(t-1) u31->-1(t-1)  spawns []  tri 0:0
-turn 125 12ms score 60:136 units 23:29 tris 0/22 -> MOVE 3 31 2;MOVE 14 27 4;MOVE 27 26 2;MOVE 29 14 3;MOVE 31 27 1
-target tri 5 score 24 pairs 25->1,25->1,31->1,34->29,34->29,39->20
-units u5->5(t7) u27->15(t15) u27->26(t15) u27->26(t15) u22->-1(t-1) u1->1(t5) u1->1(t5) u15->15(t15) u15->15(t15) u26->15(t15) u26->30(t15) u26->30(t15) u26->15(t15) u26->26(t15) u27->30(t15) u27->30(t15) u3->1(t5) u20->29(t5) u20->29(t5) u37->-1(t-1) u37->-1(t-1) u20->20(t5) u44->-1(t-1)  spawns []  tri 0:0
-turn 126 14ms score 60:136 units 23:29 tris 0/22 -> MOVE 14 27 3;MOVE 25 1 2;MOVE 26 15 2;MOVE 27 26 5;MOVE 31 27 2;MOVE 31 3 1;MOVE 34 20 2;MOVE 39 20 1
-target tri 5 score -32 pairs 44->29,22->29
-units u1->1(t5) u1->1(t5) u1->1(t5) u5->5(t7) u15->15(t15) u15->15(t15) u29->29(t5) u29->29(t5) u20->20(t5) u34->29(t5) u15->15(t15) u30->30(t15) u30->30(t15) u15->15(t15) u26->26(t15) u26->15(t15) u26->26(t15) u26->26(t15) u26->30(t15) u26->30(t15) u37->-1(t-1) u37->-1(t-1) u20->29(t5)  spawns []  tri 0:0
-turn 127 14ms score 60:136 units 23:29 tris 0/22 -> MOVE 3 1 1;MOVE 20 29 2;MOVE 22 34 1;MOVE 26 15 2;MOVE 26 30 2;MOVE 27 26 5;MOVE 44 20 1
-target tri 12 score -44 pairs 34->9
-units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u20->-1(t-1) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u29->-1(t-1) u29->-1(t-1) u30->-1(t-1) u30->-1(t-1) u20->9(t12) u37->-1(t-1) u37->-1(t-1)  spawns [SPAWN 20 1 29,SPAWN 30 15 26]  tri 2:0
-turn 128 13ms score 62:136 units 22:29 tris 2/22 -> ATTACK 15 26 30 2;ATTACK 1 20 29 17;MOVE 34 20 1;SPAWN 20 1 29;SPAWN 30 15 26
-target tri 12 score -22 pairs 20->9,1->20
-units u20->20(t12) u1->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u9->9(t12) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u29->-1(t-1) u30->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:0
-turn 129 18ms score 62:136 units 16:23 tris 0/22 -> MOVE 1 20 1;MOVE 20 9 1
-target tri 12 score -56 pairs 1->29
-units u29->29(t12) u9->9(t12) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u20->20(t12) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u29->-1(t-1) u30->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:1
-turn 130 11ms score 62:137 units 16:23 tris 0/22 -> MOVE 1 29 1
-target tri 1 score -22 pairs 15->0,15->0,15->28
-units u9->-1(t-1) u0->0(t1) u0->0(t1) u28->28(t1) u20->-1(t-1) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u29->-1(t-1) u29->-1(t-1) u30->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns [SPAWN 9 20 29]  tri 1:0
-turn 131 14ms score 63:137 units 16:24 tris 1/22 -> MOVE 15 0 2;MOVE 15 28 1;SPAWN 9 20 29
-target tri 1 score 24 pairs 26->15,26->15,26->0,26->28
-units u0->0(t1) u0->0(t1) u9->-1(t-1) u20->-1(t-1) u20->-1(t-1) u15->15(t1) u15->15(t1) u15->0(t1) u15->28(t1) u26->-1(t-1) u28->28(t1) u29->-1(t-1) u29->-1(t-1) u30->-1(t-1) u37->-1(t-1) u37->-1(t-1) u9->-1(t-1)  spawns []  tri 0:0
-turn 132 12ms score 63:137 units 17:24 tris 0/22 -> MOVE 26 15 4
-target tri 1 score -44 pairs 26->28
-units u0->0(t1) u0->0(t1) u9->-1(t-1) u9->-1(t-1) u15->15(t1) u15->15(t1) u0->0(t1) u28->28(t1) u20->-1(t-1) u20->-1(t-1) u15->28(t1) u28->28(t1) u29->-1(t-1) u29->-1(t-1) u30->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:0
-turn 133 10ms score 63:137 units 17:24 tris 0/22 -> MOVE 15 0 1;MOVE 15 28 1;MOVE 26 15 1
-target tri 1 score -44 pairs 30->28
-units u0->0(t1) u0->0(t1) u0->0(t1) u9->-1(t-1) u9->-1(t-1) u15->15(t1) u15->15(t1) u28->28(t1) u20->-1(t-1) u20->-1(t-1) u28->28(t1) u28->28(t1) u29->-1(t-1) u29->-1(t-1) u15->28(t1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:0
-turn 134 15ms score 63:137 units 17:24 tris 0/22 -> MOVE 15 28 1;MOVE 30 15 1
-target tri 2 score 16 pairs 29->21,29->21,9->21,9->21
-units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u29->21(t2) u29->21(t2) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u20->-1(t-1) u20->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u14->21(t2) u14->21(t2) u37->-1(t-1) u37->-1(t-1)  spawns [SPAWN 0 15 28]  tri 1:0
-turn 135 11ms score 64:137 units 17:24 tris 1/22 -> ATTACK 0 15 28 21;MOVE 9 29 2;MOVE 29 14 2;SPAWN 0 15 28
-target tri 2 score -56 pairs 0->21,0->21
-units u21->21(t2) u21->21(t2) u27->21(t2) u27->21(t2) u15->-1(t-1) u15->-1(t-1) u20->-1(t-1) u20->-1(t-1) u28->-1(t-1) u28->-1(t-1) u14->21(t2) u14->21(t2) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:0
-turn 136 11ms score 64:137 units 14:21 tris 0/22 -> MOVE 0 21 2;MOVE 14 27 2;MOVE 29 14 2
-target tri 14 score -32 pairs 15->31
-units u27->21(t2) u27->21(t2) u26->31(t14) u15->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t2) u21->21(t2) u26->21(t2) u26->21(t2) u28->-1(t-1) u28->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:0
-turn 137 11ms score 64:137 units 14:21 tris 0/22 -> MOVE 14 27 2;MOVE 15 26 1;MOVE 27 26 2
-target tri 10 score -22 pairs 28->8,15->28
-units u28->28(t10) u20->-1(t-1) u20->-1(t-1) u21->21(t2) u21->21(t2) u27->31(t14) u15->21(t2) u15->21(t2) u26->21(t2) u26->21(t2) u8->8(t10) u28->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:1
-turn 138 12ms score 64:138 units 14:21 tris 0/22 -> MOVE 15 28 1;MOVE 26 27 1;MOVE 26 15 2;MOVE 27 26 2;MOVE 28 8 1
-target tri 14 score 2 pairs 20->14,20->31
-units u8->8(t10) u0->21(t2) u0->21(t2) u1->14(t14) u1->31(t14) u21->21(t2) u21->21(t2) u15->21(t2) u15->21(t2) u31->31(t14) u28->28(t10) u28->-1(t-1) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:0
-turn 139 12ms score 64:138 units 14:22 tris 0/22 -> MOVE 15 0 2;MOVE 20 1 2;MOVE 26 15 2;MOVE 27 31 1
-target tri 10 score -44 pairs 15->8
-units u0->-1(t-1) u0->-1(t-1) u14->14(t14) u3->31(t14) u8->8(t10) u28->8(t10) u15->-1(t-1) u21->-1(t-1) u21->-1(t-1) u28->28(t10) u28->-1(t-1) u31->31(t14) u37->-1(t-1) u37->-1(t-1)  spawns [SPAWN 0 21 28]  tri 1:0
-turn 140 11ms score 65:138 units 14:22 tris 1/22 -> MOVE 1 14 1;MOVE 1 3 1;MOVE 15 28 1;SPAWN 0 21 28
-target tri 10 score -56 pairs 21->8,21->8
-units u0->-1(t-1) u0->-1(t-1) u31->31(t14) u8->8(t10) u14->14(t14) u15->-1(t-1) u8->8(t10) u8->8(t10) u8->8(t10) u28->28(t10) u28->-1(t-1) u31->31(t14) u37->-1(t-1) u37->-1(t-1) u0->-1(t-1)  spawns []  tri 0:3
-turn 141 14ms score 65:141 units 15:22 tris 0/22 -> MOVE 3 31 1;MOVE 21 8 2;MOVE 28 8 1
-target tri 10 score -22 pairs 0->21,0->28
-units u21->21(t10) u28->28(t10) u0->-1(t-1) u8->8(t10) u8->8(t10) u8->8(t10) u8->8(t10) u14->14(t14) u15->-1(t-1) u28->28(t10) u28->-1(t-1) u31->31(t14) u31->31(t14) u37->-1(t-1) u37->-1(t-1)  spawns []  tri 0:2
-turn 142 11ms score 65:143 units 15:23 tris 0/22 -> MOVE 0 21 1;MOVE 0 28 1
-target tri 14 score -44 pairs 15->27
-units u0->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u14->14(t14) u26->27(t14) u21->-1(t-1) u28->-1(t-1) u28->-1(t-1) u28->-1(t-1) u31->31(t14) u31->31(t14) u37->-1(t-1) u37->-1(t-1)  spawns [SPAWN 21 8 28,SPAWN 38 8 21]  tri 2:2
-turn 143 14ms score 67:145 units 15:24 tris 2/22 -> ATTACK 8 21 28 28;MOVE 15 26 1;SPAWN 21 8 28;SPAWN 38 8 21
-target tri 4 score 2 pairs 26->29,37->29,37->1
-units u0->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u14->-1(t-1) u27->29(t4) u28->-1(t-1) u28->-1(t-1) u31->-1(t-1) u31->-1(t-1) u34->29(t4) u4->1(t4) u38->-1(t-1)  spawns [SPAWN 27 14 31]  tri 1:3
-turn 144 21ms score 68:148 units 13:22 tris 1/22 -> MOVE 26 27 1;MOVE 37 34 1;MOVE 37 4 1;SPAWN 27 14 31
-target tri 4 score -10 pairs 14->1,31->29
-units u0->-1(t-1) u3->1(t4) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u1->1(t4) u14->29(t4) u28->-1(t-1) u28->-1(t-1) u14->29(t4) u31->-1(t-1) u20->29(t4) u38->-1(t-1) u27->-1(t-1)  spawns []  tri 0:2
-turn 145 14ms score 68:150 units 14:23 tris 0/22 -> MOVE 4 3 1;MOVE 14 1 1;MOVE 27 14 1;MOVE 31 14 1;MOVE 34 20 1
-target tri 4 score -10 pairs 27->1,31->29
-units u0->-1(t-1) u1->1(t4) u1->1(t4) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u29->29(t4) u29->29(t4) u29->29(t4) u14->1(t4) u28->-1(t-1) u28->-1(t-1) u14->29(t4) u38->-1(t-1)  spawns []  tri 0:1
-turn 146 14ms score 68:151 units 14:24 tris 0/22 -> MOVE 3 1 1;MOVE 14 29 2;MOVE 20 29 1;MOVE 27 14 1;MOVE 31 14 1
-target tri 5 score 4 pairs 0->20,28->20,28->20
-units u15->20(t5) u1->-1(t-1) u1->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->20(t5) u15->20(t5) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u38->-1(t-1)  spawns [SPAWN 1 14 29]  tri 1:2
-turn 147 14ms score 69:153 units 14:25 tris 1/22 -> MOVE 0 15 1;MOVE 28 15 2;SPAWN 1 14 29
-target tri 5 score -56 pairs 1->20,1->20
-units u20->20(t5) u20->20(t5) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u14->-1(t-1) u14->-1(t-1) u26->20(t5) u26->20(t5) u26->20(t5) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u38->-1(t-1) u1->-1(t-1)  spawns []  tri 0:2
-turn 148 15ms score 69:155 units 15:26 tris 0/22 -> MOVE 1 20 2;MOVE 15 26 3
-target tri 12 score -20 pairs 14->9,14->9,26->9
-units u1->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u29->9(t12) u29->9(t12) u20->-1(t-1) u20->-1(t-1) u27->9(t12) u26->-1(t-1) u26->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u38->-1(t-1)  spawns [SPAWN 1 20 29]  tri 1:2
-turn 149 17ms score 70:157 units 15:27 tris 1/22 -> MOVE 14 29 2;MOVE 26 27 1;SPAWN 1 20 29
-target tri 12 score -56 pairs 20->9,20->9
-units u1->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u9->9(t12) u9->9(t12) u26->-1(t-1) u26->-1(t-1) u14->9(t12) u9->9(t12) u9->9(t12) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u38->-1(t-1) u1->-1(t-1)  spawns []  tri 0:2
-turn 150 12ms score 70:159 units 16:28 tris 0/22 -> MOVE 20 9 2;MOVE 27 14 1;MOVE 29 9 2
-target tri 12 score -56 pairs 1->20,1->20
-units u20->20(t12) u20->20(t12) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u9->9(t12) u9->9(t12) u9->9(t12) u9->9(t12) u29->9(t12) u26->-1(t-1) u26->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u38->-1(t-1)  spawns []  tri 0:4
-turn 151 15ms score 70:163 units 16:29 tris 0/22 -> MOVE 1 20 2;MOVE 14 29 1
-target tri 15 score 2 pairs 26->30,26->30,8->30,8->15
-units u28->30(t15) u28->15(t15) u8->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u9->-1(t-1) u20->-1(t-1) u20->-1(t-1) u30->30(t15) u30->30(t15) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u29->-1(t-1) u38->-1(t-1)  spawns [SPAWN 20 9 29,SPAWN 39 9 20]  tri 2:3
-turn 152 16ms score 72:166 units 16:30 tris 2/22 -> ATTACK 9 20 29 1;MOVE 8 28 2;MOVE 26 30 2;SPAWN 20 9 29;SPAWN 39 9 20
-target tri 21 score 9 pairs 20->25,29->25,29->25,9->34,9->34,9->44
-units u8->-1(t-1) u20->34(t21) u20->34(t21) u20->44(t21) u1->25(t21) u15->30(t15) u15->15(t15) u1->25(t21) u1->25(t21) u29->-1(t-1) u30->30(t15) u30->30(t15) u39->-1(t-1)  spawns []  tri 0:4
-turn 153 21ms score 72:170 units 13:29 tris 0/22 -> MOVE 9 20 3;MOVE 20 1 1;MOVE 28 15 2;MOVE 29 1 2
-target tri 15 score -32 pairs 8->26,29->26
-units u25->25(t21) u25->25(t21) u25->25(t21) u28->26(t15) u30->30(t15) u15->15(t15) u34->34(t21) u34->34(t21) u44->44(t21) u14->26(t15) u30->30(t15) u30->30(t15) u39->-1(t-1)  spawns []  tri 0:4
-turn 154 14ms score 72:174 units 13:30 tris 0/22 -> MOVE 1 25 3;MOVE 8 28 1;MOVE 15 30 1;MOVE 20 34 2;MOVE 20 44 1;MOVE 29 14 1
-target tri 16 score -56 pairs 39->20
-units u27->26(t15) u15->15(t15) u25->25(t21) u25->25(t21) u25->25(t21) u15->26(t15) u30->30(t15) u30->30(t15) u30->30(t15) u34->34(t21) u34->34(t21) u20->20(t16) u44->44(t21)  spawns []  tri 0:4
-turn 155 14ms score 72:178 units 13:31 tris 0/22 -> MOVE 14 27 1;MOVE 28 15 1;MOVE 39 20 1
-target tri 16 score -32 pairs 27->20
-units u15->-1(t-1) u15->-1(t-1) u20->20(t16) u25->-1(t-1) u25->-1(t-1) u25->-1(t-1) u14->20(t16) u30->-1(t-1) u30->-1(t-1) u30->-1(t-1) u34->-1(t-1) u34->-1(t-1) u44->-1(t-1)  spawns [SPAWN 26 15 30,SPAWN 44 25 34]  tri 2:2
-turn 156 19ms score 74:180 units 13:30 tris 2/22 -> ATTACK 25 34 44 1;MOVE 27 14 1;SPAWN 26 15 30;SPAWN 44 25 34
-target tri 9 score -22 pairs 25->3,25->4
-units u1->20(t16) u15->-1(t-1) u15->-1(t-1) u20->20(t16) u3->3(t9) u4->4(t9) u30->-1(t-1) u30->-1(t-1) u30->-1(t-1) u34->-1(t-1) u26->-1(t-1)  spawns []  tri 0:2
-turn 157 17ms score 74:182 units 11:28 tris 0/22 -> MOVE 14 1 1;MOVE 25 3 1;MOVE 25 4 1
-target tri 9 score -56 pairs 34->25
-units u20->20(t16) u3->3(t9) u4->4(t9) u15->-1(t-1) u15->-1(t-1) u20->20(t16) u26->-1(t-1) u30->-1(t-1) u30->-1(t-1) u30->-1(t-1) u25->25(t9)  spawns []  tri 0:5
-turn 158 12ms score 74:187 units 11:29 tris 0/22 -> MOVE 1 20 1;MOVE 34 25 1
-target tri 9 score -20 pairs 26->25
-units u3->3(t9) u4->4(t9) u15->-1(t-1) u15->-1(t-1) u20->20(t16) u20->20(t16) u25->25(t9) u27->25(t9) u30->-1(t-1) u30->-1(t-1) u30->-1(t-1)  spawns []  tri 0:4
-turn 159 16ms score 74:191 units 11:30 tris 0/22 -> MOVE 26 27 1
-target tri 1 score -10 pairs 15->28,15->28,30->28,30->0,30->0
-units u3->3(t9) u4->4(t9) u28->28(t1) u28->28(t1) u20->20(t16) u20->20(t16) u25->25(t9) u14->25(t9) u15->28(t1) u2->0(t1) u2->0(t1)  spawns []  tri 0:3
-turn 160 16ms score 74:194 units 11:31 tris 0/22 -> MOVE 15 28 2;MOVE 27 14 1;MOVE 30 15 1;MOVE 30 2 2
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u1->25(t9) u28->28(t1) u20->20(t16) u20->20(t16) u25->25(t9) u28->28(t1) u28->28(t1)  spawns []  tri 0:2
-turn 161 14ms score 74:196 units 11:32 tris 0/22 -> MOVE 2 0 2;MOVE 14 1 1;MOVE 15 28 1
-units u0->0(t1) u0->0(t1) u25->25(t9) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:1
-turn 162 13ms score 74:197 units 11:33 tris 0/22 -> MOVE 1 25 1
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:0
-turn 163 16ms score 74:197 units 11:34 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:2
-turn 164 15ms score 74:199 units 11:34 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:1
-turn 165 15ms score 74:200 units 11:35 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:1
-turn 166 17ms score 74:201 units 11:36 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:1
-turn 167 15ms score 74:202 units 11:37 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:0
-turn 168 15ms score 74:202 units 11:38 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:0
-turn 169 14ms score 74:202 units 11:38 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:1
-turn 170 13ms score 74:203 units 11:38 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:2
-turn 171 13ms score 74:205 units 11:39 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9) u28->28(t1) u28->28(t1) u28->28(t1)  spawns []  tri 0:1
-turn 172 14ms score 74:206 units 11:40 tris 0/22 -> WAIT
-units u0->0(t1) u0->0(t1) u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:2
-turn 173 16ms score 74:208 units 8:41 tris 0/22 -> WAIT
-units u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:1
-turn 174 15ms score 74:209 units 6:42 tris 0/22 -> WAIT
-units u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:2
-turn 175 14ms score 74:211 units 6:43 tris 0/22 -> WAIT
-units u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:3
-turn 176 13ms score 74:214 units 6:44 tris 0/22 -> WAIT
-units u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:2
-turn 177 12ms score 74:216 units 6:45 tris 0/22 -> WAIT
-units u3->3(t9) u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:1
-turn 178 15ms score 74:217 units 6:46 tris 0/22 -> WAIT
-units u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:2
-turn 179 14ms score 74:219 units 5:46 tris 0/22 -> WAIT
-units u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:3
-turn 180 11ms score 74:222 units 5:46 tris 0/22 -> WAIT
-units u4->4(t9) u20->20(t16) u20->20(t16) u25->25(t9) u25->25(t9)  spawns []  tri 0:4
-turn 181 12ms score 74:226 units 5:46 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:3
-turn 182 15ms score 74:229 units 2:43 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:2
-turn 183 15ms score 74:231 units 2:44 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:1
-turn 184 14ms score 74:232 units 2:45 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:1
-turn 185 16ms score 74:233 units 2:46 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:1
-turn 186 11ms score 74:234 units 2:46 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:1
-turn 187 12ms score 74:235 units 2:46 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:1
-turn 188 12ms score 74:236 units 2:46 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:1
-turn 189 14ms score 74:237 units 2:46 tris 0/22 -> WAIT
-units u20->20(t16) u20->20(t16)  spawns []  tri 0:3
-turn 190 11ms score 74:240 units 2:46 tris 0/22 -> WAIT
-D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:802
+2026-11-08 09:22:36
+target tri 11 score -56 pairs 7->42
+units u42->42(t11) u16->-1(t-1) u29->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value -95
+turn 1 8ms score 0:0 units 3:3 tris 0/28 -> MOVE 7 42 1
+target tri 1 score -44 pairs 29->0
+units u16->-1(t-1) u31->0(t1) u42->-1(t-1)  spawns [SPAWN 7 16 42]  tri 1:0
+searched 5 candidates, target -1, budget -1, value 1256.4
+turn 2 30ms score 1:0 units 3:3 tris 1/28 -> MOVE 29 31 1;SPAWN 7 16 42
+target tri 0 score -56 pairs 16->0
+units u0->0(t0) u0->0(t1) u42->-1(t-1) u7->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target 0, budget 0, value 1253.3
+turn 3 20ms score 1:0 units 4:3 tris 0/28 -> MOVE 42 0 1
+target tri 12 score 54 pairs 7->8
+units u0->-1(t-1) u16->8(t12) u16->-1(t-1) u31->-1(t-1)  spawns [SPAWN 42 0 16,SPAWN 0 16 31]  tri 2:0
+searched 5 candidates, target -1, budget -1, value 804.9
+turn 4 22ms score 3:0 units 4:3 tris 2/28 -> MOVE 7 16 1;SPAWN 42 0 16;SPAWN 0 16 31
+target tri 12 score 24 pairs 31->8,0->10,0->33
+units u10->10(t12) u31->8(t12) u16->-1(t-1) u8->8(t12) u10->33(t12) u42->-1(t-1)  spawns []  tri 0:1
+searched 5 candidates, target 12, budget 0, value 540.3
+turn 5 19ms score 3:1 units 6:3 tris 0/28 -> MOVE 31 8 1;MOVE 0 10 2
+target tri 12 score -32 pairs 16->33
+units u8->8(t12) u10->10(t12) u33->33(t12) u0->33(t12) u42->-1(t-1) u16->-1(t-1)  spawns [SPAWN 8 10 39]  tri 1:0
+searched 5 candidates, target -1, budget -1, value 652.5999999999999
+turn 6 18ms score 4:1 units 6:4 tris 1/28 -> MOVE 10 33 1;MOVE 16 0 1;SPAWN 8 10 39
+target tri 16 score 2 pairs 0->15,16->27
+units u10->15(t16) u8->-1(t-1) u10->-1(t-1) u0->27(t16) u33->-1(t-1) u42->-1(t-1) u8->-1(t-1)  spawns [SPAWN 8 10 33]  tri 1:0
+searched 5 candidates, target 16, budget -1, value 1170.5
+turn 7 16ms score 5:1 units 7:4 tris 1/28 -> MOVE 8 10 1;MOVE 33 3 1;SPAWN 8 10 33
+target tri 5 score -22 pairs 3->12,10->27
+units u10->27(t16) u8->-1(t-1) u8->-1(t-1) u15->15(t16) u27->27(t5) u42->-1(t-1) u12->12(t5) u16->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 315.6
+turn 8 15ms score 5:1 units 8:4 tris 0/28 -> MOVE 0 10 1;MOVE 10 15 1;MOVE 10 27 1;MOVE 3 12 1
+target tri 5 score -44 pairs 8->3
+units u33->3(t5) u8->-1(t-1) u10->-1(t-1) u12->12(t5) u15->-1(t-1) u16->-1(t-1) u27->27(t5) u42->-1(t-1)  spawns [SPAWN 10 15 27]  tri 1:1
+searched 5 candidates, target -1, budget -1, value 1753.8000000000002
+turn 9 18ms score 6:2 units 8:4 tris 1/28 -> MOVE 8 33 1;SPAWN 10 15 27
+target tri 19 score -56 pairs 15->20
+units u8->-1(t-1) u10->-1(t-1) u12->12(t5) u20->20(t19) u16->-1(t-1) u27->27(t5) u3->3(t5) u42->-1(t-1) u10->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 1941.8
+turn 10 17ms score 6:2 units 9:5 tris 0/28 -> MOVE 15 20 1;MOVE 33 3 1
+target tri 23 score -56 pairs 10->15
+units u3->-1(t-1) u8->-1(t-1) u15->15(t23) u10->-1(t-1) u12->-1(t-1) u16->-1(t-1) u20->-1(t-1) u27->-1(t-1) u42->-1(t-1)  spawns [SPAWN 3 12 27,SPAWN 12 20 27]  tri 2:1
+searched 5 candidates, target -1, budget -1, value 998.8
+turn 11 15ms score 8:3 units 9:5 tris 2/28 -> MOVE 10 15 1;SPAWN 3 12 27;SPAWN 12 20 27
+target tri 18 score -56 pairs 12->21,12->21
+units u3->-1(t-1) u8->-1(t-1) u10->-1(t-1) u21->21(t18) u15->-1(t-1) u16->-1(t-1) u20->-1(t-1) u27->-1(t-1) u42->-1(t-1) u3->-1(t-1) u21->21(t18)  spawns [SPAWN 15 20 27]  tri 1:0
+searched 5 candidates, target -1, budget -1, value 1617.9
+turn 12 19ms score 9:3 units 11:6 tris 1/28 -> MOVE 12 21 2;SPAWN 15 20 27
+target tri 9 score -56 pairs 15->5
+units u3->-1(t-1) u3->-1(t-1) u8->-1(t-1) u10->-1(t-1) u5->5(t9) u16->-1(t-1) u20->-1(t-1) u21->21(t18) u21->21(t18) u27->-1(t-1) u42->-1(t-1) u15->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 1220.4
+turn 13 17ms score 9:3 units 12:6 tris 0/28 -> MOVE 15 5 1
+target tri 8 score -44 pairs 27->13
+units u3->-1(t-1) u3->-1(t-1) u5->-1(t-1) u8->-1(t-1) u10->-1(t-1) u15->-1(t-1) u16->-1(t-1) u20->-1(t-1) u21->21(t18) u21->21(t18) u20->13(t8) u42->-1(t-1)  spawns [SPAWN 5 15 20]  tri 1:0
+searched 5 candidates, target 8, budget -1, value 2006.8
+turn 14 14ms score 10:3 units 12:6 tris 1/28 -> SPAWN 5 15 20
+target tri 8 score -22 pairs 5->20,15->20,20->13
+units u3->-1(t-1) u3->-1(t-1) u20->20(t8) u8->-1(t-1) u10->-1(t-1) u20->20(t8) u16->-1(t-1) u13->13(t8) u21->21(t18) u21->21(t18) u42->-1(t-1) u5->-1(t-1) u27->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 946.6999999999999
+turn 15 17ms score 10:3 units 13:6 tris 0/28 -> MOVE 5 20 1;MOVE 15 20 1;MOVE 20 13 1
+target tri 8 score -56 pairs 5->20
+units u3->-1(t-1) u3->-1(t-1) u20->20(t8) u8->-1(t-1) u10->-1(t-1) u13->13(t8) u16->-1(t-1) u20->20(t8) u20->20(t8) u21->21(t18) u21->21(t18) u27->-1(t-1) u42->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 1030.5
+turn 16 10ms score 10:3 units 13:6 tris 0/28 -> MOVE 5 20 1
+target tri 18 score -56 pairs 3->12,3->12
+units u12->12(t18) u12->12(t18) u8->-1(t-1) u10->-1(t-1) u13->13(t8) u16->-1(t-1) u20->20(t8) u20->20(t8) u20->20(t8) u21->21(t18) u21->21(t18) u27->-1(t-1) u42->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target 20, budget 0, value 2425.8999999999996
+turn 17 12ms score 10:3 units 13:6 tris 0/28 -> MOVE 27 20 1
+target tri 8 score -44 pairs 10->5
+units u8->-1(t-1) u15->5(t8) u13->13(t8) u16->-1(t-1) u20->20(t8) u20->20(t8) u20->20(t8) u21->21(t18) u21->21(t18) u42->-1(t-1) u3->-1(t-1) u3->-1(t-1) u20->-1(t-1)  spawns [SPAWN 13 20 21]  tri 1:0
+searched 5 candidates, target -1, budget -1, value 2143.8999999999996
+turn 18 10ms score 11:3 units 13:6 tris 1/28 -> MOVE 10 15 1;SPAWN 13 20 21
+target tri 8 score -56 pairs 20->5
+units u3->-1(t-1) u3->-1(t-1) u8->-1(t-1) u13->13(t8) u5->5(t8) u16->-1(t-1) u20->20(t8) u20->20(t8) u20->20(t8) u5->5(t8) u21->21(t18) u21->21(t18) u42->-1(t-1) u13->-1(t-1)  spawns []  tri 0:1
+searched 5 candidates, target -1, budget -1, value 1272.4
+turn 19 15ms score 11:4 units 14:6 tris 0/28 -> MOVE 15 5 1;MOVE 20 5 1
+target tri 4 score 14 pairs 3->2,3->26
+units u12->2(t4) u12->26(t4) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u13->-1(t-1) u13->-1(t-1) u16->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t18) u21->21(t18) u42->-1(t-1)  spawns [SPAWN 5 13 20]  tri 1:0
+searched 5 candidates, target -1, budget -1, value 2199.8999999999996
+turn 20 18ms score 12:4 units 14:7 tris 1/28 -> MOVE 3 12 2;SPAWN 5 13 20
+target tri 18 score -56 pairs 13->21,13->21,20->21
+units u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u20->2(t4) u21->26(t4) u21->21(t18) u21->21(t18) u16->-1(t-1) u21->21(t18) u20->-1(t-1) u20->-1(t-1) u21->21(t18) u21->21(t18) u42->-1(t-1) u5->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 2187.8
+turn 21 15ms score 12:4 units 15:7 tris 0/28 -> MOVE 12 20 1;MOVE 12 21 1;MOVE 13 21 2;MOVE 20 21 1
+target tri 18 score -56 pairs 20->12
+units u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u16->-1(t-1) u13->2(t4) u12->12(t18) u20->-1(t-1) u26->26(t4) u21->21(t18) u21->21(t18) u21->21(t18) u21->21(t18) u21->21(t18) u42->-1(t-1)  spawns []  tri 0:0
+searched 5 candidates, target -1, budget -1, value 2910.8
+turn 22 11ms score 12:4 units 15:7 tris 0/28 -> MOVE 20 13 1;MOVE 20 12 1;MOVE 21 26 1
+target tri 21 score -44 pairs 5->26,5->26
+units u13->26(t21) u13->26(t21) u5->-1(t-1) u8->-1(t-1) u12->-1(t-1) u2->2(t4) u16->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->26(t4) u42->-1(t-1)  spawns []  tri 1:0
+searched 5 candidates, target 5, budget 0, value 2423.8
+turn 23 9ms score 13:4 units 15:7 tris 1/28 -> MOVE 8 33 1;MOVE 20 27 1
+target tri 5 score -56 pairs 27->3
+units u5->-1(t-1) u12->-1(t-1) u26->26(t21) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->26(t4) u42->-1(t-1) u5->-1(t-1) u5->-1(t-1) u3->3(t5) u33->-1(t-1)  spawns []  tri 1:1
+searched 5 candidates, target 5, budget 0, value 1433
+turn 24 11ms score 14:5 units 15:7 tris 1/28 -> MOVE 33 3 1
+target tri 6 score -44 pairs 13->4
+units u3->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u12->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->26(t21) u42->-1(t-1) u21->4(t6) u27->-1(t-1)  spawns [SPAWN 20 12 21]  tri 2:0
+searched 5 candidates, target 16, budget -1, value 1479.9
+turn 25 16ms score 16:5 units 15:8 tris 2/28 -> MOVE 5 15 1;SPAWN 3 12 27
+target tri 16 score -56 pairs 27->10
+units u3->-1(t-1) u5->-1(t-1) u5->-1(t-1) u12->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u10->10(t16) u42->-1(t-1) u3->-1(t-1) u13->-1(t-1) u15->-1(t-1)  spawns []  tri 2:0
+searched 5 candidates, target -1, budget -1, value 3139.6
+turn 26 12ms score 18:5 units 16:8 tris 2/28 -> MOVE 27 10 1
+target tri 16 score -56 pairs 3->27
+units u27->27(t16) u3->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->10(t16) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u42->-1(t-1)  spawns []  tri 2:0
+searched 5 candidates, target -1, budget -1, value 2767.8
+turn 27 11ms score 20:5 units 16:8 tris 2/28 -> MOVE 3 27 1
+target tri 4 score -44 pairs 5->2
+units u3->-1(t-1) u13->2(t4) u5->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u27->-1(t-1) u42->-1(t-1)  spawns []  tri 3:0
+searched 5 candidates, target -1, budget -1, value 2195.6
+turn 28 11ms score 23:5 units 16:8 tris 3/28 -> MOVE 5 13 1
+target tri 6 score -44 pairs 3->4
+units u12->4(t6) u5->-1(t-1) u10->-1(t-1) u12->-1(t-1) u2->2(t4) u13->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u27->-1(t-1) u42->-1(t-1)  spawns []  tri 3:0
+searched 5 candidates, target -1, budget -1, value 2150.6
+turn 29 13ms score 26:5 units 16:8 tris 3/28 -> MOVE 3 12 1;MOVE 13 2 1
+target tri 6 score -32 pairs 5->4
+units u2->-1(t-1) u13->4(t6) u10->-1(t-1) u4->4(t6) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u27->-1(t-1) u42->-1(t-1)  spawns [SPAWN 20 12 21]  tri 4:2
+searched 5 candidates, target 12, budget 0, value 2004
+turn 30 12ms score 30:7 units 16:8 tris 4/28 -> MOVE 15 10 1;MOVE 12 3 1;SPAWN 15 10 27
+target tri 6 score -44 pairs 27->4,3->4
+units u2->-1(t-1) u10->-1(t-1) u12->-1(t-1) u21->4(t6) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u12->4(t6) u42->-1(t-1) u12->4(t6) u5->-1(t-1) u10->-1(t-1)  spawns []  tri 3:1
+searched 5 candidates, target -1, budget -1, value 2984.8
+turn 31 16ms score 33:8 units 17:9 tris 3/28 -> MOVE 13 21 1;MOVE 27 12 1;MOVE 3 12 1
+target tri 6 score -32 pairs 5->4
+units u2->-1(t-1) u13->4(t6) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u4->4(t6) u4->4(t6) u15->-1(t-1) u16->-1(t-1) u4->4(t6) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u42->-1(t-1)  spawns [SPAWN 20 12 21]  tri 3:2
+searched 5 candidates, target 22, budget -1, value 1618.9
+turn 32 19ms score 36:10 units 17:10 tris 3/28 -> MOVE 4 14 1;MOVE 12 4 1;SPAWN 2 13 26
+target tri 7 score -44 pairs 2->14
+units u26->14(t7) u4->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u42->-1(t-1) u2->-1(t-1) u5->-1(t-1) u12->-1(t-1) u21->-1(t-1)  spawns [SPAWN 20 12 21]  tri 3:1
+searched 5 candidates, target -1, budget -1, value 1996.9
+turn 33 19ms score 39:11 units 18:11 tris 3/28 -> MOVE 2 26 1;SPAWN 20 12 21
+target tri 22 score -44 pairs 2->14
+units u26->14(t22) u4->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u12->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u14->14(t7) u26->-1(t-1) u42->-1(t-1) u20->-1(t-1)  spawns [SPAWN 4 12 21]  tri 2:0
+searched 5 candidates, target -1, budget -1, value 2721.8999999999996
+turn 34 17ms score 41:11 units 19:12 tris 2/28 -> MOVE 2 26 1;MOVE 26 14 1;SPAWN 4 12 21
+target tri 7 score -56 pairs 4->14
+units u14->14(t7) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u12->-1(t-1) u14->14(t7) u15->-1(t-1) u16->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u14->14(t22) u26->-1(t-1) u42->-1(t-1) u4->-1(t-1)  spawns []  tri 1:1
+searched 5 candidates, target -1, budget -1, value 1293
+turn 35 16ms score 42:12 units 20:12 tris 1/28 -> MOVE 4 14 1;MOVE 26 14 1
+target tri 17 score -32 pairs 5->11,12->11,12->11,20->11
+units u4->-1(t-1) u13->11(t17) u10->-1(t-1) u10->-1(t-1) u4->11(t17) u4->11(t17) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u16->-1(t-1) u13->11(t17) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u42->-1(t-1)  spawns [SPAWN 4 14 21]  tri 3:1
+searched 5 candidates, target 12, budget -1, value 770.9000000000001
+turn 36 20ms score 45:13 units 20:13 tris 3/28 -> MOVE 3 33 1;MOVE 12 3 1;SPAWN 4 14 21
+target tri 12 score -22 pairs 10->8,10->33
+units u4->-1(t-1) u14->11(t17) u8->8(t12) u33->33(t12) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u16->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u42->-1(t-1) u3->-1(t-1) u5->-1(t-1) u12->-1(t-1) u20->-1(t-1)  spawns [SPAWN 13 21 26]  tri 2:0
+searched 5 candidates, target -1, budget -1, value 1916.8999999999999
+turn 37 12ms score 47:13 units 21:14 tris 2/28 -> MOVE 4 14 1;MOVE 10 8 1;MOVE 10 33 1;SPAWN 13 21 26
+target tri 12 score -56 pairs 15->10
+units u3->-1(t-1) u4->-1(t-1) u5->-1(t-1) u8->8(t12) u12->-1(t-1) u11->11(t17) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u10->10(t12) u16->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u33->33(t12) u42->-1(t-1) u13->-1(t-1)  spawns []  tri 1:1
+searched 5 candidates, target -1, budget -1, value 2487
+turn 38 17ms score 48:14 units 22:14 tris 1/28 -> MOVE 14 11 1;MOVE 15 10 1
+target tri 17 score 24 pairs 4->14,12->14,13->11,5->26
+units u3->-1(t-1) u14->14(t17) u13->26(t17) u8->-1(t-1) u10->-1(t-1) u11->11(t17) u4->14(t17) u26->11(t17) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u33->-1(t-1) u42->-1(t-1)  spawns [SPAWN 14 21 26]  tri 3:0
+searched 5 candidates, target 24, budget -1, value 2857.8999999999996
+turn 39 15ms score 51:14 units 22:15 tris 3/28 -> MOVE 14 34 1;SPAWN 26 14 21
+target tri 17 score -22 pairs 14->11,26->11,21->26
+units u3->-1(t-1) u14->14(t17) u8->-1(t-1) u10->-1(t-1) u11->11(t17) u26->26(t17) u14->14(t17) u11->11(t17) u16->-1(t-1) u20->-1(t-1) u26->26(t17) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u11->11(t17) u11->11(t17) u33->-1(t-1) u42->-1(t-1) u5->-1(t-1) u12->-1(t-1) u34->-1(t-1)  spawns []  tri 2:0
+searched 5 candidates, target 24, budget 0, value 3573.8
+turn 40 16ms score 53:14 units 23:15 tris 2/28 -> MOVE 4 18 1;MOVE 14 34 1
+target tri 24 score -56 pairs 34->40
+units u3->-1(t-1) u5->-1(t-1) u8->-1(t-1) u10->-1(t-1) u11->11(t17) u12->-1(t-1) u14->14(t17) u16->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->26(t17) u26->26(t17) u33->-1(t-1) u40->40(t24) u42->-1(t-1) u13->-1(t-1) u18->-1(t-1) u21->-1(t-1) u34->-1(t-1)  spawns []  tri 2:0
+searched 5 candidates, target -1, budget -1, value 3900.1
+turn 41 13ms score 55:14 units 23:15 tris 2/28 -> MOVE 34 40 1
+target tri 14 score 2 pairs 13->9,5->32
+units u3->-1(t-1) u13->32(t14) u8->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->-1(t-1) u2->9(t14) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u26->-1(t-1) u33->-1(t-1) u34->-1(t-1) u40->-1(t-1) u42->-1(t-1)  spawns [SPAWN 8 10 33]  tri 4:1
+searched 5 candidates, target 14, budget 0, value 2110
+turn 42 13ms score 59:15 units 23:14 tris 4/28 -> MOVE 14 11 1;MOVE 26 11 2;MOVE 13 2 1;SPAWN 14 11 26
+target tri 14 score -22 pairs 11->9,11->32
+units u32->9(t14) u3->-1(t-1) u8->-1(t-1) u10->-1(t-1) u9->9(t14) u12->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u33->-1(t-1) u34->-1(t-1) u40->-1(t-1) u42->-1(t-1) u5->-1(t-1) u32->32(t14) u11->-1(t-1) u11->-1(t-1)  spawns []  tri 3:3
+searched 5 candidates, target -1, budget -1, value 1600.8
+turn 43 19ms score 62:18 units 24:15 tris 3/28 -> MOVE 2 32 1;MOVE 11 9 1;MOVE 11 32 1
+target tri 19 score 9 pairs 3->12,20->12,5->20,12->20,21->27,21->27
+units u12->12(t19) u20->20(t19) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t19) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u12->12(t19) u12->27(t19) u12->27(t19) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u32->-1(t-1) u32->-1(t-1) u33->-1(t-1) u34->-1(t-1) u40->-1(t-1) u42->-1(t-1)  spawns [SPAWN 8 10 33]  tri 5:2
+searched 5 candidates, target 4, budget 0, value 3721
+turn 44 16ms score 67:20 units 24:16 tris 5/28 -> MOVE 5 13 1;MOVE 20 13 1;MOVE 32 2 2;MOVE 11 26 1;MOVE 12 20 1;MOVE 21 20 1
+target tri 19 score 9 pairs 21->12,21->12,21->12,3->27,21->27,21->20
+units u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u11->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->20(t19) u20->20(t19) u12->12(t19) u12->12(t19) u12->12(t19) u12->27(t19) u33->-1(t-1) u34->-1(t-1) u40->-1(t-1) u42->-1(t-1) u2->-1(t-1) u2->-1(t-1) u27->27(t19) u13->-1(t-1) u13->-1(t-1) u20->20(t19) u26->-1(t-1)  spawns [SPAWN 10 8 33]  tri 6:1
+searched 5 candidates, target -1, budget -1, value 3343.7
+turn 45 16ms score 73:21 units 24:17 tris 6/28 -> MOVE 21 12 4;MOVE 3 27 1;MOVE 21 20 1;SPAWN 10 8 33
+target tri 19 score 14 pairs 33->27,14->27,16->27,42->20
+units u2->-1(t-1) u2->-1(t-1) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->12(t19) u12->12(t19) u12->12(t19) u27->27(t19) u13->-1(t-1) u13->-1(t-1) u4->27(t19) u0->27(t19) u18->-1(t-1) u20->20(t19) u20->20(t19) u20->20(t19) u26->-1(t-1) u27->27(t19) u3->27(t19) u34->-1(t-1) u40->-1(t-1) u0->20(t19) u10->-1(t-1)  spawns [SPAWN 26 2 13]  tri 5:0
+searched 5 candidates, target -1, budget -1, value 3471.6
+turn 46 15ms score 78:21 units 25:18 tris 5/28 -> MOVE 12 27 1;MOVE 14 4 1;MOVE 16 0 1;MOVE 33 3 1;MOVE 42 0 1;SPAWN 26 2 13
+target tri 19 score -44 pairs 13->12
+units u10->27(t19) u10->20(t19) u2->-1(t-1) u2->-1(t-1) u27->27(t19) u12->27(t19) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->12(t19) u12->12(t19) u12->12(t19) u20->12(t19) u13->-1(t-1) u18->-1(t-1) u20->20(t19) u20->20(t19) u20->20(t19) u26->-1(t-1) u27->27(t19) u27->27(t19) u34->-1(t-1) u40->-1(t-1) u26->-1(t-1)  spawns [SPAWN 32 9 11]  tri 4:0
+searched 5 candidates, target -1, budget -1, value 3868.8
+turn 47 13ms score 82:21 units 26:18 tris 4/28 -> MOVE 0 10 2;MOVE 3 27 1;MOVE 4 12 1;MOVE 13 20 1;SPAWN 32 9 11
+target tri 23 score -32 pairs 13->15,2->15
+units u13->15(t23) u2->-1(t-1) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u5->15(t23) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u34->-1(t-1) u40->-1(t-1) u32->-1(t-1)  spawns [SPAWN 11 9 38]  tri 4:1
+searched 5 candidates, target 23, budget 0, value 2825.1000000000004
+turn 48 15ms score 86:22 units 27:18 tris 4/28 -> MOVE 13 5 1;MOVE 2 13 1;MOVE 10 15 1;SPAWN 11 9 38
+target tri 23 score -32 pairs 2->15
+units u13->15(t23) u15->15(t23) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u5->15(t23) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u32->-1(t-1) u34->-1(t-1) u40->-1(t-1) u11->-1(t-1) u15->-1(t-1)  spawns []  tri 3:0
+searched 5 candidates, target -1, budget -1, value 3162.1000000000004
+turn 49 13ms score 89:22 units 28:19 tris 3/28 -> MOVE 2 13 1;MOVE 5 15 1;MOVE 13 5 1
+target tri 23 score -56 pairs 15->20
+units u15->15(t23) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u5->15(t23) u15->15(t23) u20->20(t23) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u32->-1(t-1) u34->-1(t-1) u40->-1(t-1)  spawns []  tri 3:0
+searched 5 candidates, target -1, budget -1, value 3289.7
+turn 50 13ms score 92:22 units 28:19 tris 3/28 -> MOVE 5 15 1;MOVE 13 5 1;MOVE 15 20 1
+target tri 23 score -44 pairs 26->20
+units u15->15(t23) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u15->15(t23) u15->15(t23) u18->-1(t-1) u20->20(t23) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u13->20(t23) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u32->-1(t-1) u34->-1(t-1) u40->-1(t-1)  spawns []  tri 3:3
+searched 5 candidates, target -1, budget -1, value 2764.1
+turn 51 12ms score 95:25 units 28:19 tris 3/28 -> MOVE 5 15 1;MOVE 26 13 1
+target tri 27 score 2 pairs 11->23,11->37
+units u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u1->23(t27) u1->37(t27) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u32->-1(t-1) u34->-1(t-1) u40->-1(t-1)  spawns [SPAWN 8 10 39]  tri 4:3
+searched 5 candidates, target 27, budget 0, value 1240.9
+turn 52 24ms score 99:28 units 28:20 tris 4/28 -> MOVE 11 1 1;MOVE 18 40 1;SPAWN 18 34 40
+target tri 27 score -22 pairs 40->23,40->37
+units u23->23(t27) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u32->-1(t-1) u34->-1(t-1) u23->23(t27) u11->-1(t-1) u37->37(t27)  spawns [SPAWN 8 10 39]  tri 3:2
+searched 5 candidates, target -1, budget -1, value 1107
+turn 53 19ms score 102:30 units 28:21 tris 3/28 -> MOVE 1 23 1;MOVE 40 23 1;MOVE 40 37 1;SPAWN 8 10 39
+target tri 0 score 24 pairs 10->0,8->16,8->31
+units u31->16(t0) u9->-1(t-1) u0->0(t0) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u32->-1(t-1) u34->-1(t-1) u37->-1(t-1) u31->31(t0)  spawns [SPAWN 12 20 27]  tri 3:1
+searched 5 candidates, target -1, budget -1, value 1479.9
+turn 54 16ms score 105:31 units 29:22 tris 3/28 -> MOVE 8 31 2;MOVE 10 0 1;SPAWN 12 20 27
+target tri 0 score -44 pairs 10->16
+units u0->0(t0) u9->-1(t-1) u0->16(t0) u10->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u16->16(t0) u31->31(t0) u32->-1(t-1) u34->-1(t-1) u37->-1(t-1) u12->-1(t-1)  spawns [SPAWN 15 20 27]  tri 2:0
+searched 5 candidates, target -1, budget -1, value 450.3
+turn 55 14ms score 107:31 units 30:23 tris 2/28 -> MOVE 10 0 1;MOVE 31 16 1;SPAWN 15 20 27
+target tri 1 score -44 pairs 10->42
+units u0->-1(t-1) u0->-1(t-1) u9->-1(t-1) u0->42(t1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u32->-1(t-1) u34->-1(t-1) u37->-1(t-1) u15->-1(t-1)  spawns []  tri 2:1
+searched 5 candidates, target -1, budget -1, value 2577
+turn 56 13ms score 109:32 units 31:23 tris 2/28 -> MOVE 10 0 1
+target tri 1 score -32 pairs 15->42
+units u0->-1(t-1) u0->-1(t-1) u42->42(t1) u9->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u10->42(t1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u32->-1(t-1) u34->-1(t-1) u37->-1(t-1)  spawns [SPAWN 0 16 31]  tri 2:0
+searched 5 candidates, target -1, budget -1, value 2912.8999999999996
+turn 57 18ms score 111:32 units 31:24 tris 2/28 -> MOVE 0 42 1;MOVE 15 10 1;SPAWN 0 16 31
+target tri 12 score -10 pairs 10->8,12->33
+units u0->-1(t-1) u0->-1(t-1) u9->-1(t-1) u8->8(t12) u11->-1(t-1) u3->33(t12) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u32->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u0->-1(t-1)  spawns []  tri 3:0
+searched 5 candidates, target -1, budget -1, value 3441
+turn 58 15ms score 114:32 units 32:24 tris 3/28 -> MOVE 10 8 1;MOVE 12 3 1
+target tri 4 score -22 pairs 11->26,13->26,32->2
+units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u33->33(t12) u8->8(t12) u9->-1(t-1) u26->26(t4) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u26->26(t4) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u2->2(t4) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 3:1
+searched 5 candidates, target 12, budget 0, value 4301.4
+turn 59 14ms score 117:33 units 32:24 tris 3/28 -> MOVE 0 10 1;MOVE 3 33 1
+target tri 4 score -22 pairs 11->26,13->26,32->2
+units u0->-1(t-1) u0->-1(t-1) u8->-1(t-1) u9->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u10->-1(t-1) u26->26(t4) u26->26(t4) u2->2(t4)  spawns [SPAWN 0 16 42]  tri 5:1
+searched 5 candidates, target -1, budget -1, value 5122
+turn 60 17ms score 122:34 units 32:23 tris 5/28 -> MOVE 11 26 1;MOVE 13 26 1;MOVE 32 2 1;SPAWN 0 16 42
+target tri 4 score -56 pairs 20->13
+units u0->-1(t-1) u0->-1(t-1) u2->2(t4) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u13->13(t4) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->26(t4) u26->26(t4) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u0->-1(t-1)  spawns [SPAWN 7 16 42]  tri 4:1
+searched 5 candidates, target -1, budget -1, value 4207.9
+turn 61 19ms score 126:35 units 33:24 tris 4/28 -> MOVE 20 13 1;SPAWN 7 16 42
+target tri 21 score -56 pairs 12->21,12->21,12->21,12->21
+units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u2->-1(t-1) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u21->21(t21) u21->21(t21) u21->21(t21) u21->21(t21) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u7->-1(t-1)  spawns [SPAWN 2 13 26]  tri 4:0
+searched 5 candidates, target 21, budget -1, value 4062.8
+turn 62 16ms score 130:35 units 34:25 tris 4/28 -> MOVE 4 12 2;MOVE 20 12 1;MOVE 2 26 1
+target tri 21 score -22 pairs 20->13,20->21
+units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u7->-1(t-1) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u13->13(t21) u21->21(t21) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u26->-1(t-1)  spawns [SPAWN 2 13 26]  tri 4:0
+searched 5 candidates, target -1, budget -1, value 4077.4
+turn 63 11ms score 134:35 units 34:25 tris 4/28 -> MOVE 20 13 1;MOVE 20 21 1;SPAWN 2 13 26
+target tri 21 score -56 pairs 13->26
+units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u7->-1(t-1) u8->-1(t-1) u9->-1(t-1) u10->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u26->26(t21) u13->13(t21) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->21(t21) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u2->-1(t-1)  spawns []  tri 1:2
+searched 5 candidates, target -1, budget -1, value 2278.8
+turn 64 19ms score 135:37 units 35:25 tris 1/28 -> MOVE 13 26 1
+target tri 17 score -22 pairs 9->11,26->11,26->14
+units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u2->-1(t-1) u7->-1(t-1) u8->-1(t-1) u11->11(t17) u10->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->13(t21) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->21(t21) u23->-1(t-1) u23->-1(t-1) u26->26(t21) u11->11(t17) u14->14(t17) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 1:1
+searched 5 candidates, target -1, budget -1, value 3914
+turn 65 18ms score 136:38 units 35:26 tris 1/28 -> MOVE 9 11 1;MOVE 26 11 1;MOVE 26 14 1
+target tri 17 score -56 pairs 34->14
+units u0->-1(t-1) u0->-1(t-1) u0->-1(t-1) u2->-1(t-1) u7->-1(t-1) u8->-1(t-1) u10->-1(t-1) u11->11(t17) u11->11(t17) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u14->14(t17) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u14->14(t17) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 2:0
+searched 5 candidates, target 17, budget 0, value 2759.3
+turn 66 19ms score 138:38 units 35:27 tris 2/28 -> MOVE 21 14 1
+target tri 12 score -56 pairs 0->10,0->10,0->10
+units u10->10(t12) u10->10(t12) u10->10(t12) u2->-1(t-1) u7->-1(t-1) u8->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1) u34->-1(t-1)  spawns []  tri 3:0
+searched 5 candidates, target -1, budget -1, value 4479.8
+turn 67 15ms score 141:38 units 35:27 tris 3/28 -> MOVE 0 10 3
+target tri 22 score -56 pairs 12->21
+units u2->-1(t-1) u7->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u21->21(t22) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns [SPAWN 8 10 33]  tri 5:2
+searched 5 candidates, target -1, budget -1, value 2921.7
+turn 68 13ms score 146:40 units 35:27 tris 5/28 -> MOVE 12 21 1;SPAWN 8 10 33
+target tri 7 score -56 pairs 12->4
+units u2->-1(t-1) u7->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u4->4(t7) u12->-1(t-1) u12->-1(t-1) u12->-1(t-1) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u8->-1(t-1)  spawns [SPAWN 11 14 26]  tri 5:1
+searched 5 candidates, target -1, budget -1, value 3976.5
+turn 69 13ms score 151:41 units 36:28 tris 5/28 -> MOVE 12 4 1;SPAWN 11 14 26
+target tri 7 score -22 pairs 12->21,12->21,11->14
+units u2->-1(t-1) u4->4(t7) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u14->14(t7) u11->-1(t-1) u21->21(t7) u21->21(t7) u12->-1(t-1) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u11->-1(t-1)  spawns [SPAWN 8 10 39]  tri 4:2
+searched 5 candidates, target -1, budget -1, value 4009.7999999999997
+turn 70 16ms score 155:43 units 37:29 tris 4/28 -> MOVE 11 14 1;MOVE 12 21 2;SPAWN 8 10 39
+target tri 18 score -37 pairs 12->20,15->20,15->20,15->20,27->20,27->3
+units u2->-1(t-1) u4->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t18) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u20->20(t18) u20->20(t18) u20->20(t18) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u20->20(t18) u3->3(t18) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u8->-1(t-1)  spawns [SPAWN 26 13 21]  tri 4:1
+searched 5 candidates, target -1, budget -1, value 4102.799999999999
+turn 71 14ms score 159:44 units 38:30 tris 4/28 -> MOVE 12 20 1;MOVE 15 20 3;MOVE 27 20 1;MOVE 27 3 1;SPAWN 26 13 21
+target tri 8 score -22 pairs 13->20,27->20,20->5
+units u2->-1(t-1) u3->3(t18) u4->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u20->20(t8) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u5->5(t8) u20->20(t18) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u20->20(t8) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u26->-1(t-1)  spawns []  tri 3:1
+searched 5 candidates, target 25, budget -1, value 3541
+turn 72 19ms score 162:45 units 39:31 tris 3/28 -> MOVE 5 19 1;MOVE 15 35 1;MOVE 0 22 1
+target tri 8 score -22 pairs 13->5,2->13
+units u13->13(t8) u3->3(t18) u4->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->20(t8) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u5->5(t8) u27->-1(t-1)  spawns [SPAWN 4 14 21]  tri 3:0
+searched 5 candidates, target -1, budget -1, value 4008.2000000000003
+turn 73 11ms score 165:45 units 39:32 tris 3/28 -> MOVE 2 13 1;MOVE 13 5 1;SPAWN 4 14 21
+target tri 8 score -44 pairs 27->20,4->20
+units u3->3(t18) u12->20(t8) u5->5(t8) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u11->-1(t-1) u13->13(t8) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->20(t8) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u20->20(t8) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u4->-1(t-1)  spawns []  tri 2:2
+searched 5 candidates, target 25, budget -1, value 1477.8
+turn 74 21ms score 167:47 units 40:32 tris 2/28 -> MOVE 15 35 1;MOVE 0 22 1
+target tri 8 score -10 pairs 4->13,11->13,27->20
+units u3->3(t18) u21->13(t8) u5->5(t8) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u26->13(t8) u11->-1(t-1) u13->13(t8) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->20(t8) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u4->-1(t-1) u20->20(t8)  spawns [SPAWN 14 21 26]  tri 2:2
+searched 5 candidates, target -1, budget -1, value 1963.9
+turn 75 17ms score 169:49 units 40:33 tris 2/28 -> MOVE 4 21 1;MOVE 11 26 1;MOVE 27 20 1;SPAWN 14 21 26
+target tri 7 score -22 pairs 14->4,14->4,14->4,4->21
+units u3->3(t18) u21->21(t7) u5->5(t8) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u13->13(t8) u4->4(t7) u4->4(t7) u4->4(t7) u16->-1(t-1) u18->-1(t-1) u20->20(t8) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t8) u13->13(t8) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u23->-1(t-1) u13->13(t8) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u14->-1(t-1)  spawns [SPAWN 23 37 40]  tri 1:1
+searched 5 candidates, target 10, budget 0, value 2414.6000000000004
+turn 76 13ms score 170:50 units 41:34 tris 1/28 -> MOVE 11 1 1;MOVE 23 1 2
+target tri 7 score -56 pairs 14->21
+units u3->3(t18) u4->4(t7) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u13->-1(t-1) u21->21(t7) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->-1(t-1) u21->21(t7) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u26->-1(t-1)  spawns [SPAWN 23 37 40,SPAWN 5 13 20]  tri 2:0
+searched 5 candidates, target -1, budget -1, value 4517.4
+turn 77 15ms score 172:50 units 41:35 tris 2/28 -> MOVE 14 21 1;SPAWN 23 37 40;SPAWN 5 13 20
+target tri 6 score -56 pairs 20->12
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u3->3(t18) u4->-1(t-1) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u12->12(t6) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->20(t18) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u5->-1(t-1) u23->-1(t-1)  spawns []  tri 1:0
+searched 5 candidates, target -1, budget -1, value 4261.1
+turn 78 16ms score 173:50 units 43:35 tris 1/28 -> MOVE 20 12 1
+target tri 19 score -56 pairs 3->27
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u27->27(t19) u4->-1(t-1) u5->-1(t-1) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 3:3
+searched 5 candidates, target -1, budget -1, value 2505.3
+turn 79 16ms score 176:53 units 43:35 tris 3/28 -> MOVE 3 27 1
+target tri 20 score -56 pairs 13->21,26->21
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u5->-1(t-1) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u21->21(t20) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u21->21(t20) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns [SPAWN 4 12 21]  tri 3:2
+searched 5 candidates, target -1, budget -1, value 3427.1000000000004
+turn 80 17ms score 179:55 units 43:36 tris 3/28 -> MOVE 13 21 1;MOVE 26 21 1;SPAWN 4 12 21
+target tri 20 score -56 pairs 5->13
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u13->13(t20) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u4->-1(t-1)  spawns [SPAWN 4 14 21]  tri 2:1
+searched 5 candidates, target 20, budget -1, value 3238.1000000000004
+turn 81 12ms score 181:56 units 44:37 tris 2/28 -> SPAWN 4 14 21
+target tri 20 score -56 pairs 5->13
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u4->-1(t-1) u13->13(t20) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u4->-1(t-1) u5->-1(t-1)  spawns []  tri 1:0
+searched 5 candidates, target 20, budget -1, value 3282.7
+turn 82 10ms score 182:56 units 45:38 tris 1/28 -> WAIT
+target tri 19 score -56 pairs 10->27,10->27
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u4->-1(t-1) u4->-1(t-1) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u27->27(t19) u27->27(t19) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u5->-1(t-1)  spawns []  tri 1:0
+searched 5 candidates, target -1, budget -1, value 3039.7
+turn 83 10ms score 183:56 units 45:38 tris 1/28 -> MOVE 10 27 2
+target tri 20 score -56 pairs 5->13
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u4->-1(t-1) u4->-1(t-1) u13->13(t20) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u27->27(t19) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 1:1
+searched 5 candidates, target -1, budget -1, value 2518.5
+turn 84 13ms score 184:57 units 45:38 tris 1/28 -> MOVE 5 13 1
+target tri 12 score -56 pairs 8->10,8->10
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u4->-1(t-1) u4->-1(t-1) u5->-1(t-1) u7->-1(t-1) u10->10(t12) u10->10(t12) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u27->27(t19) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 1:0
+searched 5 candidates, target -1, budget -1, value 2181.6000000000004
+turn 85 13ms score 185:57 units 45:39 tris 1/28 -> MOVE 8 10 2
+target tri 12 score -56 pairs 10->8
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u4->-1(t-1) u4->-1(t-1) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u10->10(t12) u10->10(t12) u8->8(t12) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u27->27(t19) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 1:0
+searched 5 candidates, target -1, budget -1, value 2425.9
+turn 86 10ms score 186:57 units 45:39 tris 1/28 -> MOVE 10 8 1
+target tri 16 score -56 pairs 5->15
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u4->-1(t-1) u4->-1(t-1) u15->15(t16) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u14->-1(t-1) u14->-1(t-1) u14->-1(t-1) u16->-1(t-1) u18->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t20) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u27->27(t19) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 3:2
+searched 5 candidates, target 19, budget 0, value 2993.5
+turn 87 18ms score 189:59 units 45:38 tris 3/28 -> MOVE 13 5 1;MOVE 20 5 4;MOVE 5 13 1;MOVE 20 13 2;MOVE 21 13 1;MOVE 10 15 1
+target tri 19 score -44 pairs 5->20,5->20,5->20,5->20,5->20,13->20,13->20,13->20,4->20,4->20,4->20,14->20,14->20,14->20
+units u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u12->20(t19) u12->20(t19) u12->20(t19) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u21->20(t19) u21->20(t19) u21->20(t19) u15->-1(t-1) u16->-1(t-1) u18->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u27->27(t19) u27->27(t19) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u34->-1(t-1) u37->-1(t-1) u42->-1(t-1) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19)  spawns []  tri 4:2
+searched 5 candidates, target -1, budget -1, value 3462.2
+turn 88 17ms score 193:61 units 45:39 tris 4/28 -> MOVE 4 12 3;MOVE 14 21 3;MOVE 5 20 5;MOVE 13 20 3
+target tri 19 score -20 pairs 26->20,26->20,26->20,18->20,34->20,1->20
+units u11->20(t19) u1->-1(t-1) u1->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u20->20(t19) u20->20(t19) u20->20(t19) u12->-1(t-1) u13->13(t20) u15->-1(t-1) u16->-1(t-1) u4->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u20->20(t19) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u13->20(t19) u13->20(t19) u13->20(t19) u27->27(t19) u27->27(t19) u27->27(t19) u31->-1(t-1) u33->-1(t-1) u14->20(t19) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 4:2
+searched 5 candidates, target -1, budget -1, value 2634.1000000000004
+turn 89 14ms score 197:63 units 45:40 tris 4/28 -> MOVE 1 11 1;MOVE 12 20 3;MOVE 18 4 1;MOVE 21 20 3;MOVE 26 13 3;MOVE 34 14 1
+target tri 20 score -44 pairs 4->13
+units u1->-1(t-1) u1->-1(t-1) u21->13(t20) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u12->-1(t-1) u13->13(t20) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u14->-1(t-1) u15->-1(t-1) u16->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 6:1
+searched 5 candidates, target 8, budget -1, value 1174.2
+turn 90 13ms score 203:64 units 45:41 tris 6/28 -> MOVE 5 13 5;MOVE 15 5 1;MOVE 26 2 1
+target tri 20 score -44 pairs 5->13,11->13
+units u1->-1(t-1) u1->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u26->13(t20) u12->-1(t-1) u13->13(t20) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u14->-1(t-1) u16->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u13->13(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1) u4->-1(t-1) u13->13(t20)  spawns []  tri 6:0
+searched 5 candidates, target -1, budget -1, value 4780.299999999999
+turn 91 18ms score 209:64 units 45:42 tris 6/28 -> MOVE 11 26 1;MOVE 21 13 1;MOVE 5 13 1
+target tri 20 score -56 pairs 13->20
+units u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u20->20(t20) u13->-1(t-1) u13->-1(t-1) u13->13(t20) u13->13(t20) u14->-1(t-1) u16->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u13->13(t20) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 6:0
+searched 5 candidates, target -1, budget -1, value 4537.299999999999
+turn 92 8ms score 215:64 units 45:42 tris 6/28 -> MOVE 13 20 1;MOVE 26 13 1
+target tri 8 score -56 pairs 13->5,13->5
+units u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u5->5(t8) u5->5(t8) u13->13(t20) u13->13(t20) u13->13(t20) u14->-1(t-1) u16->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 6:3
+searched 5 candidates, target 8, budget 0, value 3328.7000000000003
+turn 93 12ms score 221:67 units 45:42 tris 6/28 -> MOVE 10 15 2
+target tri 8 score -56 pairs 13->5
+units u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u13->13(t20) u14->-1(t-1) u16->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1) u5->5(t8) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1)  spawns []  tri 6:2
+searched 5 candidates, target -1, budget -1, value 2596.6000000000004
+turn 94 11ms score 227:69 units 45:43 tris 6/28 -> MOVE 13 5 1
+target tri 20 score -56 pairs 4->21,14->21
+units u1->-1(t-1) u1->-1(t-1) u21->21(t20) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u13->13(t20) u13->-1(t-1) u21->21(t20) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 7:1
+searched 5 candidates, target -1, budget -1, value 4633.9
+turn 95 13ms score 234:70 units 45:44 tris 7/28 -> MOVE 4 21 1;MOVE 14 21 1
+target tri 2 score 12 pairs 23->1,1->17,1->30
+units u17->17(t2) u30->30(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u13->13(t20) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u1->1(t2) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1)  spawns []  tri 5:3
+searched 5 candidates, target 25, budget -1, value 1343
+turn 96 14ms score 239:73 units 45:45 tris 5/28 -> MOVE 13 5 1
+target tri 2 score -10 pairs 1->17,23->30
+units u1->1(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u13->13(t20) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1) u17->17(t2) u5->-1(t-1) u1->30(t2)  spawns []  tri 5:3
+searched 5 candidates, target 25, budget 0, value 1658
+turn 97 13ms score 244:76 units 45:45 tris 5/28 -> MOVE 5 19 2;MOVE 15 35 1
+target tri 25 score -56 pairs 19->41
+units u1->1(t2) u30->30(t2) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u13->13(t20) u15->-1(t-1) u16->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u37->-1(t-1) u42->-1(t-1) u41->41(t25) u19->-1(t-1) u23->-1(t-1) u35->-1(t-1)  spawns []  tri 5:3
+searched 5 candidates, target 25, budget -1, value 1201
+turn 98 12ms score 249:79 units 45:45 tris 5/28 -> MOVE 13 5 1
+target tri 25 score -56 pairs 19->41
+units u1->1(t2) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u15->-1(t-1) u16->-1(t-1) u41->41(t25) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u23->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u35->-1(t-1) u37->-1(t-1) u42->-1(t-1) u1->-1(t-1) u5->-1(t-1) u19->-1(t-1)  spawns []  tri 5:3
+searched 5 candidates, target -1, budget -1, value -1360.9
+turn 99 10ms score 254:82 units 45:45 tris 5/28 -> MOVE 19 41 1
+target tri 2 score -10 pairs 1->17,23->30
+units u1->1(t2) u17->17(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u15->-1(t-1) u16->-1(t-1) u19->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u1->30(t2) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u35->-1(t-1) u37->-1(t-1) u41->-1(t-1) u42->-1(t-1)  spawns []  tri 6:4
+searched 5 candidates, target 26, budget 0, value -394.9
+turn 100 14ms score 260:86 units 45:45 tris 6/28 -> MOVE 16 0 1;MOVE 19 41 1
+target tri 2 score 2 pairs 23->17,37->30
+units u1->1(t2) u30->30(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u13->13(t20) u15->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u35->-1(t-1) u23->30(t2) u41->-1(t-1) u42->-1(t-1) u0->-1(t-1) u1->17(t2) u41->-1(t-1)  spawns []  tri 6:5
+searched 5 candidates, target 3, budget -1, value 2096.2
+turn 101 9ms score 266:91 units 45:45 tris 6/28 -> MOVE 23 1 1;MOVE 13 26 1
+target tri 2 score 2 pairs 1->17,26->30
+units u0->-1(t-1) u1->1(t2) u17->17(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u15->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u42->-1(t-1) u17->17(t2) u11->30(t2) u37->-1(t-1)  spawns []  tri 6:5
+searched 5 candidates, target -1, budget -1, value 910
+turn 102 8ms score 272:96 units 45:45 tris 6/28 -> MOVE 1 17 2;MOVE 26 11 1
+target tri 2 score -32 pairs 37->30
+units u0->-1(t-1) u1->1(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u1->30(t2) u12->-1(t-1) u13->13(t20) u13->13(t20) u15->-1(t-1) u17->17(t2) u17->17(t2) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u33->-1(t-1) u35->-1(t-1) u23->30(t2) u41->-1(t-1) u41->-1(t-1) u42->-1(t-1)  spawns []  tri 6:5
+searched 5 candidates, target -1, budget -1, value 91
+turn 103 11ms score 278:101 units 45:45 tris 6/28 -> MOVE 11 1 1;MOVE 37 23 1
+target tri 26 score 2 pairs 0->22,31->36
+units u22->22(t26) u1->1(t2) u30->30(t2) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u15->-1(t-1) u17->17(t2) u17->17(t2) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u1->30(t2) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u0->36(t26) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u42->-1(t-1)  spawns []  tri 6:5
+searched 5 candidates, target -1, budget -1, value 1718
+turn 104 9ms score 284:106 units 45:45 tris 6/28 -> MOVE 0 22 1;MOVE 1 30 1;MOVE 23 1 1;MOVE 31 0 1
+target tri 3 score 16 pairs 33->43
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u30->-1(t-1) u3->43(t3) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u42->-1(t-1)  spawns []  tri 8:5
+searched 5 candidates, target -1, budget -1, value 2578
+turn 105 10ms score 292:111 units 45:45 tris 8/28 -> MOVE 33 3 1
+target tri 3 score 28 pairs 0->43
+units u10->43(t3) u1->-1(t-1) u1->-1(t-1) u12->43(t3) u5->-1(t-1) u7->-1(t-1) u8->-1(t-1) u8->-1(t-1) u12->-1(t-1) u13->13(t20) u13->13(t20) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u30->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u42->-1(t-1)  spawns []  tri 8:5
+searched 5 candidates, target -1, budget -1, value 2763
+turn 106 9ms score 300:116 units 45:45 tris 8/28 -> MOVE 0 10 1;MOVE 3 12 1
+target tri 0 score 12 pairs 42->0,7->16,8->31
+units u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u16->16(t0) u31->31(t0) u8->-1(t-1) u15->43(t3) u4->43(t3) u12->-1(t-1) u13->13(t20) u13->13(t20) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u30->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u0->0(t0)  spawns []  tri 8:5
+searched 5 candidates, target -1, budget -1, value 6335.700000000001
+turn 107 10ms score 308:121 units 45:45 tris 8/28 -> MOVE 7 16 1;MOVE 8 31 1;MOVE 10 15 1;MOVE 12 4 1;MOVE 42 0 1
+target tri 3 score 28 pairs 8->43
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u14->43(t3) u5->-1(t-1) u10->43(t3) u12->-1(t-1) u13->13(t20) u13->13(t20) u5->43(t3) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u30->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 9:5
+searched 5 candidates, target -1, budget -1, value 2057
+turn 108 12ms score 317:126 units 45:45 tris 9/28 -> MOVE 4 14 1;MOVE 8 10 1;MOVE 15 5 1
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u13->43(t3) u15->43(t3) u12->-1(t-1) u13->13(t20) u13->13(t20) u11->43(t3) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u30->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 9:6
+searched 5 candidates, target 3, budget 0, value 1161
+turn 109 11ms score 326:132 units 45:45 tris 9/28 -> MOVE 30 1 1
+target tri 3 score -32 pairs 14->43
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u12->-1(t-1) u26->43(t3) u13->13(t20) u5->43(t3) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u1->-1(t-1) u5->-1(t-1) u10->-1(t-1) u11->43(t3)  spawns []  tri 9:6
+searched 5 candidates, target -1, budget -1, value 3290
+turn 110 8ms score 335:138 units 45:45 tris 9/28 -> MOVE 13 26 1;MOVE 15 5 1;MOVE 14 11 1
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u13->43(t3) u5->-1(t-1) u10->-1(t-1) u1->43(t3) u12->-1(t-1) u13->13(t20) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u11->43(t3) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 9:6
+searched 5 candidates, target -1, budget -1, value 875
+turn 111 9ms score 344:144 units 45:45 tris 9/28 -> MOVE 5 13 1;MOVE 11 1 1;MOVE 26 11 1
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u43->43(t3) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u1->43(t3) u12->-1(t-1) u26->43(t3) u13->13(t20) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 9:7
+searched 5 candidates, target -1, budget -1, value 1856
+turn 112 12ms score 353:151 units 45:45 tris 9/28 -> MOVE 1 43 1;MOVE 11 1 1;MOVE 13 26 1
+target tri 6 score 5 pairs 26->21
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u21->21(t6) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u43->-1(t-1)  spawns []  tri 11:7
+searched 5 candidates, target -1, budget -1, value 1059
+turn 113 9ms score 364:158 units 45:45 tris 11/28 -> MOVE 26 21 1
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t6) u22->-1(t-1) u27->-1(t-1) u27->-1(t-1) u27->-1(t-1) u31->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u43->-1(t-1)  spawns []  tri 11:7
+searched 5 candidates, target 13, budget 0, value 1575
+turn 114 9ms score 375:165 units 45:45 tris 11/28 -> MOVE 0 10 1;MOVE 27 10 3;MOVE 5 15 2;MOVE 10 33 1;MOVE 31 8 1;MOVE 4 12 3;MOVE 16 0 1;MOVE 20 15 9
+target tri 6 score 23 pairs 33->21,8->21
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->21(t6) u22->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u43->-1(t-1) u10->21(t6) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u3->21(t6)  spawns []  tri 11:7
+searched 5 candidates, target 27, budget -1, value 1900
+turn 115 10ms score 386:172 units 45:45 tris 11/28 -> MOVE 1 23 2;MOVE 4 18 2;MOVE 14 34 2;MOVE 43 1 1;MOVE 21 4 1
+target tri 6 score -20 pairs 4->21,33->21,8->21
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u10->-1(t-1) u15->21(t6) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t20) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->20(t20) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u21->21(t6) u10->21(t6) u23->-1(t-1) u23->-1(t-1) u3->21(t6)  spawns []  tri 11:7
+searched 5 candidates, target 6, budget 0, value 1868
+turn 116 8ms score 397:179 units 45:45 tris 11/28 -> MOVE 20 13 6;MOVE 21 13 1;MOVE 21 14 1;MOVE 13 26 1;MOVE 21 26 3
+target tri 17 score -56 pairs 14->11,26->11,26->11
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u15->21(t6) u12->-1(t-1) u13->13(t20) u20->21(t6) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u22->-1(t-1) u23->-1(t-1) u23->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u4->-1(t-1) u8->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u11->11(t17) u11->11(t17) u11->11(t17) u26->-1(t-1) u26->-1(t-1) u33->-1(t-1)  spawns []  tri 11:7
+searched 5 candidates, target 6, budget 0, value 936.8
+turn 117 15ms score 408:186 units 45:45 tris 11/28 -> MOVE 13 21 7;MOVE 14 21 1
+target tri 7 score -56 pairs 26->14
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u22->-1(t-1) u23->-1(t-1) u23->-1(t-1) u14->14(t7) u26->-1(t-1) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u10->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u26->-1(t-1) u26->-1(t-1)  spawns []  tri 12:7
+searched 5 candidates, target -1, budget -1, value 3705
+turn 118 20ms score 420:193 units 45:45 tris 12/28 -> MOVE 26 14 1
+target tri 22 score -32 pairs 23->26
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u1->26(t22) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 13:7
+searched 5 candidates, target 21, budget -1, value 3184.3999999999996
+turn 119 16ms score 433:200 units 45:45 tris 13/28 -> MOVE 13 2 1;MOVE 11 26 3;MOVE 13 26 1;MOVE 5 13 2;MOVE 20 13 1;MOVE 15 5 2;MOVE 1 11 1
+target tri 22 score -56 pairs 11->26
+units u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u4->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u23->-1(t-1) u26->-1(t-1) u26->-1(t-1) u26->-1(t-1) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u5->-1(t-1) u5->-1(t-1) u26->26(t22) u23->-1(t-1)  spawns []  tri 13:7
+searched 5 candidates, target 21, budget 0, value 3079.3999999999996
+turn 120 16ms score 446:207 units 45:45 tris 13/28 -> MOVE 13 2 1;MOVE 13 5 2;MOVE 13 26 2;MOVE 1 11 2;MOVE 26 11 1;MOVE 20 13 1;MOVE 26 13 1;MOVE 15 5 1;MOVE 15 20 1
+target tri 17 score -56 pairs 11->26,11->26,11->26
+units u0->-1(t-1) u4->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u5->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u11->-1(t-1) u13->-1(t-1) u20->-1(t-1)  spawns []  tri 13:7
+searched 5 candidates, target 17, budget -1, value 5491.9
+turn 121 10ms score 459:214 units 45:45 tris 13/28 -> MOVE 2 13 1;MOVE 4 21 1;MOVE 12 21 1;MOVE 13 21 1
+target tri 17 score -56 pairs 11->26,11->26,11->26
+units u0->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u26->26(t17) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->-1(t-1) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u26->26(t17) u26->26(t17) u11->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1)  spawns []  tri 13:7
+searched 5 candidates, target 17, budget -1, value 4379.3
+turn 122 20ms score 472:221 units 45:45 tris 13/28 -> MOVE 2 26 1;MOVE 13 26 3
+target tri 17 score -56 pairs 11->26,11->26,11->26
+units u0->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u26->26(t17) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u23->-1(t-1) u23->-1(t-1) u26->26(t17) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u26->26(t17) u26->26(t17) u11->-1(t-1)  spawns []  tri 13:7
+searched 5 candidates, target -1, budget -1, value 3289
+turn 123 10ms score 485:228 units 45:45 tris 13/28 -> MOVE 11 26 3
+target tri 17 score -44 pairs 23->11,23->11
+units u0->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u8->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u11->-1(t-1) u14->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u20->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u1->11(t17) u1->11(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u33->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target 21, budget 0, value 3855.2
+turn 124 14ms score 499:235 units 45:45 tris 14/28 -> MOVE 5 13 3;MOVE 20 13 1;MOVE 11 26 1;MOVE 14 21 1;MOVE 15 5 2
+target tri 21 score -35 pairs 8->13,33->13,23->13,23->13
+units u0->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->13(t21) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u3->13(t21) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u21->-1(t-1) u1->13(t21) u1->13(t21) u26->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4005
+turn 125 14ms score 513:242 units 45:45 tris 14/28 -> MOVE 8 10 1;MOVE 33 3 1;MOVE 23 1 2
+units u0->-1(t-1) u11->13(t21) u11->13(t21) u12->13(t21) u5->-1(t-1) u5->-1(t-1) u15->13(t21) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target 11, budget 0, value 7393.5
+turn 126 11ms score 527:249 units 45:45 tris 14/28 -> MOVE 0 16 1;MOVE 10 0 2
+target tri 21 score -20 pairs 3->13
+units u0->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u5->13(t21) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u12->13(t21) u16->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4433
+turn 127 8ms score 541:256 units 45:45 tris 14/28 -> MOVE 15 5 1;MOVE 3 12 1
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u13->13(t21) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u20->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target 21, budget -1, value 8338.5
+turn 128 11ms score 555:263 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1) u5->-1(t-1) u12->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 129 10ms score 569:270 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 130 10ms score 583:277 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 131 11ms score 597:284 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 132 7ms score 611:291 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 133 12ms score 625:298 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 134 8ms score 639:305 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 135 10ms score 653:312 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 136 12ms score 667:319 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 137 10ms score 681:326 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 138 11ms score 695:333 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 139 12ms score 709:340 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 140 11ms score 723:347 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 141 11ms score 737:354 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 142 7ms score 751:361 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 143 12ms score 765:368 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 144 10ms score 779:375 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 145 12ms score 793:382 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 146 10ms score 807:389 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 147 9ms score 821:396 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 148 12ms score 835:403 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 149 11ms score 849:410 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 150 10ms score 863:417 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 151 11ms score 877:424 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 152 10ms score 891:431 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 153 10ms score 905:438 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 154 14ms score 919:445 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 155 10ms score 933:452 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 156 11ms score 947:459 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 157 8ms score 961:466 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 158 9ms score 975:473 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 159 10ms score 989:480 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 160 10ms score 1003:487 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 161 9ms score 1017:494 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 162 8ms score 1031:501 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 163 11ms score 1045:508 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 164 7ms score 1059:515 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 165 12ms score 1073:522 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 166 9ms score 1087:529 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 167 9ms score 1101:536 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 168 12ms score 1115:543 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 169 8ms score 1129:550 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 170 11ms score 1143:557 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 171 9ms score 1157:564 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 172 11ms score 1171:571 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 173 12ms score 1185:578 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 174 9ms score 1199:585 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 175 11ms score 1213:592 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 176 13ms score 1227:599 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 177 10ms score 1241:606 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 178 11ms score 1255:613 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 179 10ms score 1269:620 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 180 9ms score 1283:627 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 181 11ms score 1297:634 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 182 10ms score 1311:641 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 183 9ms score 1325:648 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 184 9ms score 1339:655 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 185 9ms score 1353:662 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 186 10ms score 1367:669 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 187 10ms score 1381:676 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 188 11ms score 1395:683 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 189 10ms score 1409:690 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 190 10ms score 1423:697 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 191 10ms score 1437:704 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 192 15ms score 1451:711 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 193 11ms score 1465:718 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 194 9ms score 1479:725 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 195 11ms score 1493:732 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 196 10ms score 1507:739 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 2607
+turn 197 14ms score 1521:746 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 8338.5
+turn 198 10ms score 1535:753 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 4255
+turn 199 7ms score 1549:760 units 45:45 tris 14/28 -> WAIT
+units u0->-1(t-1) u0->-1(t-1) u1->-1(t-1) u1->-1(t-1) u5->-1(t-1) u5->-1(t-1) u5->-1(t-1) u10->-1(t-1) u10->-1(t-1) u10->-1(t-1) u12->-1(t-1) u13->13(t21) u13->-1(t-1) u13->-1(t-1) u13->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u15->-1(t-1) u16->-1(t-1) u17->-1(t-1) u17->-1(t-1) u21->21(t20) u21->21(t20) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u21->-1(t-1) u22->-1(t-1) u26->26(t17) u26->26(t17) u26->26(t17) u26->26(t17) u26->-1(t-1) u35->-1(t-1) u41->-1(t-1) u41->-1(t-1)  spawns []  tri 14:7
+searched 5 candidates, target -1, budget -1, value 7241.5
+turn 200 10ms score 1563:767 units 45:45 tris 14/28 -> WAIT
+D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:736
 				node.my = inputs[1];
 				        ^
 
 TypeError: Cannot set properties of undefined (setting 'my')
-    at ai_MainAi.main (D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:802:13)
-    at D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:1022:11
-    at Object.<anonymous> (D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:1023:3)
+    at ai_MainAi.main (D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:736:13)
+    at D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:1902:11
+    at Object.<anonymous> (D:\Projekte\CodinGame\multi - bot programming\Fall Challenge 2026 - Try Angle-Catch\dest\ai.js:1903:3)
     at Module._compile (node:internal/modules/cjs/loader:1929:14)
     at Object..js (node:internal/modules/cjs/loader:2060:10)
     at Module.load (node:internal/modules/cjs/loader:1651:32)
