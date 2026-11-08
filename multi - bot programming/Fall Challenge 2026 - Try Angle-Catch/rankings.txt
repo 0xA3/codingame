@@ -31,3 +31,8 @@ tentative assignments for the top-3 targets, advances them in the simulator and 
 coverage-aware rollout before committing. Eager selection: 7-13 local. Conservative (alternative
 must beat the default target by 200 rollout points): 11-9 then 8-12 holdout, rejected.
 Default ai_hybrid.hxml verified score-identical to the saved best build.
+
+Experiment: improved rollout opponent model (-D opponent_model, optional -D opponent_coverage).
+Opponent target scoring now prefers stealing our owned triangles, and can add a coverage move.
+Results: 7-13 local with steal + coverage, 7-13 with steal only; rejected. Default ai_hybrid.hxml verified
+score-identical to the saved best build.

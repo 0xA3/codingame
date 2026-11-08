@@ -66,6 +66,8 @@ class Ai {
 	static inline final COVERAGE = false;
 	static inline final TARGET_EVAL = #if target_eval true #else false #end;
 	static inline final TARGET_EVAL_MARGIN = 200.0;
+	static inline final OPPONENT_MODEL = #if opponent_model true #else false #end;
+	static inline final OPPONENT_COVERAGE = #if opponent_coverage true #else false #end;
 	static inline final ATTACK_MARGIN = 100.0;
 	static inline final MAX_ATTACKS = 3;
 	static inline final ATTACK_W_TRI = 350.0;
@@ -564,7 +566,11 @@ class Ai {
 			}
 		}
 
-		if(( ROLLOUT_COVERAGE || rolloutCoverageEnabled ) && player == 0 ) applyRolloutCoverage( sim, player );
+		if( OPPONENT_MODEL && OPPONENT_COVERAGE && player == 1 ) {
+			applyRolloutCoverage( sim, 1 );
+		} else if(( ROLLOUT_COVERAGE || rolloutCoverageEnabled ) && player == 0 ) {
+			applyRolloutCoverage( sim, player );
+		}
 
 		var spawned = 0;
 		for( t in 0...sim.owner.length ) {
@@ -673,7 +679,8 @@ class Ai {
 				}
 			}
 			if( missing == 0 ) continue;
-			final score = missing * 10.0 + need * 6.0 + nearest * 2.0;
+			var score = missing * 10.0 + need * 6.0 + nearest * 2.0;
+			if( OPPONENT_MODEL && player == 1 && sim.owner[t] == 0 ) score -= 35.0;
 			if( score < bestScore ) {
 				bestScore = score;
 				best = t;
