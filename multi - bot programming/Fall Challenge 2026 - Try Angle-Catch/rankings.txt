@@ -25,3 +25,9 @@ forcedTargetId hook; HybridAi plans the top-3 alternative capture targets in scr
 attacks and scores each complete turn with the coverage-aware opponent-modelled rollout. Result:
 6-14 local against the champion, rejected. Default ai_hybrid.hxml verified score-identical to the
 saved best build.
+
+Experiment: live in-Ai target alternatives (-D target_eval, ai_target_eval.hxml). The live AI builds
+tentative assignments for the top-3 targets, advances them in the simulator and scores with the
+coverage-aware rollout before committing. Eager selection: 7-13 local. Conservative (alternative
+must beat the default target by 200 rollout points): 11-9 then 8-12 holdout, rejected.
+Default ai_hybrid.hxml verified score-identical to the saved best build.

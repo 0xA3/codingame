@@ -64,6 +64,8 @@ class Ai {
 	static inline final EXTRA_MIN_UNITS = 8;
 	static inline final RETREAT = true;
 	static inline final COVERAGE = false;
+	static inline final TARGET_EVAL = #if target_eval true #else false #end;
+	static inline final TARGET_EVAL_MARGIN = 200.0;
 	static inline final ATTACK_MARGIN = 100.0;
 	static inline final MAX_ATTACKS = 3;
 	static inline final ATTACK_W_TRI = 350.0;
@@ -247,9 +249,79 @@ class Ai {
 
 	/** spend surplus units (from stacks that keep at least one) to occupy neighbouring corners */
 	
+	function rankedEvalTargets( board:Board, count:Int ):Array<Int> {
+		final scores:Map<Int,Float> = [];
+		for( triangle in board.triangles ) {
+			if( triangle.owner == 0 || !triangle.meCanCapture || isBlocked( triangle.id )) continue;
+			var ownedCorners = 0;
+			var nearest = 999;
+			for( corner in triangle.corners()) {
+				if( board.ownerOf( corner ) == 0 ) ownedCorners++;
+				for( node in board.nodes ) {
+					if( node.my <= 0 ) continue;
+					final d = board.dist[node.id][corner.id];
+					if( d > 0 && d < nearest ) nearest = d;
+				}
+			}
+			var value = ownedCorners * 50.0 - nearest * 3.0;
+			if( triangle.owner == 1 ) value += 10.0;
+			scores.set( triangle.id, value );
+		}
+		final ids:Array<Int> = [];
+		for( t in 0...board.triangles.length ) if( scores.exists( t )) ids.push( t );
+		ids.sort(( a, b ) -> scores[a] > scores[b] ? -1 : 1 );
+		if( ids.length > count ) return ids.slice( 0, count );
+		return ids;
+	}
+
+	/** compare target alternatives with the live unit state and the coverage rollout */
+	function chooseLiveTarget( board:Board, idle:Array<MyUnit> ):Int {
+		if( TimeBudget.expired() || idle.length == 0 ) return -1;
+		var best = -1;
+		var bestValue = -1e18;
+
+		for( t in rankedEvalTargets( board, 3 )) {
+			if( TimeBudget.expired()) break;
+			final triangle = board.triangles[t];
+			final demands = demandsFor( board, triangle );
+			if( demands == null ) continue;
+
+			final clonedIdle:Array<MyUnit> = [];
+			for( unit in idle ) clonedIdle.push( new MyUnit( unit.node ));
+			final match = matchUnits( board, clonedIdle, demands, triangle );
+			if( match.pairs.length == 0 ) continue;
+			for( pair in match.pairs ) {
+				pair.unit.target = pair.node;
+				pair.unit.triangle = t;
+			}
+
+			final sim = Sim.fromBoard( board );
+			for( unit in clonedIdle ) {
+				if( unit.target < 0 || unit.target == unit.node ) continue;
+				final next = board.nextStep( board.nodes[unit.node], board.nodes[unit.target] );
+				if( next != null ) sim.applyMove( 0, unit.node, next.id, 1 );
+			}
+			sim.resolve();
+			sim.resetRemaining();
+
+			rolloutCoverageEnabled = true;
+			final value = attackValue( sim ) + rolloutValue( sim, POST_ATTACK_DEPTH );
+			rolloutCoverageEnabled = false;
+			if( best < 0 || value > bestValue + TARGET_EVAL_MARGIN ) {
+				bestValue = value;
+				best = t;
+			}
+		}
+		return best;
+	}
+
 	function assignTargets( board:Board ) {
 		var idle = [for( unit in units ) if( unit.target == -1 && !isGarrisonNode( board, board.nodes[unit.node] )) unit];
 		if( idle.length == 0 ) return;
+		if( TARGET_EVAL ) {
+			final liveTarget = chooseLiveTarget( board, idle );
+			if( liveTarget >= 0 ) forcedTargetId = liveTarget;
+		}
 
 		var bestScore = 1e9;
 		var bestPairs:Array<Assigned> = null;
