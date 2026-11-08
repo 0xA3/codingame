@@ -58,12 +58,16 @@ class MatchResult {
 class Ai {
 
 	/** attacks are implemented but disabled: they cost far more than they gain for this bot */
-	static inline final USE_ATTACK = false;
+	static inline final USE_ATTACK = true;
 	static inline final MAX_SPAWNS = 4;
 	static inline final EXTRA_TARGETS = 1;
 	static inline final EXTRA_MIN_UNITS = 8;
 	static inline final RETREAT = true;
-	static inline final ATTACK_THRESHOLD = 10.0;
+	static inline final ATTACK_MARGIN = 100.0;
+	static inline final MAX_ATTACKS = 3;
+	static inline final ATTACK_W_TRI = 350.0;
+	static inline final ATTACK_W_UNIT = 600.0;
+	static inline final ATTACK_W_NODE = 40.0;
 	static inline final SPREAD_LEFTOVERS = false;
 
 	var units:Array<MyUnit> = [];
@@ -76,14 +80,19 @@ class Ai {
 		turn++;
 		reconcile( board );
 		dropInvalidTargets( board );
-		releaseStalledUnits( board );
-		assignTargets( board );
 
 		final commands:Array<String> = [];
 		if( USE_ATTACK ) {
 			final attacks = findAttacks( board );
 			for( attack in attacks ) commands.push( attack );
+			if( attacks.length > 0 ) {
+				reconcile( board );
+				dropInvalidTargets( board );
+			}
 		}
+
+		releaseStalledUnits( board );
+		assignTargets( board );
 		if( RETREAT ) retreatUnits( board );
 
 		final counts:Map<String,Int> = [];
@@ -358,62 +367,78 @@ class Ai {
 	}
 
 	/** use owned triangles to wipe opponent stacks on adjacent houses */
-	function findAttacks( board:Board ):Array<String> {
-		final degree:Map<Int,Int> = [];
-		for( triangle in board.triangles ) {
-			if( triangle.owner == 0 ) continue;
-			final weight = triangle.owner == 1 ? 2 : 1;
-			for( corner in triangle.corners()) {
-				degree.set( corner.id, ( degree.exists( corner.id ) ? degree[corner.id] : 0 ) + weight );
-			}
+	function attackValue( sim:Sim ):Float {
+		return ATTACK_W_TRI * ( sim.countOwned( 0 ) - sim.countOwned( 1 ))
+			+ ATTACK_W_UNIT * ( sim.countUnits( 0 ) - sim.countUnits( 1 ))
+			+ ATTACK_W_NODE * ( sim.countOwnedNodes( 0 ) - sim.countOwnedNodes( 1 ));
+	}
+
+	function syncBoard( board:Board, sim:Sim ) {
+		for( node in board.nodes ) {
+			node.my = sim.units[0][node.id];
+			node.opp = sim.units[1][node.id];
 		}
+		for( i in 0...board.triangles.length ) {
+			final triangle = board.triangles[i];
+			triangle.owner = sim.owner[i];
+			triangle.meCanCapture = sim.canCap[0][i];
+			triangle.oppCanCapture = sim.canCap[1][i];
+		}
+	}
 
-		final usedTriangles = new Map<Int,Bool>();
-		final deadTargets = new Map<Int,Bool>();
+	/** choose attacks by simulating them exactly (kills, captures, houses). */
+	function findAttacks( board:Board ):Array<String> {
 		final attacks:Array<String> = [];
+		if( TimeBudget.expired()) return attacks;
 
-		var ownCount = 0;
-		for( triangle in board.triangles ) if( triangle.owner == 0 ) ownCount++;
+		final sim = Sim.fromBoard( board );
+		sim.resolve();
+		sim.resetRemaining();
+		var baseValue = attackValue( sim );
 
-		while( true ) {
-			var bestScore = ATTACK_THRESHOLD;
-			var bestTriangle:Triangle = null;
-			var bestTarget:Node = null;
+		// attacking trades a triangle and three units for kills: only sensible when
+		// the economy is at least even, otherwise the triangles are needed for income
+		if( sim.countOwned( 0 ) <= sim.countOwned( 1 ) + 2 ) return attacks;
+		if( sim.countUnits( 0 ) < sim.countUnits( 1 ) + 4 ) return attacks;
 
-			for( triangle in board.triangles ) {
+		for( k in 0...MAX_ATTACKS ) {
+			var bestTri = -1;
+			var bestTarget = -1;
+			var bestValue = baseValue + ATTACK_MARGIN;
+
+			for( t in 0...board.triangles.length ) {
+				final triangle = board.triangles[t];
 				if( triangle.owner != 0 ) continue;
-				if( usedTriangles.exists( triangle.id )) continue;
-
 				var usable = true;
-				var triValue = 0;
-				for( corner in triangle.corners()) {
-					if( corner.my < 1 ) usable = false;
-					triValue += degree.exists( corner.id ) ? degree[corner.id] : 0;
-				}
+				for( corner in triangle.corners()) if( corner.my < 1 ) usable = false;
 				if( !usable ) continue;
 
 				for( corner in triangle.corners()) {
-					for( neighbor in corner.neighbors ) {
-						if( deadTargets.exists( neighbor.id )) continue;
-						final killed = neighbor.opp;
-						if( killed <= 0 ) continue;
-						final deg = degree.exists( neighbor.id ) ? degree[neighbor.id] : 0;
-						var score = killed * 12.0 + deg * 4.0 - triValue * 1.5;
-						if( ownCount <= 2 ) score -= 80; // giving up income needs a big payoff
-						if( killed < 4 ) score -= 60;
-						if( score > bestScore ) {
-							bestScore = score;
-							bestTriangle = triangle;
-							bestTarget = neighbor;
+					for( target in corner.neighbors ) {
+						if( target.opp <= 0 ) continue;
+						final candidate = sim.clone();
+						if( !candidate.applyAttack( 0, t, target.id )) continue;
+						candidate.resolve();
+						final value = attackValue( candidate );
+						if( value > bestValue ) {
+							bestValue = value;
+							bestTri = t;
+							bestTarget = target.id;
 						}
 					}
 				}
+				if( TimeBudget.expired()) break;
 			}
 
-			if( bestTriangle == null ) break;
-			attacks.push( 'ATTACK ${bestTriangle.a.id} ${bestTriangle.b.id} ${bestTriangle.c.id} ${bestTarget.id}' );
-			usedTriangles.set( bestTriangle.id, true );
-			deadTargets.set( bestTarget.id, true );
+			if( bestTri < 0 ) break;
+			sim.applyAttack( 0, bestTri, bestTarget );
+			sim.resolve();
+			sim.resetRemaining();
+			final triangle = board.triangles[bestTri];
+			attacks.push( 'ATTACK ${triangle.a.id} ${triangle.b.id} ${triangle.c.id} ${bestTarget}' );
+			syncBoard( board, sim );
+			baseValue = attackValue( sim );
+			if( TimeBudget.expired()) break;
 		}
 		return attacks;
 	}

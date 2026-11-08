@@ -139,6 +139,31 @@ class Sim {
 		return true;
 	}
 
+	/** ATTACK: requires one unit on each corner at the start of the turn; costs one
+	 *  unit on each corner, neutralises the triangle and wipes every opponent unit
+	 *  on the target house (which must neighbour a corner).
+	 */
+	public function applyAttack( player:Int, triangle:Int, target:Int ):Bool {
+		if( owner[triangle] != player ) return false;
+		final corners = top.tris[triangle];
+		for( corner in corners ) if( units[player][corner] < 1 ) return false;
+		var adjacent = false;
+		for( corner in corners ) {
+			for( n in top.neighbors[corner] ) if( n == target ) adjacent = true;
+		}
+		if( !adjacent ) return false;
+
+		for( corner in corners ) {
+			units[player][corner] -= 1;
+			if( remaining[player][corner] > 0 ) remaining[player][corner] -= 1;
+		}
+		units[1 - player][target] = 0;
+		remaining[1 - player][target] = 0;
+		owner[triangle] = -1;
+		canCap[player][triangle] = false;
+		return true;
+	}
+
 	public function isOwnedBy( node:Int, player:Int ):Bool {
 		final nb = top.neighbors[node];
 		if( nb.length > 0 ) {

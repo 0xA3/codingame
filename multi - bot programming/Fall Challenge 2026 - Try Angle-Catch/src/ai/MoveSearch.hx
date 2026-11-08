@@ -39,18 +39,14 @@ class MoveSearch {
 		var current = sim.clone();
 		var currentEval = evaluate( current );
 		for( step in 0...MAX_STEPS ) {
-			if( TimeBudget.expired()) break;
 			var bestAction:SearchMove = null;
 			var bestEval = currentEval;
-			var checked = 0;
 			for( from in 0...sim.n ) {
 				if( current.remaining[0][from] <= 0 ) continue;
 				final amounts:Array<Int> = [1];
 				if( current.remaining[0][from] >= 2 ) amounts.push( 2 );
 				for( next in sim.top.neighbors[from] ) {
 					for( amount in amounts ) {
-						checked++;
-						if(( checked & 63 ) == 0 && TimeBudget.expired()) break;
 						final copy = current.clone();
 						if( !copy.applyMove( 0, from, next, amount )) continue;
 						final e = evaluate( copy );
