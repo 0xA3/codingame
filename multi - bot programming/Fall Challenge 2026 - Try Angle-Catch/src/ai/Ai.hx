@@ -63,6 +63,7 @@ class Ai {
 	static inline final EXTRA_TARGETS = 1;
 	static inline final EXTRA_MIN_UNITS = 8;
 	static inline final RETREAT = true;
+	static inline final COVERAGE = false;
 	static inline final ATTACK_MARGIN = 100.0;
 	static inline final MAX_ATTACKS = 3;
 	static inline final ATTACK_W_TRI = 350.0;
@@ -323,6 +324,50 @@ class Ai {
 				printErr( 'extra target $bestT2 pairs ${[for( p in bestPairs2 ) '${p.unit.node}->${p.node}'].join( "," )}' );
 				#end
 				remaining = [for( unit in remaining ) if( !used.exists( unit )) unit];
+			}
+		}
+
+		if( COVERAGE && board.myTotalUnits() >= 12 ) {
+			// units that are not needed by the focused capture targets: place them on
+			// distinct houses that close the most triangle corners (ownership closure)
+			final assignedTo:Map<Int,Int> = [];
+			for( unit in idle ) {
+				if( unit.target >= 0 ) continue;
+				if( isGarrisonNode( board, board.nodes[unit.node] )) continue;
+				var bestNode = -1;
+				var bestScore = 0.0;
+				for( node in board.nodes ) {
+					if( board.ownerOf( node ) == 0 ) continue;
+					if( isDeathTrap( board, node )) continue;
+					final d = board.dist[unit.node][node.id];
+					if( d <= 0 ) continue;
+					var value = 0.0;
+					for( triangle in board.triangles ) {
+						if( triangle.owner == 0 || !triangle.meCanCapture ) continue;
+						if( !triangle.hasNode( node )) continue;
+						var otherOwned = 0;
+						for( corner in triangle.corners()) {
+							if( corner != node && board.ownerOf( corner ) == 0 ) otherOwned++;
+						}
+						value += 12.0 + otherOwned * 18.0;
+						if( triangle.owner == 1 ) value += 8.0;
+					}
+					if( value <= 0 ) continue;
+					var support = 0;
+					for( neighbor in node.neighbors ) if( neighbor.my > 0 ) support++;
+					if( support == 0 && d > 2 ) continue;
+					final used = assignedTo.exists( node.id ) ? assignedTo[node.id] : 0;
+					final score = value + support * 6.0 - d * 5.0 - node.opp * 12.0 - used * 14.0;
+					if( score > bestScore ) {
+						bestScore = score;
+						bestNode = node.id;
+					}
+				}
+				if( bestNode >= 0 ) {
+					unit.target = bestNode;
+					unit.triangle = -1;
+					assignedTo.set( bestNode, ( assignedTo.exists( bestNode ) ? assignedTo[bestNode] : 0 ) + 1 );
+				}
 			}
 		}
 

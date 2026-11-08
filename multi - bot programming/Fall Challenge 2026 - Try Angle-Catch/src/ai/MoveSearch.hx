@@ -25,6 +25,7 @@ class MoveSearch {
 	static inline final W_UNIT = 45.0;
 	static inline final W_POTENTIAL = 0.0;
 	static inline final W_DANGER = 220.0;
+	static inline final OPPONENT_REPLY = false;
 	static inline final W_NEAR_DANGER = 0.0;
 
 	public final sim:Sim;
@@ -65,8 +66,35 @@ class MoveSearch {
 		return actions;
 	}
 
+	/** pessimistic one-turn reply used by the 1-ply-plus search */
+	function applyOpponentReply( s:Sim ) {
+		for( i in 0...s.n ) {
+			if( s.units[1][i] <= 0 ) continue;
+			var target = -1;
+			var best = 999;
+			for( j in 0...s.n ) {
+				if( s.units[0][j] <= 0 ) continue;
+				final d = s.top.dist[i][j];
+				if( d > 0 && d < best ) {
+					best = d;
+					target = j;
+				}
+			}
+			if( target < 0 ) continue;
+			final next = s.top.nextStep[i][target];
+			if( next >= 0 ) s.applyMove( 1, i, next, 1 );
+		}
+		var spawned = 0;
+		for( t in 0...s.owner.length ) {
+			if( s.owner[t] != 1 || spawned >= 2 ) continue;
+			s.applySpawn( 1, t, s.top.tris[t][0], true );
+			spawned++;
+		}
+	}
+
 	public function evaluate( base:Sim ):Float {
 		final s = base.clone();
+		if( OPPONENT_REPLY ) applyOpponentReply( s );
 		s.resolve();
 		var value = W_CAPTURE * ( s.countOwned( 0 ) - s.countOwned( 1 ));
 		value += W_NODE * ( s.countOwnedNodes( 0 ) - s.countOwnedNodes( 1 ));

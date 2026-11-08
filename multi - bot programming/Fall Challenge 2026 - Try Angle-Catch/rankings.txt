@@ -5,4 +5,6 @@
 41667612	2026-11-08	Silver: rank 744/1004 overall, league 196/347 (completable extra target)	15.18
 41668388	2026-11-08	Silver: rank ~755/1011 overall, league ~205/350 (200ms guard)	14.92
 41668655	2026-11-08	Silver: league ~196/347 (simulator-valued attacks, strict lead gate)	15.2
-41668803	2026-11-08	Silver: rank 754/1013 overall, league 197/348 (post-attack 2-turn rollout)	15.24
+41668803	2026-11-08	Silver: rank 754/1013 overall, league 197/348 (post-attack 2-turn rollout) - BEST	15.24
+41668992	2026-11-08	REJECTED: coverage planner; 13.34 at 68%, league 220/349	13.34
+41669035	2026-11-08	Rollout build restored (same code as 41668803)	TBD
