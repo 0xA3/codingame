@@ -19,3 +19,9 @@ Experiment: whole-turn plan comparison using the coverage-aware opponent-modelle
 spawn-count prefix are simulated and scored. Result: 9-11 then 10-10 when movement variants are
 compared; 7-13 when isolating spawn-prefix decisions locally. Not submitted. Default ai_hybrid.hxml
 was verified to reproduce the saved best build's scores exactly.
+
+Experiment: target-selection variants (-D target_compare, ai_target_compare.hxml). Ai gets a
+forcedTargetId hook; HybridAi plans the top-3 alternative capture targets in scratch AIs without
+attacks and scores each complete turn with the coverage-aware opponent-modelled rollout. Result:
+6-14 local against the champion, rejected. Default ai_hybrid.hxml verified score-identical to the
+saved best build.

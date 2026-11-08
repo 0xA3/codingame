@@ -77,6 +77,8 @@ class Ai {
 
 	var units:Array<MyUnit> = [];
 	var turn = 0;
+	public var useAttacks = USE_ATTACK;
+	public var forcedTargetId = -1;
 	var rolloutCoverageEnabled = false;
 	final blockedTriangles:Map<Int,Int> = [];
 
@@ -88,7 +90,7 @@ class Ai {
 		dropInvalidTargets( board );
 
 		final commands:Array<String> = [];
-		if( USE_ATTACK ) {
+		if( useAttacks ) {
 			final attacks = findAttacks( board );
 			for( attack in attacks ) commands.push( attack );
 			if( attacks.length > 0 ) {
@@ -279,6 +281,20 @@ class Ai {
 				bestScore = score;
 				bestPairs = match.pairs;
 				bestTriangle = triangle.id;
+			}
+		}
+
+		if( forcedTargetId >= 0 ) {
+			final forced = board.triangles[forcedTargetId];
+			if( forced.owner != 0 && forced.meCanCapture && !isBlocked( forced.id )) {
+				final demands = demandsFor( board, forced );
+				if( demands != null ) {
+					final match = matchUnits( board, idle, demands, forced );
+					if( match.pairs.length > 0 ) {
+						bestPairs = match.pairs;
+						bestTriangle = forced.id;
+					}
+				}
 			}
 		}
 
