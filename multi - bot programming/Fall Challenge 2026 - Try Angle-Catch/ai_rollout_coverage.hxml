@@ -1,0 +1,14 @@
+-lib compiletime
+-lib xa3.format
+-cp ../../codingame_extension/
+-cp src
+-D analyzer-optimize
+-D message-reporting=pretty
+-D js-es=6
+-D no-traces
+-D sim
+-D hybrid
+-D coverage_rollout
+--dce full
+-main ai.MainAi
+--js dest/ai_rollout_coverage.js

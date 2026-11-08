@@ -11,6 +11,7 @@ class Topology {
 	public final tris:Array<Array<Int>>;
 	public final dist:Array<Array<Int>>;
 	public final nearIds:Array<Array<Int>>;
+	public final nodeTris:Array<Array<Int>>;
 	public final nearWeights:Array<Array<Int>>;
 
 	public function new( board:Board ) {
@@ -31,6 +32,11 @@ class Topology {
 					}
 				}
 			}
+		}
+
+		nodeTris = [for( i in 0...n ) []];
+		for( t in 0...tris.length ) {
+			for( corner in tris[t] ) nodeTris[corner].push( t );
 		}
 
 		nearIds = [];
@@ -161,6 +167,15 @@ class Sim {
 		remaining[1 - player][target] = 0;
 		owner[triangle] = -1;
 		canCap[player][triangle] = false;
+		return true;
+	}
+
+	public function isDeathTrap( node:Int, player:Int ):Bool {
+		final nb = top.neighbors[node];
+		if( nb.length == 0 ) return false;
+		for( m in nb ) {
+			if( !( units[1 - player][m] > units[player][m] )) return false;
+		}
 		return true;
 	}
 

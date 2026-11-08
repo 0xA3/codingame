@@ -7,4 +7,9 @@
 41668655	2026-11-08	Silver: league ~196/347 (simulator-valued attacks, strict lead gate)	15.2
 41668803	2026-11-08	Silver: rank 754/1013 overall, league 197/348 (post-attack 2-turn rollout) - BEST	15.24
 41668992	2026-11-08	REJECTED: coverage planner; 13.34 at 68%, league 220/349	13.34
-41669035	2026-11-08	Rollout build restored (same code as 41668803)	TBD
+41669035	2026-11-08	Silver: rank 758/1016 overall, league 200/348 (rollout build restored)	15.02
+
+
+Experiment note: coverage inside the opponent-modelled rollout (-D coverage_rollout, ai_rollout_coverage.hxml)
+was implemented but rejected: 7-13 local vs the submitted rollout build; not submitted. Default ai_hybrid.hxml
+builds the proven variant.

@@ -70,6 +70,7 @@ class Ai {
 	static inline final ATTACK_W_UNIT = 600.0;
 	static inline final ATTACK_W_NODE = 40.0;
 	static inline final POST_ATTACK_DEPTH = 2;
+	static inline final ROLLOUT_COVERAGE = #if coverage_rollout true #else false #end;
 	static inline final ROLLOUT_CANDIDATES = 4;
 	static inline final ROLLOUT_DISCOUNT = 0.7;
 	static inline final SPREAD_LEFTOVERS = false;
@@ -467,6 +468,8 @@ class Ai {
 			}
 		}
 
+		if( ROLLOUT_COVERAGE && player == 0 ) applyRolloutCoverage( sim, player );
+
 		var spawned = 0;
 		for( t in 0...sim.owner.length ) {
 			if( sim.owner[t] != player || spawned >= 2 ) continue;
@@ -485,6 +488,71 @@ class Ai {
 			if( bestCorner >= 0 ) {
 				sim.applySpawn( player, t, bestCorner, true );
 				spawned++;
+			}
+		}
+	}
+
+	function criticalRolloutCorner( sim:Sim, player:Int, node:Int ):Bool {
+		for( t in sim.top.nodeTris[node] ) {
+			if( sim.owner[t] == player || !sim.canCap[player][t] ) continue;
+			var owned = 0;
+			for( corner in sim.top.tris[t] ) if( sim.isOwnedBy( corner, player )) owned++;
+			if( owned == 2 ) return true;
+		}
+		return false;
+	}
+
+	/** coverage pass for the rollout policy: uncovered houses are chosen by how many
+	 *  triangle corners they close, with support/distance/enemy penalties.
+	 */
+	function applyRolloutCoverage( sim:Sim, player:Int ) {
+		if( sim.countUnits( player ) < 6 ) return;
+		final assigned:Map<Int,Int> = [];
+		var moved = 0;
+		for( source in 0...sim.n ) {
+			if( moved >= 1 ) break;
+			if( sim.units[player][source] <= 0 ) continue;
+			if( criticalRolloutCorner( sim, player, source )) continue;
+
+			var bestNode = -1;
+			var bestScore = 0.0;
+			for( node in 0...sim.n ) {
+				if( sim.isOwnedBy( node, player )) continue;
+				if( sim.isDeathTrap( node, player )) continue;
+				final d = sim.top.dist[source][node];
+				if( d <= 0 ) continue;
+
+				var support = 0;
+				for( neighbor in sim.top.neighbors[node] ) {
+					if( sim.units[player][neighbor] >= sim.units[1 - player][neighbor] ) support++;
+				}
+				if( support == 0 && d > 2 ) continue;
+
+				var value = 0.0;
+				for( t in sim.top.nodeTris[node] ) {
+					if( sim.owner[t] == player || !sim.canCap[player][t] ) continue;
+					var otherOwned = 0;
+					for( corner in sim.top.tris[t] ) {
+						if( corner != node && sim.isOwnedBy( corner, player )) otherOwned++;
+					}
+					value += 12.0 + otherOwned * 18.0;
+					if( sim.owner[t] == 1 - player ) value += 8.0;
+				}
+				if( value <= 0 ) continue;
+
+				final used = assigned.exists( node ) ? assigned[node] : 0;
+				final score = value + support * 6.0 - d * 5.0 - sim.units[1 - player][node] * 12.0 - used * 14.0;
+				if( score > bestScore ) {
+					bestScore = score;
+					bestNode = node;
+				}
+			}
+			if( bestNode >= 0 ) {
+				final next = sim.top.nextStep[source][bestNode];
+				if( next >= 0 && sim.applyMove( player, source, next, 1 )) {
+					assigned.set( bestNode, ( assigned.exists( bestNode ) ? assigned[bestNode] : 0 ) + 1 );
+					moved++;
+				}
 			}
 		}
 	}
