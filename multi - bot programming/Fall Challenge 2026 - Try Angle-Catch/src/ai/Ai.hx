@@ -68,6 +68,9 @@ class Ai {
 	static inline final ATTACK_W_TRI = 350.0;
 	static inline final ATTACK_W_UNIT = 600.0;
 	static inline final ATTACK_W_NODE = 40.0;
+	static inline final POST_ATTACK_DEPTH = 2;
+	static inline final ROLLOUT_CANDIDATES = 4;
+	static inline final ROLLOUT_DISCOUNT = 0.7;
 	static inline final SPREAD_LEFTOVERS = false;
 
 	var units:Array<MyUnit> = [];
@@ -386,7 +389,111 @@ class Ai {
 		}
 	}
 
-	/** choose attacks by simulating them exactly (kills, captures, houses). */
+	/** simple symmetric policy used only inside the post-attack rollout */
+	function applyRolloutTurn( sim:Sim, player:Int ) {
+		final target = bestRolloutTarget( sim, player );
+		if( target >= 0 ) {
+			final available = [for( i in 0...sim.n ) sim.units[player][i]];
+			final corners = sim.top.tris[target];
+			for( corner in corners ) {
+				if( sim.isOwnedBy( corner, player )) continue;
+				final need = sim.units[1 - player][corner] + 1 - sim.units[player][corner];
+				final count = Std.int( Math.max( 0, Math.min( 3, need )));
+				for( k in 0...count ) {
+					var source = -1;
+					var dist = 999;
+					for( i in 0...sim.n ) {
+						if( available[i] <= 0 || i == corner ) continue;
+						var cornerOwned = false;
+						for( c in corners ) if( c == i && sim.isOwnedBy( i, player )) cornerOwned = true;
+						if( cornerOwned ) continue;
+						final d = sim.top.dist[i][corner];
+						if( d > 0 && d < dist ) {
+							dist = d;
+							source = i;
+						}
+					}
+					if( source < 0 ) continue;
+					available[source]--;
+					final next = sim.top.nextStep[source][corner];
+					if( next < 0 ) continue;
+					sim.applyMove( player, source, next, 1 );
+				}
+			}
+		}
+
+		var spawned = 0;
+		for( t in 0...sim.owner.length ) {
+			if( sim.owner[t] != player || spawned >= 2 ) continue;
+			var bestCorner = -1;
+			var bestCount = 99;
+			for( corner in sim.top.tris[t] ) {
+				var trap = true;
+				final nb = sim.top.neighbors[corner];
+				for( n in nb ) if( !( sim.units[1 - player][n] > sim.units[player][n] )) trap = false;
+				if( trap && nb.length > 0 ) continue;
+				if( sim.units[player][corner] < bestCount ) {
+					bestCount = sim.units[player][corner];
+					bestCorner = corner;
+				}
+			}
+			if( bestCorner >= 0 ) {
+				sim.applySpawn( player, t, bestCorner, true );
+				spawned++;
+			}
+		}
+	}
+
+	function bestRolloutTarget( sim:Sim, player:Int ):Int {
+		var best = -1;
+		var bestScore = 1e9;
+		for( t in 0...sim.owner.length ) {
+			if( sim.owner[t] == player || !sim.canCap[player][t] ) continue;
+			final corners = sim.top.tris[t];
+			var missing = 0;
+			var need = 0;
+			var nearest = 999;
+			for( corner in corners ) {
+				if( sim.isOwnedBy( corner, player )) continue;
+				missing++;
+				need += Std.int( Math.max( 0, sim.units[1 - player][corner] + 1 - sim.units[player][corner] ));
+				for( i in 0...sim.n ) {
+					if( sim.units[player][i] <= 0 ) continue;
+					final d = sim.top.dist[i][corner];
+					if( d > 0 && d < nearest ) nearest = d;
+				}
+			}
+			if( missing == 0 ) continue;
+			final score = missing * 10.0 + need * 6.0 + nearest * 2.0;
+			if( score < bestScore ) {
+				bestScore = score;
+				best = t;
+			}
+		}
+		return best;
+	}
+
+	/** value of the position a few turns after the candidate action */
+	function rolloutValue( start:Sim, depth:Int ):Float {
+		final sim = start.clone();
+		sim.resetRemaining();
+		var value = 0.0;
+		var factor = 1.0;
+		for( d in 0...depth ) {
+			if( TimeBudget.expired()) break;
+			applyRolloutTurn( sim, 0 );
+			applyRolloutTurn( sim, 1 );
+			sim.resolve();
+			sim.resetRemaining();
+			factor *= ROLLOUT_DISCOUNT;
+			value += factor * attackValue( sim );
+		}
+		return value;
+	}
+
+	/** choose attacks by simulating them exactly (kills, captures, houses) plus a short
+	 *  rollout of the resulting position.
+	 */
 	function findAttacks( board:Board ):Array<String> {
 		final attacks:Array<String> = [];
 		if( TimeBudget.expired()) return attacks;
@@ -394,7 +501,7 @@ class Ai {
 		final sim = Sim.fromBoard( board );
 		sim.resolve();
 		sim.resetRemaining();
-		var baseValue = attackValue( sim );
+		var baseTotal = attackValue( sim ) + rolloutValue( sim, POST_ATTACK_DEPTH );
 
 		// attacking trades a triangle and three units for kills: only sensible when
 		// the economy is at least even, otherwise the triangles are needed for income
@@ -402,9 +509,9 @@ class Ai {
 		if( sim.countUnits( 0 ) < sim.countUnits( 1 ) + 4 ) return attacks;
 
 		for( k in 0...MAX_ATTACKS ) {
-			var bestTri = -1;
-			var bestTarget = -1;
-			var bestValue = baseValue + ATTACK_MARGIN;
+			final candTris:Array<Int> = [];
+			final candTargets:Array<Int> = [];
+			final candValues:Array<Float> = [];
 
 			for( t in 0...board.triangles.length ) {
 				final triangle = board.triangles[t];
@@ -419,15 +526,34 @@ class Ai {
 						final candidate = sim.clone();
 						if( !candidate.applyAttack( 0, t, target.id )) continue;
 						candidate.resolve();
-						final value = attackValue( candidate );
-						if( value > bestValue ) {
-							bestValue = value;
-							bestTri = t;
-							bestTarget = target.id;
-						}
+						candTris.push( t );
+						candTargets.push( target.id );
+						candValues.push( attackValue( candidate ));
 					}
 				}
 				if( TimeBudget.expired()) break;
+			}
+
+			if( candValues.length == 0 ) break;
+			final order:Array<Int> = [];
+			for( i in 0...candValues.length ) order.push( i );
+			order.sort(( a, b ) -> candValues[a] > candValues[b] ? -1 : 1 );
+
+			var bestTri = -1;
+			var bestTarget = -1;
+			var bestTotal = baseTotal + ATTACK_MARGIN;
+			final limit = candValues.length < ROLLOUT_CANDIDATES ? candValues.length : ROLLOUT_CANDIDATES;
+			for( j in 0...limit ) {
+				if( TimeBudget.expired()) break;
+				final candidate = sim.clone();
+				if( !candidate.applyAttack( 0, candTris[order[j]], candTargets[order[j]] )) continue;
+				candidate.resolve();
+				final total = attackValue( candidate ) + rolloutValue( candidate, POST_ATTACK_DEPTH );
+				if( total > bestTotal ) {
+					bestTotal = total;
+					bestTri = candTris[order[j]];
+					bestTarget = candTargets[order[j]];
+				}
 			}
 
 			if( bestTri < 0 ) break;
@@ -437,7 +563,7 @@ class Ai {
 			final triangle = board.triangles[bestTri];
 			attacks.push( 'ATTACK ${triangle.a.id} ${triangle.b.id} ${triangle.c.id} ${bestTarget}' );
 			syncBoard( board, sim );
-			baseValue = attackValue( sim );
+			baseTotal = attackValue( sim ) + rolloutValue( sim, POST_ATTACK_DEPTH );
 			if( TimeBudget.expired()) break;
 		}
 		return attacks;
