@@ -8,7 +8,7 @@ function main() {
 
 	final n = parseInt( readline() );
 	final inputs = readline().split(" ");
-	final temperatures = [for( input in inputs ) if( input != "" ) parseInt( input )];
+	final temperatures = [for( input in inputs ) if( input != "" ) parseInt( input ) ?? 0];
 
 	final result = process( temperatures );
 	print( result );

@@ -12,6 +12,9 @@ extern class CodinGame
 	static public function readline():String;
 }
 //*/
+#if cxx
+@:headerInclude("iostream", true)
+#end
 class CodinGame
 {
 	#if nodejs
@@ -48,6 +51,18 @@ class CodinGame
 		var input:String = "";
 		untyped __ucpp__("cin >> {}; std::cin.ignore();", input);
 		return input;
+	}
+	#elseif cxx
+	static public function print(output:cxx.DynamicToString):Void {
+		untyped __cpp__("std::cout << {0} << std::endl", Std.string(output));
+	}
+	static public function printErr(output:cxx.DynamicToString):Void {
+		untyped __cpp__("std::cerr << {0} << std::endl", Std.string(output));
+	}
+	static public inline function readline():String {
+		var result:String = "";
+		untyped __cpp__("std::getline(std::cin, {0})", result);
+		return result;
 	}
 	#elseif sys
 	static public function print(output:Dynamic):Void { Sys.println(output); }
