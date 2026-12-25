@@ -33,8 +33,8 @@ class AiWood4 {
 		final startTime = haxe.Timer.stamp();
 		var maxScore = 0;
 
-		for( i in 0...1 ) {
-		// while( haxe.Timer.stamp() - startTime < 0.05 ) {
+		var numSims = 0;
+		while( haxe.Timer.stamp() - startTime < 0.05 ) {
 			final tempCells = [];
 			isChosen = [for( i in 0...cellCount ) 0];
 			while( tempCells.length < numberRounds ) {
@@ -50,12 +50,13 @@ class AiWood4 {
 				final y = Std.int( idx / dimension );
 				return '$x:$y';
 			});
-			printErr( 'score $score' );
 			if( score > maxScore ) {
 				maxScore = score;
 				cells = tempCells.copy();
 			}
+			numSims++;
 		}
+		printErr( 'numSims: $numSims, bestScore: $maxScore' );
 		nextIndex = 0;
 	}
 

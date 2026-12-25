@@ -27,7 +27,7 @@ class Simulator {
 		for( cell in cells ) board[cell] = 1;
 
 		direction = 0;
-		final start = cells.length * 2;
+		// final start = cells.length * 2;
 		var x = int( dimension / 2 );
 		var y = int( dimension / 2 );
 		var currentIndex = y * dimension + x;
@@ -45,10 +45,10 @@ class Simulator {
 				if( direction > 3 ) direction = 0;
 			}
 			
-			var x = currentIndex % dimension;
-			var y = int( currentIndex / dimension );
-			final directionNames = ['up', 'right', 'down', 'left'];
-			printErr( '${start + i * 2} yx $y:$x direction ${directionNames[direction]}' );
+			// var x = currentIndex % dimension;
+			// var y = int( currentIndex / dimension );
+			// final directionNames = ['up', 'right', 'down', 'left'];
+			// printErr( '${start + i * 2} yx $y:$x direction ${directionNames[direction]}' );
 		
 			switch direction {
 				case 0: y--; // up
