@@ -1,0 +1,13 @@
+{
+	"editor.codeActionsOnSave": {
+		"source.sortImports": "explicit"
+	},
+	"liveServer.settings.root": "/bin/",
+	"liveServer.settings.AdvanceCustomBrowserCmdLine": "C:/Program Files (x86)/BraveSoftware/Brave-Browser/Application/brave.exe",
+	"files.exclude": {
+		"**/*.rpyc": true,
+		"**/*.rpa": true,
+		"**/*.rpymc": true,
+		"game/cache/": true
+	}
+}
