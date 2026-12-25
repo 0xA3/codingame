@@ -5,12 +5,16 @@ import CodinGame.printErr;
 import CodinGame.readline;
 import Std.int;
 import Std.parseInt;
-import xa3.math.Pos;
+import ai.contexts.Simulator;
+import xa3.MTRandom;
 import ya.Set;
 
 using StringTools;
 
 class MainAi {
+
+	public static var seed = 0;
+	public static var mtRandom:MTRandom;
 
 	static function main() {
 		js.Syntax.code("// Build date {0}", CompileTime.buildDateString() );
@@ -18,14 +22,20 @@ class MainAi {
 		
 		var turn = 1;
 		var startTime = haxe.Timer.stamp();
-		
-		final ai = new ai.versions.AiWood4();
+
+		mtRandom = new MTRandom( seed );
+
 		final dimension = parseInt( readline() ); // Dimension of the square grid
 		final numberRounds = parseInt( readline() ); // Number of squares each player can select
 		final pathLength = parseInt( readline() ); // Length of the ant's path
 
+		final simulator = new Simulator();
+		final ai = new ai.versions.AiWood4( mtRandom, simulator );
+
+
 		printErr( 'dimension $dimension numberRounds $numberRounds pathLength $pathLength' );
 
+		simulator.setGlobalInputs( dimension, numberRounds, pathLength );
 		ai.setGlobalInputs( dimension, numberRounds, pathLength );
 
 		// game loop

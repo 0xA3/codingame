@@ -1,0 +1,30 @@
+Because you play on your own grid in Wood 4, this is a pure single-player optimization:
+
+Score formula Start with score = K (your numberRounds placed tiles). Simulate the ant for pathLength steps:
+
+· white cell → turn right, paint it, score++
+· colored cell → turn left, clear it, score--
+· stop if the ant leaves the grid
+So the score is exactly K + paints - clears. Tiles the ant never visits are guaranteed +1 each and do not affect movement; only visited initial tiles act as “left-turn mirrors” that steer the ant.
+
+Key structural insight An empty grid is weak: for n=19, L=99 the ant visits only ~37 distinct cells and nets only ~21 tiles. A strong solution typically uses:
+
+· ~5–15 tiles near the center/ant path as active deflectors to steer the ant toward fresh white cells,
+· the remaining tiles dumped far away / in corners, where they simply score +1 without interfering.
+
+Recommended algorithm: anytime simulated annealing / local search
+
+1. Represent the solution as a set of K distinct cells.
+2. Evaluate it with a fast simulator: flat Array<Int>/typed array of size n*n; for each evaluation place the K tiles, simulate, then undo only the touched cells (or use a generation stamp array — avoid allocating a fresh board per evaluation).
+3. Initial solution: random K-set, or greedy construction (add tiles one by one, trying all free cells and keeping the best score), which is already decent.
+4. Improve it:
+  · mutation: remove one selected cell and add a random free cell;
+  · mix local moves (neighbor/within 2 cells of the removed tile, or near the center) with occasional long jumps;
+  · accept better scores, occasionally worse ones with a cooling temperature, and restart when stuck;
+  · keep the global best.
+5. Since one evaluation is only 50–100 steps, JS can do tens of thousands per turn. Run ~200–250 ms per turn, strictly below the 300 ms limit using haxe.Timer.stamp().
+6. On turn 1 compute a plan and emit its first tile. On later turns either emit the rest of the plan, or spend each turn refining the remaining uncommitted tiles while keeping already-output tiles fixed; output the best next tile from the current best set.
+
+A quick Python prototype of this SA approach reached scores like 50 for (dim 15, K 15, L 75) and 54 for (16, 18, 84), versus roughly K + 20 for just dumping tiles away from an empty-grid trajectory.
+
+Once you are promoted to the shared-grid leagues, the problem becomes adversarial with two rounds and color swaps, so the strategy changes to minimax/MCTS or opponent-aware search. For Wood 4, the independent optimizer above is enough.
