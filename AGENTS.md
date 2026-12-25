@@ -22,30 +22,50 @@ This file records everything learned while setting up Haxe -> C++ via
 
 ---
 
-## 2. Pinned dependencies (IMPORTANT)
+## 2. Local forks and haxelib setup (IMPORTANT)
 
-reflaxe.CPP's last commit is Dec 2025. Current `reflaxe` `main` (Mar 2026) has a
-regression that **silently drops `if` branches with side effects** (all branch
-bodies disappear from generated C++). Pin `reflaxe` to the matching commit:
+Both libraries are forked under `D:\Projekte\Haxe\haxelib_dev\`:
 
-- reflaxe.CPP: https://github.com/SomeRanDev/reflaxe.CPP (main, commit e07ab05, 2025-12-08)
-- reflaxe: https://github.com/SomeRanDev/reflaxe at commit **`3ec70a8`** (2025-12-09)
+- `reflaxe.CPP` — fork of `SomeRanDev/reflaxe.CPP` (upstream `e07ab05`, Dec 2025)
+- `reflaxe` — fork of `SomeRanDev/reflaxe` (branch `local`, based on upstream
+  `main` `73a9831`, Mar 2026)
 
-On this machine, temporary clones exist at:
-
-- `C:\Users\Neo\AppData\Local\Temp\kilo\reflaxe_eval\reflaxe.CPP`
-- `C:\Users\Neo\AppData\Local\Temp\kilo\reflaxe_eval\reflaxe`
-
-The build uses `haxelib dev reflaxe <path-to-reflaxe-clone>` so `-lib reflaxe`
-resolves the pinned checkout. If the temp folder is gone, re-clone both repos
-and run inside the reflaxe clone:
+Haxelib dev mappings on this machine:
 
 ```
-git checkout 3ec70a8
-haxelib dev reflaxe <path-to-reflaxe-clone>
+haxelib dev reflaxe.cpp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP
+haxelib dev reflaxe D:/Projekte/Haxe/haxelib_dev/reflaxe
 ```
 
-Do not use newer reflaxe main until reflaxe.CPP is updated.
+`haxelib list` should show `reflaxe.cpp: git [dev:...]` and
+`reflaxe: git [dev:...]`. The `reflaxe` dev mapping matters for running
+reflaxe's own tests with `-lib reflaxe`.
+
+Note: `-lib reflaxe.cpp` in puzzle hxmls resolves its `reflaxe` dependency from
+`reflaxe.CPP/haxelib.json` (`git:https://github.com/SomeRanDev/reflaxe`), which
+currently resolves to the installed git checkout at
+`D:/Programs/Coding/HaxeToolkit/haxe/lib/reflaxe/git` (pinned `3ec70a8`), not
+the dev fork. That pinned checkout works for CodinGame builds, but it lacks the
+`RemovePureExpressions` preprocessor added in newer reflaxe main. To also use
+the fixed reflaxe fork in a puzzle build, add
+`-cp D:/Projekte/Haxe/haxelib_dev/reflaxe/src` at the end of the cxx hxml
+(later `-cp` entries take precedence in Haxe's classpath).
+
+The old temporary clones at
+`C:\Users\Neo\AppData\Local\Temp\kilo\reflaxe_eval\reflaxe{,.CPP}` are no
+longer the source of truth; use the forks above.
+
+Fork fixes already applied:
+
+- `reflaxe`: fixed `RemovePureExpressionsImpl` (inverted `hasSideEffects` for
+  compound expressions, missing `TFor`, and `TContinue` dropping previously
+  accumulated statements); regression tests in `test/MyClass.hx` and
+  `test/testlang/MyClass.testout`.
+- `reflaxe.CPP`: forward declarations for named anonymous typedefs
+  (`StdTypes.h` `Iterable`/`Iterator`), `HxArray` `<algorithm>` include, and
+  `Array` -> `Iterable` iterator adapter (`Anon.hx`
+  `haxe::make_iterator_from_object`). All 46 unit-test intended snapshots were
+  refreshed.
 
 ---
 
@@ -146,10 +166,27 @@ For valid input the fallback value is irrelevant; it only satisfies the type.
 Other patterns: guard with `if(value != null)` and use a non-null local, or
 avoid `Array<Int>` inference from `Null<Int>` expressions.
 
-### 4.2 `if` branch bodies disappearing
+### 4.2 `if` branch bodies disappearing (`RemovePureExpressions` regression)
 
-If generated C++ lacks the bodies of `if`/`else` blocks, the reflaxe revision is
-too new. Checkout reflaxe `3ec70a8` (see section 2).
+Upstream reflaxe `main` added `RemovePureExpressionsImpl` with three bugs:
+
+- compound-expression side-effect detection returned the inverted purity value
+  (`return isPure;` in `hasSideEffects` should be `return !isPure;`);
+- `TFor` was missing from the compound-expression cases;
+- `TContinue` called `blockElement([], tail)`, discarding statements already
+  accumulated earlier in the same block.
+
+This silently deleted side-effecting `if` branches (e.g.
+`if (x == 6) while (e < 3) e++;` or `for` loops) and statements before
+`continue` (e.g. `if (i == 1) { q = 99; continue; }`).
+
+Fixed in the reflaxe fork:
+`D:\Projekte\Haxe\haxelib_dev\reflaxe\src\reflaxe\preprocessors\implementations\RemovePureExpressionsImpl.hx`.
+Regression tests live in that fork's `test/MyClass.hx` (`testIfWithSideEffects`,
+`testContinue`, `testPureRemoved`) with snapshot
+`test/testlang/MyClass.testout`. The old workaround was pinning reflaxe to
+`3ec70a8` (which is still what the installed git checkout in
+`D:/Programs/Coding/HaxeToolkit/haxe/lib/reflaxe/git` points to).
 
 ### 4.3 Windows classpath backslashes
 
@@ -159,51 +196,76 @@ macro context to resolve standard library overrides incorrectly (ambiguous
 paths) in hxml `-cp` entries:
 
 ```
--cp C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/reflaxe.CPP/std
+-cp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP/std
 ```
 
-### 4.4 `using Lambda` / `StdTypes.h` on g++ 11
+### 4.4 `using Lambda` / `StdTypes.h` on g++ 11 (fixed in reflaxe.CPP fork)
 
-Haxe's `StdTypes.hx` defines `Iterable` before `Iterator`, and reflaxe.CPP emits
-named anonymous typedefs in that order. `Iterable` declares
-`std::function<std::shared_ptr<Iterator<T>>()>`, so g++ 11 rejects
+Historical failure: Haxe's `StdTypes.hx` defines `Iterable` before `Iterator`,
+and reflaxe.CPP emitted named anonymous typedefs in that order. `Iterable`
+declares `std::function<std::shared_ptr<Iterator<T>>()>`, so g++ 11 rejected
 `StdTypes.h` with `there are no arguments to 'Iterator' that depend on a
-template parameter` (MSVC accepts it via deferred lookup). Any use of
-`Lambda` (e.g. `Array.fold`) pulls `StdTypes.h` into the bundle.
+template parameter` (MSVC accepts it via deferred lookup). Any use of `Lambda`
+(e.g. `Array.fold`) pulled `StdTypes.h` into the bundle. `HxArray.h` also
+called `std::find` without `#include <algorithm>`, and converting `Array` to
+`Iterable<T>` called a nonexistent `.iterator()` C++ member on `std::deque`.
 
-Also `HxArray.h` calls `std::find` without `#include <algorithm>`.
+Fixed in `D:\Projekte\Haxe\haxelib_dev\reflaxe.CPP`:
 
-Workaround: avoid `using Lambda` / `Array.fold` / `Array.indexOf` in the C++
-build; write plain loops. `Main.hx` in `solo - code golf/The Descent` keeps the
-declarative version commented out for JS and uses the loop for both targets.
+- `src/cxxcompiler/Compiler.hx`: emit forward declarations for named anonymous
+  typedefs (`struct Iterable;`, `struct Iterator;`) at the top of the header
+  before their definitions.
+- `std/cxx/_std/Array.hx`: added `@:headerInclude("algorithm", true)` to
+  `HxArray`.
+- `src/cxxcompiler/subcompilers/Anon.hx`: generated `Iterable` auto-constructor
+  calls `haxe::make_iterator_from_object<Iterator<T>>(o)`, with an adapter for
+  `std::shared_ptr<std::deque<E>>`/`std::deque<E>*`; `_AnonUtils.h` now includes
+  `<deque>` and `<type_traits>`.
+
+`using Lambda`, `array.fold(...)`, and `array.indexOf(...)` now compile on
+g++ 11 / CodinGame. The declarative `Main.hx` in
+`solo - code golf/The Descent` passes all 5 `the-descent-codesize` testcases.
+
+Reflaxe.CPP unit tests: run `haxe Test.hxml` from
+`D:\Projekte\Haxe\haxelib_dev\reflaxe.CPP` (46/46 pass). When changing generated
+code, refresh snapshots with `haxe Test.hxml update-intended nocompile`, then
+refresh the platform-specific `Sys` snapshots with
+`haxe Test.hxml update-intended test=Sys simulate=Linux nocompile` and
+`simulate=Mac`.
 
 ---
 
 ## 5. Compiling a puzzle to C++
 
-Example working hxml for Temperatures (run from the puzzle folder):
+Example cxx section (used by `solo - code golf/The Descent`):
 
 ```hxml
 --no-opt
--cp C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/reflaxe.CPP/std
--cp C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/reflaxe.CPP/std/cxx/_std
--cp C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/reflaxe.CPP/src
--lib reflaxe
-C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/reflaxe.CPP/extraParams.hxml
+-cp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP/std
+-cp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP/std/cxx/_std
+-lib reflaxe.cpp
 -cp ../../codingame_extension
 -cp src
 -D cxx-no-null-warnings
--D cpp-output=C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/temp_out
+-D cpp-output=dest/cxx
 -main Main
+--cmd haxe -cp ../../tools --run BundleCpp dest/cxx dest/app.cpp
 ```
 
 Notes:
+- `haxelib dev reflaxe.cpp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP` must be set
+  so `-lib reflaxe.cpp` loads the fork's compiler source.
+- The explicit `std` `-cp` paths must point to the fork
+  (`D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP/std` and `std/cxx/_std`), otherwise
+  old installed std headers (e.g. `HxArray.h` without `<algorithm>`) are used.
 - `extraParams.hxml` from reflaxe.CPP defines `-D cxx`, `-D reflaxe.cpp`,
   `-D retain-untyped-meta`, and runs `CompilerInit.Start()`.
 - Do not add `-D analyzer-optimize` or `--dce full` to the cxx section; upstream
   reflaxe.CPP tests use `--no-opt`.
 - Output goes to `<cpp-output>/include/*.h` and `<cpp-output>/src/*.cpp`;
   `src/_main_.cpp` contains the C++ `main()`.
+- `tools/BundleCpp.hx` is the maintained single-file bundler
+  (`haxe -cp ../../tools --run BundleCpp <cpp-output-dir> dest/app.cpp`).
 
 ---
 
@@ -216,8 +278,8 @@ inline local `#include` directives **in place**, skip `#pragma once`, then
 concatenate all sources after headers.
 
 Working script (saved temporarily at
-`C:\Users\Neo\AppData\Local\Temp\kilo\reflaxe_eval\bundle_cpp.py`; recreate as
-needed):
+`C:\Users\Neo\AppData\Local\Temp\kilo\reflaxe_eval\bundle_cpp.py`; `tools/BundleCpp.hx`
+is the maintained Haxe version used by puzzle `build.hxml` files):
 
 ```python
 import re
@@ -319,10 +381,14 @@ Authorization: Bearer <token>
 {"language": "C++", "code": "<entire app.cpp>", "testcase": 1}
 ```
 
-Runs synchronously; response has `status`, `success`, `found`, `expected`,
-`error`, `timeout`, `limits`. Run one at a time.
+Some puzzles return `200` with `{status, success, found, expected, error,
+timeout}` immediately; others (e.g. `the-descent-codesize`) return `202` with a
+`test_game_id` and a text log. Poll `GET /test-games/<id>?wait=30` until
+`status: done` (or `status: failed`). Run one at a time.
 PowerShell `Invoke-RestMethod` with byte bodies caused a "code must be a string"
 400; using Python `urllib.request` with `json.dumps` worked reliably.
+Note: `the-descent` is a classic arcade puzzle (API refuses it with 403
+`arcade-game`); `the-descent-codesize` is the API-playable code golf version.
 
 Submit:
 
@@ -360,16 +426,26 @@ seconds and query again. Final fields for code golf include `score`, `rank`,
 - Result: **score 100.0**, **criteria Code size = 10,497**, **rank 28,899 / 33,222**
   (at submission time).
 
+The Descent (code golf, `the-descent-codesize`):
+
+- Declarative `Lambda` solution (`Array.fold`/`indexOf`) in
+  `solo - code golf/The Descent/src/Main.hx` compiles with the fixed
+  reflaxe.CPP fork; bundled `dest/app.cpp` is 17,177 chars / 780 lines.
+- All five public testcases pass through the API (`scores: 0=1`, no `error`).
+
 ---
 
 ## 9. Quick checklist for a new puzzle
 
 1. Create/copy puzzle folder under `solo - ...` or `multi - ...`.
 2. Ensure `codingame_extension/CodinGame.hx` still has the cxx branch.
-3. Make sure `haxelib dev reflaxe` points to pinned reflaxe `3ec70a8` and the
-   reflaxe.CPP checkout exists (or re-clone both).
-4. Create/run the cxx hxml with forward-slash paths and `--no-opt`.
-5. Bundle output with `bundle_cpp.py` into `dest/app.cpp`.
-6. Compile locally with MSVC or run a quick local smoke test.
+3. Ensure haxelib dev mappings point at the forks:
+   `haxelib dev reflaxe.cpp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP` and
+   `haxelib dev reflaxe D:/Projekte/Haxe/haxelib_dev/reflaxe`.
+4. Create/run the cxx hxml with fork std `-cp` paths, forward-slash paths, and
+   `--no-opt`.
+5. Bundle output with `BundleCpp` (`tools/BundleCpp.hx`) into `dest/app.cpp`.
+6. Compile locally with MSVC, run reflaxe.CPP unit tests if you touched the
+   compiler, and/or run CodinGame testcases through the API.
 7. For API-submittable puzzle: run all public testcases, then submit and poll
    `/progress` until results appear.
