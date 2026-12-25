@@ -1,0 +1,11 @@
+{
+	"editor.codeActionsOnSave": {
+		"source.sortImports": "explicit"
+	},
+	"files.exclude": {
+		"**/*.rpyc": true,
+		"**/*.rpa": true,
+		"**/*.rpymc": true,
+		"game/cache/": true
+	}
+}
