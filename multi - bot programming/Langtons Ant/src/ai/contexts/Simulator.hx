@@ -1,16 +1,19 @@
 package ai.contexts;
 
-import CodinGame.printErr;
 import Std.int;
 
 class Simulator {
-	
+
 	var dimension = 0;
 	var numberRounds = 0;
 	var pathLength = 0;
-	
+
+	var width = 0;
 	var board:Array<Int> = [];
-	var direction = 0;
+	var padIndex:Array<Int> = [];
+	var moves:Array<Int> = [];
+	var startIndex = 0;
+	var generation = 0;
 
 	public function new() { }
 
@@ -18,46 +21,71 @@ class Simulator {
 		this.dimension = dimension;
 		this.numberRounds = numberRounds;
 		this.pathLength = pathLength;
+
+		width = dimension + 2;
+		final size = width * width;
+		board = [for( i in 0...size ) 0];
+
+		for( x in 0...width ) {
+			board[x] = -1;
+			board[(width - 1) * width + x] = -1;
+		}
+		for( y in 0...width ) {
+			board[y * width] = -1;
+			board[y * width + width - 1] = -1;
+		}
+
+		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
+		moves = [-width, 1, width, -1];
+
+		final center = int( dimension / 2 ) + 1;
+		startIndex = center * width + center;
+		generation = 0;
 	}
 
 	public function simulate( cells:Array<Int> ) {
-		board = [for( i in 0...dimension * dimension ) 0];
+		var gen = generation + 2;
+		if( gen > 1000000000 ) {
+			for( i in 0...board.length ) board[i] = 0;
+			for( x in 0...width ) {
+				board[x] = -1;
+				board[(width - 1) * width + x] = -1;
+			}
+			for( y in 0...width ) {
+				board[y * width] = -1;
+				board[y * width + width - 1] = -1;
+			}
+			gen = 2;
+		}
+		generation = gen;
+
+		final colored = gen + 1;
+		final white = gen;
+		final b = board;
+		final pad = padIndex;
+		final moveOffsets = moves;
+		final steps = pathLength;
 
 		var score = cells.length;
-		for( cell in cells ) board[cell] = 1;
+		for( cell in cells ) b[pad[cell]] = colored;
 
-		direction = 0;
-		// final start = cells.length * 2;
-		var x = int( dimension / 2 );
-		var y = int( dimension / 2 );
-		var currentIndex = y * dimension + x;
+		var pos = startIndex;
+		var dir = 0;
 
-		for( i in 0...pathLength ) {
-			if( board[currentIndex] == 1 ) {
-				board[currentIndex] = 0;
+		for( i in 0...steps ) {
+			if( b[pos] == colored ) {
+				b[pos] = white;
 				score--;
-				direction--;
-				if( direction < 0 ) direction = 3;
+				dir--;
+				if( dir < 0 ) dir = 3;
 			} else {
-				board[currentIndex] = 1;
+				b[pos] = colored;
 				score++;
-				direction++;
-				if( direction > 3 ) direction = 0;
+				dir++;
+				if( dir > 3 ) dir = 0;
 			}
-			
-			// var x = currentIndex % dimension;
-			// var y = int( currentIndex / dimension );
-			// final directionNames = ['up', 'right', 'down', 'left'];
-			// printErr( '${start + i * 2} yx $y:$x direction ${directionNames[direction]}' );
-		
-			switch direction {
-				case 0: y--; // up
-				case 1: x++; // right
-				case 2: y++; // down
-				case 3: x--; // left
-			}
-			if( x < 0 || x >= dimension || y < 0 || y >= dimension ) break;
-			currentIndex = y * dimension + x;
+			pos += moveOffsets[dir];
+			if( b[pos] == -1 ) break;
 		}
 
 		return score;
