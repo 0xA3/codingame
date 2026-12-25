@@ -38,6 +38,7 @@ class MTRandom {
 		maxRange = Math.pow( 2, 32 );
 		//the seed can be any positive integer
 		indexMT = 624;
+		MT = [for( i in 0...624 ) 0];
 		MT[0] = seed;
 	  
 		for( i in 1...624 ){

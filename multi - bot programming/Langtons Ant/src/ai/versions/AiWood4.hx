@@ -33,23 +33,20 @@ class AiWood4 {
 		final startTime = haxe.Timer.stamp();
 		var maxScore = 0;
 
+		isChosen = [for( i in 0...cellCount ) 0];
+		var chosenMark = 0;
 		var numSims = 0;
 		while( haxe.Timer.stamp() - startTime < 0.05 ) {
 			final tempCells = [];
-			isChosen = [for( i in 0...cellCount ) 0];
+			chosenMark++;
 			while( tempCells.length < numberRounds ) {
 				final idx = mtRandom.nextInt( cellCount );
-				if( isChosen[idx] == 0 ) {
-					isChosen[idx] = 1;
+				if( isChosen[idx] != chosenMark ) {
+					isChosen[idx] = chosenMark;
 					tempCells.push( idx );
 				}
 			}
 			final score = simulator.simulate( tempCells );
-			final cellPositions = tempCells.map( function( idx ) {
-				final x = idx % dimension;
-				final y = Std.int( idx / dimension );
-				return '$x:$y';
-			});
 			if( score > maxScore ) {
 				maxScore = score;
 				cells = tempCells.copy();
