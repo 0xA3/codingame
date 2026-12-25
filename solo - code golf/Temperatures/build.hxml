@@ -24,3 +24,16 @@
 --dce full
 -main Main
 --lua dest/app.lua
+
+--next
+
+--no-opt
+-cp D:/Programs/Coding/HaxeToolkit/haxe/lib/reflaxe,cpp/git/std
+-cp D:/Programs/Coding/HaxeToolkit/haxe/lib/reflaxe,cpp/git/std/cxx/_std
+-lib reflaxe.cpp
+-cp ../../codingame_extension
+-cp src
+-D cxx-no-null-warnings
+-D cpp-output=dest/cxx
+-main Main
+--cmd haxe -cp ../../tools --run BundleCpp dest/cxx dest/app.cpp

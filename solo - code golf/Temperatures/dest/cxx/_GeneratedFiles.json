@@ -1,0 +1,16 @@
+{
+	"filesGenerated": [
+		"src/_main_.cpp",
+		"src/Main.cpp",
+		"src/CodinGame.cpp",
+		"include/cxx_DynamicToString.h",
+		"include/_AnonUtils.h",
+		"include/Std.h",
+		"include/Main.h",
+		"include/HxString.h",
+		"include/CodinGame.h"
+	],
+	"id": 5,
+	"wasCached": false,
+	"version": 1
+}
