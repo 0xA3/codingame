@@ -2,9 +2,9 @@ package ai.versions;
 
 import CodinGame.printErr;
 
-class AiWait {
+class AiDefault {
 
-	public var aiId = "AiWait";
+	public var aiId = "AiDefault";
 	final outputs:Array<String> = [];
 	
 	var turn = 1;

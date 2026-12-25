@@ -5,6 +5,7 @@ import CodinGame.printErr;
 import CodinGame.readline;
 import Std.int;
 import Std.parseInt;
+import xa3.math.Pos;
 import ya.Set;
 
 using StringTools;
@@ -17,14 +18,15 @@ class MainAi {
 		
 		var turn = 1;
 		var startTime = haxe.Timer.stamp();
-
 		
-		final ai = new ai.versions.AiWait();
+		final ai = new ai.versions.AiWood4();
 		final dimension = parseInt( readline() ); // Dimension of the square grid
 		final numberRounds = parseInt( readline() ); // Number of squares each player can select
 		final pathLength = parseInt( readline() ); // Length of the ant's path
 
-		ai.setGlobalInputs();
+		printErr( 'dimension $dimension numberRounds $numberRounds pathLength $pathLength' );
+
+		ai.setGlobalInputs( dimension, numberRounds, pathLength );
 
 		// game loop
 		while( true ) {
