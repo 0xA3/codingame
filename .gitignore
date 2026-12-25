@@ -14,6 +14,7 @@ contests/Fall Challenge 2020/dest/app.hl
 contests/Spring Challenge 2020/ideas.txt
 /games/Coders Strike Back - Magusgeek
 _GeneratedFiles.txt
+_GeneratedFiles.json
 *.code-workspace
 !*manual*.js
 !*manual*.py
