@@ -162,6 +162,21 @@ paths) in hxml `-cp` entries:
 -cp C:/Users/Neo/AppData/Local/Temp/kilo/reflaxe_eval/reflaxe.CPP/std
 ```
 
+### 4.4 `using Lambda` / `StdTypes.h` on g++ 11
+
+Haxe's `StdTypes.hx` defines `Iterable` before `Iterator`, and reflaxe.CPP emits
+named anonymous typedefs in that order. `Iterable` declares
+`std::function<std::shared_ptr<Iterator<T>>()>`, so g++ 11 rejects
+`StdTypes.h` with `there are no arguments to 'Iterator' that depend on a
+template parameter` (MSVC accepts it via deferred lookup). Any use of
+`Lambda` (e.g. `Array.fold`) pulls `StdTypes.h` into the bundle.
+
+Also `HxArray.h` calls `std::find` without `#include <algorithm>`.
+
+Workaround: avoid `using Lambda` / `Array.fold` / `Array.indexOf` in the C++
+build; write plain loops. `Main.hx` in `solo - code golf/The Descent` keeps the
+declarative version commented out for JS and uses the loop for both targets.
+
 ---
 
 ## 5. Compiling a puzzle to C++
