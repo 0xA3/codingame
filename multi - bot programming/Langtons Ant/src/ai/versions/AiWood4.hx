@@ -63,6 +63,6 @@ class AiWood4 {
 		final idx = cells[nextIndex++];
 		final x = idx % dimension;
 		final y = Std.int( idx / dimension );
-		return '$x $y';
+		return '$y $x';
 	}
 }
