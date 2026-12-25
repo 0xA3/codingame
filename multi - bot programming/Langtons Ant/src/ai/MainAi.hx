@@ -17,8 +17,16 @@ class MainAi {
 	public static var mtRandom:MTRandom;
 
 	static function main() {
+		#if cxx
+		untyped __cpp__(BuildDate.comment());
+		#else
 		js.Syntax.code("// Build date {0}", CompileTime.buildDateString() );
+		#end
+		#if cxx
+		printErr( BuildDate.get());
+		#else
 		printErr( CompileTime.buildDateString());
+		#end
 		
 		var turn = 1;
 		var startTime = haxe.Timer.stamp();

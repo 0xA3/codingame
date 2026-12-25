@@ -69,24 +69,22 @@ class MTRandom {
 
 	function generateRands():Void {
 		
-		var i:Int;
-		var y:Int;
 		for( i in 0...227 ) {
 			//y = ( 0×80000000 & MT[i] ) + ( 0x7FFFFFFF & ( MT[i+1] ));
-			y = ( 0x80000000 & MT[i] ) + ( 0x7FFFFFFF & ( MT[i+1] ));
+			final y = ( 0x80000000 & MT[i] ) + ( 0x7FFFFFFF & ( MT[i+1] ));
 			//MT[i] = MT[i + 397] ^ ( y >>> 1 ) ^ (( y & 0×1 ) * 0x9908B0DF );
 			MT[i] = MT[i + 397] ^ ( y >>> 1 ) ^ (( y & 0x1 ) * 0x9908B0DF );
 		}
 		//special case for i + 397 > 624 to avoid a mod operator
 		for( i in 227...623 ){
 			//y = ( 0×80000000 & MT[i] ) + ( 0x7FFFFFFF & ( MT[i+1] ));
-			y = ( 0x80000000 & MT[i] ) + ( 0x7FFFFFFF & ( MT[i+1] ));
+			final y = ( 0x80000000 & MT[i] ) + ( 0x7FFFFFFF & ( MT[i+1] ));
 			//MT[i] = MT[i - 227] ^ ( y >>> 1 ) ^ (( y & 0×1 ) * 0x9908B0DF );
 			MT[i] = MT[i - 227] ^ ( y >>> 1 ) ^ (( y & 0x1 ) * 0x9908B0DF );
 		}
 		//special case for last value, to avoid mod operator
 		//y = ( 0×80000000 & MT[623] ) + ( 0x7FFFFFFF & ( MT[0] ));
-		y = ( 0x80000000 & MT[623] ) + ( 0x7FFFFFFF & ( MT[0] ));
+		final y = ( 0x80000000 & MT[623] ) + ( 0x7FFFFFFF & ( MT[0] ));
 		//MT[623] = MT[396] ^ ( y >>> 1 ) ^ (( y & 0×1 ) * 0x9908B0DF );
 		MT[623] = MT[396] ^ ( y >>> 1 ) ^ (( y & 0x1 ) * 0x9908B0DF );
 	  

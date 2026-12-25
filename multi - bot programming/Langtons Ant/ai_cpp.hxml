@@ -1,0 +1,13 @@
+-lib compiletime
+-lib xa3.format
+--no-opt
+-cp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP/std
+-cp D:/Projekte/Haxe/haxelib_dev/reflaxe.CPP/std/cxx/_std
+-lib reflaxe.cpp
+-cp ../../codingame_extension
+-cp src
+-cp D:/Projekte/Haxe/haxelib_dev/reflaxe/src
+-D cxx-no-null-warnings
+-D cpp-output=dest/cxx
+-main ai.MainAi
+--cmd haxe -cp ../../tools --run BundleCpp dest/cxx dest/ai.cpp
