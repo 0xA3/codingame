@@ -71,7 +71,12 @@ class Simulator {
 		generation = 0;
 	}
 
+	#if cxx
+	public function simulate( cells:cxx.CArray<Int>, cellCount:Int ) {
+	#else
 	public function simulate( cells:Array<Int> ) {
+		final cellCount = cells.length;
+	#end
 		var gen = generation + 2;
 		if( gen > 1000000000 ) {
 			for( i in 0...boardSize ) board[i] = 0;
@@ -94,8 +99,8 @@ class Simulator {
 		final moveOffsets = moves;
 		final steps = pathLength;
 
-		var score = cells.length;
-		for( cell in cells ) b[pad[cell]] = colored;
+		var score = cellCount;
+		for( i in 0...cellCount ) b[pad[cells[i]]] = colored;
 
 		var pos = startIndex;
 		var dir = 0;

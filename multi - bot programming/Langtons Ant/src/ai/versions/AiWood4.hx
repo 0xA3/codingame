@@ -24,6 +24,12 @@ class AiWood4 {
 		this.simulator = simulator;
 	}
 
+	#if cxx
+	static inline function allocInts( count:Int ):cxx.CArray<Int> {
+		return cxx.Stdlib.ccast( cxx.Stdlib.malloc( count * 4 ));
+	}
+	#end
+
 	public function setGlobalInputs( dimension:Int, numberRounds:Int, pathLength:Int ) {
 		this.dimension = dimension;
 		this.numberRounds = numberRounds;
@@ -36,9 +42,23 @@ class AiWood4 {
 		isChosen = [for( i in 0...cellCount ) 0];
 		var chosenMark = 0;
 		var numSims = 0;
-		while( haxe.Timer.stamp() - startTime < 0.05 ) {
-			final tempCells = [];
+		#if cxx
+		final tempCells = allocInts( numberRounds );
+		#end
+		while( haxe.Timer.stamp() - startTime < 0.25 ) {
 			chosenMark++;
+			#if cxx
+			var tempCount = 0;
+			while( tempCount < numberRounds ) {
+				final idx = mtRandom.nextInt( cellCount );
+				if( isChosen[idx] != chosenMark ) {
+					isChosen[idx] = chosenMark;
+					tempCells[tempCount++] = idx;
+				}
+			}
+			final score = simulator.simulate( tempCells, numberRounds );
+			#else
+			final tempCells = [];
 			while( tempCells.length < numberRounds ) {
 				final idx = mtRandom.nextInt( cellCount );
 				if( isChosen[idx] != chosenMark ) {
@@ -47,9 +67,14 @@ class AiWood4 {
 				}
 			}
 			final score = simulator.simulate( tempCells );
+			#end
 			if( score > maxScore ) {
 				maxScore = score;
+				#if cxx
+				cells = [for( i in 0...numberRounds ) tempCells[i]];
+				#else
 				cells = tempCells.copy();
+				#end
 			}
 			numSims++;
 		}

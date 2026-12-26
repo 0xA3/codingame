@@ -28,3 +28,20 @@ Recommended algorithm: anytime simulated annealing / local search
 A quick Python prototype of this SA approach reached scores like 50 for (dim 15, K 15, L 75) and 54 for (16, 18, 84), versus roughly K + 20 for just dumping tiles away from an empty-grid trajectory.
 
 Once you are promoted to the shared-grid leagues, the problem becomes adversarial with two rounds and color swaps, so the strategy changes to minimax/MCTS or opponent-aware search. For Wood 4, the independent optimizer above is enough.
+
+
+
+Optimizations
+
+With the raw-array change, the remaining cost is mostly outside the board loop:
+
+1. Raise the time budget — setGlobalInputs currently stops after 0.05s. The turn limit is 300ms (ideas.txt suggests 200–250ms), so using ~0.2s on move 1 gives roughly 4x the sims immediately. Check the exact first-turn limit, then leave margin.
+2. Remove per-simulation allocations in AiWood4 — every sim currently does final tempCells = [], which becomes std::make_shared<std::deque<int>> plus 27 push_backs. Reuse a preallocated cxx.CArray<Int> (or a fixed Array cleared/reused) and pass raw pointer + count to simulate(). This is probably the biggest remaining C++-specific overhead.
+3. Make isChosen a raw cxx.CArray<Int> — it is still a std::deque accessed randomly for every candidate draw.
+4. Make MTRandom.MT a raw cxx.CArray<Int> — nextFloat() accesses MT[indexMT] through shared_ptr<std::deque<int>> about once per random draw (~30 times per sim).
+5. Pass cells to simulate as cxx.CArray<Int> + numberRounds — the current cells:Array<Int> means cells->size() and (*cells)[_g] still go through the deque/shared_ptr each iteration.
+6. Force GCC optimization — #pragma GCC optimize("O3") roughly doubled API sims before the array change; worth combining with the changes above. Alternatively add it in BundleCpp.hx or via @:headerCode so it applies to CodinGame’s compilation.
+7. Inject a raw C++ simulate loop — via a small extern/helper or @:headerCode; useful if the generated Haxe-to-C++ loop still underperforms, especially since CodinGame appears to compile C++ without much optimization.
+8. Check the clock less often — call haxe.Timer.stamp() only every 32–64 sims instead of once per sim; small gain, slightly less precise stopping.
+9. Skip the padIndex lookup — generate/store already-padded cell indices, so placement becomes b[cell] = colored; without pad[cell]; map back to row/col only when outputting.
+10. Refine across turns — instead of only optimizing during move 1, keep optimizing the remaining uncommitted cells during later turns, using the per-turn budget repeatedly.
