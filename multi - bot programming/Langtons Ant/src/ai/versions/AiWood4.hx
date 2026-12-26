@@ -16,7 +16,11 @@ class AiWood4 {
 	var cellCount = 0;
 
 	var cells:Array<Int> = [];
+	#if cxx
+	var isChosen:cxx.CArray<Int>;
+	#else
 	var isChosen:Array<Int> = [];
+	#end
 	var nextIndex = 0;
 
 	public function new( mtRandom:MTRandom, simulator:Simulator ) {
@@ -39,7 +43,12 @@ class AiWood4 {
 		final startTime = haxe.Timer.stamp();
 		var maxScore = 0;
 
+		#if cxx
+		isChosen = allocInts( cellCount );
+		for( i in 0...cellCount ) isChosen[i] = 0;
+		#else
 		isChosen = [for( i in 0...cellCount ) 0];
+		#end
 		var chosenMark = 0;
 		var numSims = 0;
 		#if cxx
