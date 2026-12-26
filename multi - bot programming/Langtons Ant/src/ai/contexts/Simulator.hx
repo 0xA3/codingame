@@ -12,11 +12,9 @@ class Simulator {
 	var boardSize = 0;
 	#if cxx
 	var board:cxx.CArray<Int>;
-	var padIndex:cxx.CArray<Int>;
 	var moves:cxx.CArray<Int>;
 	#else
 	var board:Array<Int> = [];
-	var padIndex:Array<Int> = [];
 	var moves:Array<Int> = [];
 	#end
 	var startIndex = 0;
@@ -54,15 +52,12 @@ class Simulator {
 		}
 
 		#if cxx
-		padIndex = allocInts( dimension * dimension );
-		for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
 		moves = allocInts( 4 );
 		moves[0] = -width;
 		moves[1] = 1;
 		moves[2] = width;
 		moves[3] = -1;
 		#else
-		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
 		moves = [-width, 1, width, -1];
 		#end
 
@@ -95,12 +90,11 @@ class Simulator {
 		final colored = gen + 1;
 		final white = gen;
 		final b = board;
-		final pad = padIndex;
 		final moveOffsets = moves;
 		final steps = pathLength;
 
 		var score = cellCount;
-		for( i in 0...cellCount ) b[pad[cells[i]]] = colored;
+		for( i in 0...cellCount ) b[cells[i]] = colored;
 
 		var pos = startIndex;
 		var dir = 0;

@@ -14,12 +14,15 @@ class AiWood4 {
 	var numberRounds = 0;
 	var pathLength = 0;
 	var cellCount = 0;
+	var width = 0;
 
 	var cells:Array<Int> = [];
 	#if cxx
 	var isChosen:cxx.CArray<Int>;
+	var padIndex:cxx.CArray<Int>;
 	#else
 	var isChosen:Array<Int> = [];
+	var padIndex:Array<Int> = [];
 	#end
 	var nextIndex = 0;
 
@@ -39,47 +42,54 @@ class AiWood4 {
 		this.numberRounds = numberRounds;
 		this.pathLength = pathLength;
 		cellCount = dimension * dimension;
+		width = dimension + 2;
 
-		final startTime = haxe.Timer.stamp();
 		var maxScore = 0;
 
 		#if cxx
 		isChosen = allocInts( cellCount );
 		for( i in 0...cellCount ) isChosen[i] = 0;
-		#else
-		isChosen = [for( i in 0...cellCount ) 0];
-		#end
-		var chosenMark = 0;
-		var numSims = 0;
-		#if cxx
+		padIndex = allocInts( cellCount );
+		for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
 		final tempCells = allocInts( numberRounds );
 		#else
+		isChosen = [for( i in 0...cellCount ) 0];
+		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
 		final tempCells = [for( i in 0...numberRounds ) 0];
 		#end
-		while( haxe.Timer.stamp() - startTime < 0.25 ) {
-			chosenMark++;
-			var tempCount = 0;
-			while( tempCount < numberRounds ) {
-				final idx = mtRandom.nextInt( cellCount );
-				if( isChosen[idx] != chosenMark ) {
-					isChosen[idx] = chosenMark;
-					tempCells[tempCount++] = idx;
+		
+		var chosenMark = 0;
+		var numSims = 0;
+		
+		final endTime = haxe.Timer.stamp() + 0.25;
+		final simsPerCheck = 64;
+
+		while( haxe.Timer.stamp() < endTime ) {
+			for( _ in 0...simsPerCheck ) {
+				chosenMark++;
+				var tempCount = 0;
+				while( tempCount < numberRounds ) {
+					final idx = mtRandom.nextInt( cellCount );
+					if( isChosen[idx] != chosenMark ) {
+						isChosen[idx] = chosenMark;
+						tempCells[tempCount++] = padIndex[idx];
+					}
 				}
-			}
-			#if cxx
-			final score = simulator.simulate( tempCells, numberRounds );
-			#else
-			final score = simulator.simulate( tempCells );
-			#end
-			if( score > maxScore ) {
-				maxScore = score;
 				#if cxx
-				cells = [for( i in 0...numberRounds ) tempCells[i]];
+				final score = simulator.simulate( tempCells, numberRounds );
 				#else
-				cells = tempCells.copy();
+				final score = simulator.simulate( tempCells );
 				#end
+				if( score > maxScore ) {
+					maxScore = score;
+					#if cxx
+					cells = [for( i in 0...numberRounds ) tempCells[i]];
+					#else
+					cells = tempCells.copy();
+					#end
+				}
+				numSims++;
 			}
-			numSims++;
 		}
 		printErr( 'numSims: $numSims, bestScore: $maxScore' );
 		nextIndex = 0;
@@ -87,8 +97,8 @@ class AiWood4 {
 
 	public function process() {
 		final idx = cells[nextIndex++];
-		final x = idx % dimension;
-		final y = Std.int( idx / dimension );
+		final x = idx % width - 1;
+		final y = Std.int( idx / width ) - 1;
 		return '$y $x';
 	}
 }

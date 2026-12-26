@@ -40,8 +40,8 @@ With the raw-array change, the remaining cost is mostly outside the board loop:
 3. DONE Make isChosen a raw cxx.CArray<Int> — it is still a std::deque accessed randomly for every candidate draw.
 4. DONE Make MTRandom.MT a raw cxx.CArray<Int> — nextFloat() accesses MT[indexMT] through shared_ptr<std::deque<int>> about once per random draw (~30 times per sim).
 5. DONE Pass cells to simulate as cxx.CArray<Int> + numberRounds — the current cells:Array<Int> means cells->size() and (*cells)[_g] still go through the deque/shared_ptr each iteration.
-6. Force GCC optimization — #pragma GCC optimize("O3") roughly doubled API sims before the array change; worth combining with the changes above. Alternatively add it in BundleCpp.hx or via @:headerCode so it applies to CodinGame’s compilation.
+6. DONE Force GCC optimization — #pragma GCC optimize("O3") roughly doubled API sims before the array change; worth combining with the changes above. Alternatively add it in BundleCpp.hx or via @:headerCode so it applies to CodinGame’s compilation.
 7. Inject a raw C++ simulate loop — via a small extern/helper or @:headerCode; useful if the generated Haxe-to-C++ loop still underperforms, especially since CodinGame appears to compile C++ without much optimization.
-8. Check the clock less often — call haxe.Timer.stamp() only every 32–64 sims instead of once per sim; small gain, slightly less precise stopping.
+8. DONE Check the clock less often — call haxe.Timer.stamp() only every 32–64 sims instead of once per sim; small gain, slightly less precise stopping.
 9. Skip the padIndex lookup — generate/store already-padded cell indices, so placement becomes b[cell] = colored; without pad[cell]; map back to row/col only when outputting.
 10. Refine across turns — instead of only optimizing during move 1, keep optimizing the remaining uncommitted cells during later turns, using the per-turn budget repeatedly.
