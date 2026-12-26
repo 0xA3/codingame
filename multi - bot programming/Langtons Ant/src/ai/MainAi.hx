@@ -38,7 +38,7 @@ class MainAi {
 		final pathLength = parseInt( readline() ); // Length of the ant's path
 
 		final simulator = new Simulator();
-		final ai = new ai.versions.AiWood2( mtRandom, simulator );
+		final ai = new ai.versions.AiWood1( mtRandom, simulator );
 
 
 		printErr( 'dimension $dimension numberRounds $numberRounds pathLength $pathLength' );

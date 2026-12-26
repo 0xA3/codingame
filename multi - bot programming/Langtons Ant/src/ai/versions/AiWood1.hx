@@ -4,9 +4,9 @@ import CodinGame.printErr;
 import ai.contexts.Simulator;
 import xa3.MTRandom;
 
-class AiWood2 {
+class AiWood1 {
 
-	public var aiId = "AiWood2";
+	public var aiId = "AiWood1";
 
 	final mtRandom:MTRandom;
 	final simulator:Simulator;
