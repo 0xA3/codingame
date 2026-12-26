@@ -20,12 +20,16 @@ class AiWood4 {
 	#if cxx
 	var isChosen:cxx.CArray<Int>;
 	var padIndex:cxx.CArray<Int>;
+	var fixedRaw:cxx.CArray<Int>;
+	var tempCells:cxx.CArray<Int>;
 	#else
 	var isChosen:Array<Int> = [];
 	var padIndex:Array<Int> = [];
+	var fixedRaw:Array<Int> = [];
+	var tempCells:Array<Int> = [];
 	#end
-	var nextIndex = 0;
-
+	var emittedCount = 0;
+	var chosenMark = 0;
 	var turn = 0;
 
 	public function new( mtRandom:MTRandom, simulator:Simulator ) {
@@ -45,67 +49,73 @@ class AiWood4 {
 		this.pathLength = pathLength;
 		cellCount = dimension * dimension;
 		width = dimension + 2;
+
+		#if cxx
+		isChosen = allocInts( cellCount );
+		for( i in 0...cellCount ) isChosen[i] = 0;
+		padIndex = allocInts( cellCount );
+		for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
+		fixedRaw = allocInts( numberRounds );
+		tempCells = allocInts( numberRounds );
+		#else
+		isChosen = [for( i in 0...cellCount ) 0];
+		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
+		fixedRaw = [for( i in 0...numberRounds ) 0];
+		tempCells = [for( i in 0...numberRounds ) 0];
+		#end
+		cells = [for( i in 0...numberRounds ) 0];
+		emittedCount = 0;
+		chosenMark = 0;
+		turn = 0;
 	}
 
 	public function process() {
-		if( turn < numberRounds ) {
-			var maxScore = 0;
+		if( turn >= numberRounds ) return '0 0';
 
-			#if cxx
-			isChosen = allocInts( cellCount );
-			for( i in 0...cellCount ) isChosen[i] = 0;
-			padIndex = allocInts( cellCount );
-			for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
-			final tempCells = allocInts( numberRounds );
-			#else
-			isChosen = [for( i in 0...cellCount ) 0];
-			padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
-			final tempCells = [for( i in 0...numberRounds ) 0];
-			#end
-			
-			var chosenMark = 0;
-			var numSims = 0;
-			
-			final endTime = haxe.Timer.stamp() + 0.25;
-			final simsPerCheck = 64;
-
-			while( haxe.Timer.stamp() < endTime ) {
-				for( _ in 0...simsPerCheck ) {
-					chosenMark++;
-					var tempCount = 0;
-					while( tempCount < numberRounds ) {
-						final idx = mtRandom.nextInt( cellCount );
-						if( isChosen[idx] != chosenMark ) {
-							isChosen[idx] = chosenMark;
-							tempCells[tempCount++] = padIndex[idx];
-						}
-					}
-					#if cxx
-					final score = simulator.simulate( tempCells, numberRounds );
-					#else
-					final score = simulator.simulate( tempCells );
-					#end
-					if( score > maxScore ) {
-						maxScore = score;
-						#if cxx
-						cells = [for( i in 0...numberRounds ) tempCells[i]];
-						#else
-						cells = tempCells.copy();
-						#end
-					}
-					numSims++;
-				}
-			}
-			printErr( 'numSims: $numSims, bestScore: $maxScore' );
-			nextIndex = 0;
+		for( i in 0...emittedCount ) {
+			final raw = fixedRaw[i];
+			isChosen[raw] = -1;
+			tempCells[i] = padIndex[raw];
 		}
-		
-		final idx = cells[nextIndex++];
-		final x = idx % width - 1;
-		final y = Std.int( idx / width ) - 1;
 
+		var maxScore = -1000000;
+		var numSims = 0;
+		final endTime = haxe.Timer.stamp() + 0.18;
+		final simsPerCheck = 64;
+
+		while( haxe.Timer.stamp() < endTime ) {
+			for( _ in 0...simsPerCheck ) {
+				chosenMark++;
+				var tempCount = emittedCount;
+				while( tempCount < numberRounds ) {
+					final idx = mtRandom.nextInt( cellCount );
+					final mark = isChosen[idx];
+					if( mark != chosenMark && mark != -1 ) {
+						isChosen[idx] = chosenMark;
+						tempCells[tempCount++] = padIndex[idx];
+					}
+				}
+				#if cxx
+				final score = simulator.simulate( tempCells, numberRounds );
+				#else
+				final score = simulator.simulate( tempCells );
+				#end
+				if( score > maxScore ) {
+					maxScore = score;
+					for( i in 0...numberRounds ) cells[i] = tempCells[i];
+				}
+				numSims++;
+			}
+		}
+
+		final pad = cells[emittedCount];
+		final x = pad % width - 1;
+		final y = Std.int( pad / width ) - 1;
+		fixedRaw[emittedCount] = y * dimension + x;
+		emittedCount++;
+
+		printErr( 'turn $turn numSims: $numSims, bestScore: $maxScore' );
 		turn++;
-		
 		return '$y $x';
 	}
 }
