@@ -67,12 +67,12 @@ class Simulator {
 	}
 
 	#if cxx
-	public function simulate( cells:cxx.CArray<Int>, cellCount:Int ) {
+	public function simulate( antStartsWithMe:Bool, cells:cxx.CArray<Int>, cellCount:Int, opponentCells:cxx.CArray<Int>, opponentCount:Int ) {
 	#else
-	public function simulate( cells:Array<Int> ) {
+	public function simulate( antStartsWithMe:Bool, cells:Array<Int>, opponentCells:Array<Int>, opponentCount:Int ) {
 		final cellCount = cells.length;
 	#end
-		var gen = generation + 2;
+		var gen = generation + 3;
 		if( gen > 1000000000 ) {
 			for( i in 0...boardSize ) board[i] = 0;
 			for( x in 0...width ) {
@@ -83,31 +83,45 @@ class Simulator {
 				board[y * width] = -1;
 				board[y * width + width - 1] = -1;
 			}
-			gen = 2;
+			gen = 3;
 		}
 		generation = gen;
 
-		final colored = gen + 1;
 		final white = gen;
+		final myColor = gen + 1;
+		final oppColor = gen + 2;
+		// border remains -1
+
 		final b = board;
 		final moveOffsets = moves;
 		final steps = pathLength;
 
-		var score = cellCount;
-		for( i in 0...cellCount ) b[cells[i]] = colored;
+		var myScore = cellCount;
+		var oppScore = opponentCount;
+		var antMark = antStartsWithMe ? myColor : oppColor;
+		for( i in 0...cellCount ) b[cells[i]] = myColor;
+		for( i in 0...opponentCount ) b[opponentCells[i]] = oppColor;
 
 		var pos = startIndex;
 		var dir = 0;
 
 		for( i in 0...steps ) {
-			if( b[pos] == colored ) {
+			if( b[pos] == myColor ) {
 				b[pos] = white;
-				score--;
+				myScore--;
+				antMark = myColor;
+				dir--;
+				if( dir < 0 ) dir = 3;
+			} else if( b[pos] == oppColor ) {
+				b[pos] = white;
+				oppScore--;
+				antMark = oppColor;
 				dir--;
 				if( dir < 0 ) dir = 3;
 			} else {
-				b[pos] = colored;
-				score++;
+				b[pos] = antMark;
+				if( antMark == myColor ) myScore++;
+				else oppScore++;
 				dir++;
 				if( dir > 3 ) dir = 0;
 			}
@@ -115,6 +129,6 @@ class Simulator {
 			if( b[pos] == -1 ) break;
 		}
 
-		return score;
+		return myScore - oppScore;
 	}
 }

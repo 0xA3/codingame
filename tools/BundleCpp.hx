@@ -26,6 +26,7 @@ class BundleCpp {
 
 		final headers = [];
 		listFiles(incDir, headers);
+		filterGenerated(headers, outRoot);
 		headers.sort((a, b) -> Reflect.compare(a, b));
 
 		known = new Map();
@@ -38,6 +39,7 @@ class BundleCpp {
 
 		final sources = [];
 		listFiles(srcDir, sources);
+		filterGenerated(sources, outRoot);
 		final cppSources = [for(source in sources) if(source.endsWith(".cpp")) source];
 		cppSources.sort((a, b) -> Reflect.compare(a, b));
 
@@ -63,6 +65,22 @@ class BundleCpp {
 		var result = path.replace("\\", "/");
 		while(result.endsWith("/")) result = result.substr(0, result.length - 1);
 		return result;
+	}
+
+	static function filterGenerated(files:Array<String>, outRoot:String) {
+		final generatedPath = outRoot + "/_GeneratedFiles.json";
+		if(!FileSystem.exists(generatedPath)) return;
+		try {
+			final parsed:Dynamic = haxe.Json.parse(File.getContent(generatedPath));
+			final generated:Array<String> = cast parsed.filesGenerated;
+			final allowed = new Map<String, Bool>();
+			for(file in generated) allowed.set(normalize(file), true);
+			var i = files.length - 1;
+			while(i >= 0) {
+				if(!allowed.exists(files[i].substr(outRoot.length + 1))) files.splice(i, 1);
+				i--;
+			}
+		} catch(e:Dynamic) {}
 	}
 
 	static function listFiles(dir:String, out:Array<String>) {

@@ -54,7 +54,7 @@ class MainAi {
 			final opponentRow = parseInt( inputs[0] ); // The coordinates of your opponent's last move
 			final opponentCol = parseInt( inputs[1] );
 			
-			final output = ai.process();
+			final output = ai.process( opponentRow, opponentCol );
 			turn++;
 			
 			print( output );

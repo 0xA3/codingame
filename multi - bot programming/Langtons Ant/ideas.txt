@@ -45,3 +45,33 @@ With the raw-array change, the remaining cost is mostly outside the board loop:
 8. DONE Check the clock less often — call haxe.Timer.stamp() only every 32–64 sims instead of once per sim; small gain, slightly less precise stopping.
 9. DONE Skip the padIndex lookup — generate/store already-padded cell indices, so placement becomes b[cell] = colored; without pad[cell]; map back to row/col only when outputting.
 10. DONE Refine across turns — instead of only optimizing during move 1, keep optimizing the remaining uncommitted cells during later turns, using the per-turn budget repeatedly.
+
+
+Wood 3 changes the game substantially:
+
+1. Shared grid
+  · Both players place tiles on the same board.
+  · You must track opponent tiles from opponentRow/opponentCol each turn and never choose an already-colored tile, whether yours or the opponent’s.
+  · MainAi must pass the opponent move into the AI.
+2. Tile ownership in the simulator
+  · The board must distinguish white, my colored tile, and opponent colored tile.
+  · Ant rules:
+  	· colored tile of either player: turn left, take that tile’s color, clear the tile, decrement that player’s score.
+  	· white tile: turn right, paint it with the ant’s current color, increment that player’s score.
+  	· Simulation objective should be myScore - opponentScore, not just my score.
+3. Ant starting color
+  · The ant starts with the first player of the round’s color.
+  · Detect whether you are first in the round:
+	· first input -1 -1 → you are first, ant starts with your color.
+  	· opponent moved before you → ant starts with opponent’s color.
+4. Two rounds and reset
+  · Reset own placed cells, opponent cells, turn counters, fixed prefix, and plan state at the start of each round.
+  · Handle -2 -2: reset for round 2, output anything (answer is ignored).
+  · Handle -1 -1 / round completion too, especially if you are the player who starts round 2 without receiving -2 -2 (the player who was second in round 1 becomes first in round 2 and receives -1 -1).
+  · Round 2 swaps who starts; starting ant color changes accordingly.
+5. Opponent-aware search
+  · Seed every candidate simulation with both your fixed tiles and all opponent tiles placed so far.
+  · Avoid selecting occupied cells.
+  · Future opponent moves are unknown, so the current Wood 4 pure optimizer is insufficient long-term; ideally model future opponent tiles with a policy/Minimax/MCTS or at least random adversarial placements.
+6. Scale/constraints
+  · Wood 3 uses dimension 25–35 and pathLength 100–200, so verify the padded array size (up to 1369 cells) and keep the 180ms search budget; simulator work per evaluation is larger.

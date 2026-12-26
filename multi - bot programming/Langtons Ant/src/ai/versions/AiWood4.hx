@@ -96,9 +96,9 @@ class AiWood4 {
 					}
 				}
 				#if cxx
-				final score = simulator.simulate( tempCells, numberRounds );
+				final score = simulator.simulate( true, tempCells, numberRounds, tempCells, 0 );
 				#else
-				final score = simulator.simulate( tempCells );
+				final score = simulator.simulate( true, tempCells, tempCells, 0 );
 				#end
 				if( score > maxScore ) {
 					maxScore = score;
