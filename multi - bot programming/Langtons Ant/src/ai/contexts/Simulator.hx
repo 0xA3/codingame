@@ -9,13 +9,26 @@ class Simulator {
 	var pathLength = 0;
 
 	var width = 0;
+	var boardSize = 0;
+	#if cxx
+	var board:cxx.CArray<Int>;
+	var padIndex:cxx.CArray<Int>;
+	var moves:cxx.CArray<Int>;
+	#else
 	var board:Array<Int> = [];
 	var padIndex:Array<Int> = [];
 	var moves:Array<Int> = [];
+	#end
 	var startIndex = 0;
 	var generation = 0;
 
 	public function new() { }
+
+	#if cxx
+	static inline function allocInts( count:Int ):cxx.CArray<Int> {
+		return cxx.Stdlib.ccast( cxx.Stdlib.malloc( count * 4 ));
+	}
+	#end
 
 	public function setGlobalInputs( dimension:Int, numberRounds:Int, pathLength:Int ) {
 		this.dimension = dimension;
@@ -23,8 +36,13 @@ class Simulator {
 		this.pathLength = pathLength;
 
 		width = dimension + 2;
-		final size = width * width;
-		board = [for( i in 0...size ) 0];
+		boardSize = width * width;
+		#if cxx
+		board = allocInts( boardSize );
+		for( i in 0...boardSize ) board[i] = 0;
+		#else
+		board = [for( i in 0...boardSize ) 0];
+		#end
 
 		for( x in 0...width ) {
 			board[x] = -1;
@@ -35,8 +53,18 @@ class Simulator {
 			board[y * width + width - 1] = -1;
 		}
 
+		#if cxx
+		padIndex = allocInts( dimension * dimension );
+		for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
+		moves = allocInts( 4 );
+		moves[0] = -width;
+		moves[1] = 1;
+		moves[2] = width;
+		moves[3] = -1;
+		#else
 		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
 		moves = [-width, 1, width, -1];
+		#end
 
 		final center = int( dimension / 2 ) + 1;
 		startIndex = center * width + center;
@@ -46,7 +74,7 @@ class Simulator {
 	public function simulate( cells:Array<Int> ) {
 		var gen = generation + 2;
 		if( gen > 1000000000 ) {
-			for( i in 0...board.length ) board[i] = 0;
+			for( i in 0...boardSize ) board[i] = 0;
 			for( x in 0...width ) {
 				board[x] = -1;
 				board[(width - 1) * width + x] = -1;
