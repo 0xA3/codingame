@@ -10,4 +10,4 @@
 -D cxx-no-null-warnings
 -D cpp-output=dest/cxx
 -main ai.MainAi
---cmd haxe -cp ../../tools --run BundleCpp dest/cxx dest/ai.cpp
+--cmd haxe -cp ../../tools --run BundleCpp dest/cxx dest/ai.cpp --gcc-optimize

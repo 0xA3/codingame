@@ -35,11 +35,11 @@ Optimizations
 
 With the raw-array change, the remaining cost is mostly outside the board loop:
 
-1. Raise the time budget — setGlobalInputs currently stops after 0.05s. The turn limit is 300ms (ideas.txt suggests 200–250ms), so using ~0.2s on move 1 gives roughly 4x the sims immediately. Check the exact first-turn limit, then leave margin.
-2. Remove per-simulation allocations in AiWood4 — every sim currently does final tempCells = [], which becomes std::make_shared<std::deque<int>> plus 27 push_backs. Reuse a preallocated cxx.CArray<Int> (or a fixed Array cleared/reused) and pass raw pointer + count to simulate(). This is probably the biggest remaining C++-specific overhead.
-3. Make isChosen a raw cxx.CArray<Int> — it is still a std::deque accessed randomly for every candidate draw.
-4. Make MTRandom.MT a raw cxx.CArray<Int> — nextFloat() accesses MT[indexMT] through shared_ptr<std::deque<int>> about once per random draw (~30 times per sim).
-5. Pass cells to simulate as cxx.CArray<Int> + numberRounds — the current cells:Array<Int> means cells->size() and (*cells)[_g] still go through the deque/shared_ptr each iteration.
+1. DONE Raise the time budget — setGlobalInputs currently stops after 0.05s. The turn limit is 300ms (ideas.txt suggests 200–250ms), so using ~0.2s on move 1 gives roughly 4x the sims immediately. Check the exact first-turn limit, then leave margin.
+2. DONE Remove per-simulation allocations in AiWood4 — every sim currently does final tempCells = [], which becomes std::make_shared<std::deque<int>> plus 27 push_backs. Reuse a preallocated cxx.CArray<Int> (or a fixed Array cleared/reused) and pass raw pointer + count to simulate(). This is probably the biggest remaining C++-specific overhead.
+3. DONE Make isChosen a raw cxx.CArray<Int> — it is still a std::deque accessed randomly for every candidate draw.
+4. DONE Make MTRandom.MT a raw cxx.CArray<Int> — nextFloat() accesses MT[indexMT] through shared_ptr<std::deque<int>> about once per random draw (~30 times per sim).
+5. DONE Pass cells to simulate as cxx.CArray<Int> + numberRounds — the current cells:Array<Int> means cells->size() and (*cells)[_g] still go through the deque/shared_ptr each iteration.
 6. Force GCC optimization — #pragma GCC optimize("O3") roughly doubled API sims before the array change; worth combining with the changes above. Alternatively add it in BundleCpp.hx or via @:headerCode so it applies to CodinGame’s compilation.
 7. Inject a raw C++ simulate loop — via a small extern/helper or @:headerCode; useful if the generated Haxe-to-C++ loop still underperforms, especially since CodinGame appears to compile C++ without much optimization.
 8. Check the clock less often — call haxe.Timer.stamp() only every 32–64 sims instead of once per sim; small gain, slightly less precise stopping.

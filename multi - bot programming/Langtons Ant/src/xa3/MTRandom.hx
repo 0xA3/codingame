@@ -8,7 +8,11 @@ class MTRandom {
 	
 	var maxRange:Float;
 	//Mersenne Twister variables
+	#if cxx
+	public var MT:cxx.CArray<Int>;
+	#else
 	public var MT:Array<Int> = [];
+	#end
 	public var indexMT:Int;
 	//—————————————————————————————
 	//***************************************************************************************
@@ -33,12 +37,23 @@ class MTRandom {
 	public function new( seed:Int ) {
 		init( seed );
 	}
+
+	#if cxx
+	static inline function allocInts( count:Int ):cxx.CArray<Int> {
+		return cxx.Stdlib.ccast( cxx.Stdlib.malloc( count * 4 ));
+	}
+	#end
 	
 	public function init( seed:Int ) {
 		maxRange = Math.pow( 2, 32 );
 		//the seed can be any positive integer
 		indexMT = 624;
+		#if cxx
+		MT = allocInts( 624 );
+		for( i in 0...624 ) MT[i] = 0;
+		#else
 		MT = [for( i in 0...624 ) 0];
+		#end
 		MT[0] = seed;
 	  
 		for( i in 1...624 ){

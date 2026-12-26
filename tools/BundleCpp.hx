@@ -20,6 +20,7 @@ class BundleCpp {
 
 		final outRoot = normalize(args[0]);
 		final dest = args[1];
+		final gccOptimize = args.indexOf("--gcc-optimize") >= 0;
 		incDir = outRoot + "/include";
 		srcDir = outRoot + "/src";
 
@@ -45,7 +46,10 @@ class BundleCpp {
 
 		for(source in cppSources) emitFile(source, true);
 
-		final content = output.join("\n") + "\n";
+		var content = output.join("\n") + "\n";
+		if(gccOptimize) {
+			content = "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC optimize(\"O3\")\n#endif\n\n" + content;
+		}
 		ensureDir(Path.directory(dest));
 		File.saveContent(dest, content);
 
