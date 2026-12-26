@@ -26,6 +26,8 @@ class AiWood4 {
 	#end
 	var nextIndex = 0;
 
+	var turn = 0;
+
 	public function new( mtRandom:MTRandom, simulator:Simulator ) {
 		this.mtRandom = mtRandom;
 		this.simulator = simulator;
@@ -43,62 +45,67 @@ class AiWood4 {
 		this.pathLength = pathLength;
 		cellCount = dimension * dimension;
 		width = dimension + 2;
-
-		var maxScore = 0;
-
-		#if cxx
-		isChosen = allocInts( cellCount );
-		for( i in 0...cellCount ) isChosen[i] = 0;
-		padIndex = allocInts( cellCount );
-		for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
-		final tempCells = allocInts( numberRounds );
-		#else
-		isChosen = [for( i in 0...cellCount ) 0];
-		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
-		final tempCells = [for( i in 0...numberRounds ) 0];
-		#end
-		
-		var chosenMark = 0;
-		var numSims = 0;
-		
-		final endTime = haxe.Timer.stamp() + 0.25;
-		final simsPerCheck = 64;
-
-		while( haxe.Timer.stamp() < endTime ) {
-			for( _ in 0...simsPerCheck ) {
-				chosenMark++;
-				var tempCount = 0;
-				while( tempCount < numberRounds ) {
-					final idx = mtRandom.nextInt( cellCount );
-					if( isChosen[idx] != chosenMark ) {
-						isChosen[idx] = chosenMark;
-						tempCells[tempCount++] = padIndex[idx];
-					}
-				}
-				#if cxx
-				final score = simulator.simulate( tempCells, numberRounds );
-				#else
-				final score = simulator.simulate( tempCells );
-				#end
-				if( score > maxScore ) {
-					maxScore = score;
-					#if cxx
-					cells = [for( i in 0...numberRounds ) tempCells[i]];
-					#else
-					cells = tempCells.copy();
-					#end
-				}
-				numSims++;
-			}
-		}
-		printErr( 'numSims: $numSims, bestScore: $maxScore' );
-		nextIndex = 0;
 	}
 
 	public function process() {
+		if( turn < numberRounds ) {
+			var maxScore = 0;
+
+			#if cxx
+			isChosen = allocInts( cellCount );
+			for( i in 0...cellCount ) isChosen[i] = 0;
+			padIndex = allocInts( cellCount );
+			for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
+			final tempCells = allocInts( numberRounds );
+			#else
+			isChosen = [for( i in 0...cellCount ) 0];
+			padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
+			final tempCells = [for( i in 0...numberRounds ) 0];
+			#end
+			
+			var chosenMark = 0;
+			var numSims = 0;
+			
+			final endTime = haxe.Timer.stamp() + 0.25;
+			final simsPerCheck = 64;
+
+			while( haxe.Timer.stamp() < endTime ) {
+				for( _ in 0...simsPerCheck ) {
+					chosenMark++;
+					var tempCount = 0;
+					while( tempCount < numberRounds ) {
+						final idx = mtRandom.nextInt( cellCount );
+						if( isChosen[idx] != chosenMark ) {
+							isChosen[idx] = chosenMark;
+							tempCells[tempCount++] = padIndex[idx];
+						}
+					}
+					#if cxx
+					final score = simulator.simulate( tempCells, numberRounds );
+					#else
+					final score = simulator.simulate( tempCells );
+					#end
+					if( score > maxScore ) {
+						maxScore = score;
+						#if cxx
+						cells = [for( i in 0...numberRounds ) tempCells[i]];
+						#else
+						cells = tempCells.copy();
+						#end
+					}
+					numSims++;
+				}
+			}
+			printErr( 'numSims: $numSims, bestScore: $maxScore' );
+			nextIndex = 0;
+		}
+		
 		final idx = cells[nextIndex++];
 		final x = idx % width - 1;
 		final y = Std.int( idx / width ) - 1;
+
+		turn++;
+		
 		return '$y $x';
 	}
 }
