@@ -44,10 +44,11 @@ class AiWood4 {
 		var numSims = 0;
 		#if cxx
 		final tempCells = allocInts( numberRounds );
+		#else
+		final tempCells = [for( i in 0...numberRounds ) 0];
 		#end
 		while( haxe.Timer.stamp() - startTime < 0.25 ) {
 			chosenMark++;
-			#if cxx
 			var tempCount = 0;
 			while( tempCount < numberRounds ) {
 				final idx = mtRandom.nextInt( cellCount );
@@ -56,16 +57,9 @@ class AiWood4 {
 					tempCells[tempCount++] = idx;
 				}
 			}
+			#if cxx
 			final score = simulator.simulate( tempCells, numberRounds );
 			#else
-			final tempCells = [];
-			while( tempCells.length < numberRounds ) {
-				final idx = mtRandom.nextInt( cellCount );
-				if( isChosen[idx] != chosenMark ) {
-					isChosen[idx] = chosenMark;
-					tempCells.push( idx );
-				}
-			}
 			final score = simulator.simulate( tempCells );
 			#end
 			if( score > maxScore ) {
