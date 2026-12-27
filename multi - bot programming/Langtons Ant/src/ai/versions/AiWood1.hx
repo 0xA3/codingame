@@ -27,6 +27,7 @@ class AiWood1 {
 	var tempCells:cxx.CArray<Int>;
 	var visits:cxx.CArray<Int>;
 	var totalScores:cxx.CArray<Int>;
+	var candidates:cxx.CArray<Int>;
 	#else
 	var isChosen:Array<Int> = [];
 	var padIndex:Array<Int> = [];
@@ -36,6 +37,7 @@ class AiWood1 {
 	var tempCells:Array<Int> = [];
 	var visits:Array<Int> = [];
 	var totalScores:Array<Int> = [];
+	var candidates:Array<Int> = [];
 	#end
 	var emittedCount = 0;
 	var opponentCount = 0;
@@ -75,6 +77,7 @@ class AiWood1 {
 		tempCells = allocInts( numberRounds );
 		visits = allocInts( cellCount );
 		totalScores = allocInts( cellCount );
+		candidates = allocInts( cellCount );
 		#else
 		isChosen = [for( i in 0...cellCount ) 0];
 		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
@@ -85,6 +88,7 @@ class AiWood1 {
 		tempCells = [for( i in 0...numberRounds ) 0];
 		visits = [for( i in 0...cellCount ) 0];
 		totalScores = [for( i in 0...cellCount ) 0];
+		candidates = [for( i in 0...cellCount ) 0];
 		#end
 		
 		emittedCount = 0;
@@ -99,6 +103,7 @@ class AiWood1 {
 			visits[i] = 0;
 			totalScores[i] = 0;
 		}
+
 		if( opponentRow == -2 ) {
 			resetRound();
 			antStartsWithMe = false;
@@ -133,6 +138,13 @@ class AiWood1 {
 			tempCells[i] = padIndex[raw];
 		}
 
+		var candidateCount = 0;
+		for( i in 0...cellCount ) {
+			if( isChosen[i] >= 0 ) candidates[candidateCount++] = i;
+		}
+
+		var nextCandidate = mtRandom.nextInt( candidateCount );
+
 		var numSims = 0;
 		
 		final endTime = haxe.Timer.stamp() + 0.18;
@@ -143,7 +155,11 @@ class AiWood1 {
 				chosenMark++;
 				
 				// select our next move
-				final move = getRandomFreeCell();
+				final move = candidates[nextCandidate++];
+				if( nextCandidate >= candidateCount ) nextCandidate = 0;
+
+				isChosen[move] = chosenMark;
+
 				tempCells[emittedCount] = padIndex[move];
 
 				// Complete the game, starting with the opponent
