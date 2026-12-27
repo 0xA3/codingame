@@ -25,6 +25,8 @@ class AiWood1 {
 	var opponentRaw:cxx.CArray<Int>;
 	var opponentPad:cxx.CArray<Int>;
 	var tempCells:cxx.CArray<Int>;
+	var visits:cxx.CArray<Int>;
+	var totalScores:cxx.CArray<Int>;
 	#else
 	var isChosen:Array<Int> = [];
 	var padIndex:Array<Int> = [];
@@ -32,6 +34,8 @@ class AiWood1 {
 	var opponentRaw:Array<Int> = [];
 	var opponentPad:Array<Int> = [];
 	var tempCells:Array<Int> = [];
+	var visits:Array<Int> = [];
+	var totalScores:Array<Int> = [];
 	#end
 	var emittedCount = 0;
 	var opponentCount = 0;
@@ -69,6 +73,8 @@ class AiWood1 {
 		opponentPad = allocInts( numberRounds );
 		
 		tempCells = allocInts( numberRounds );
+		visits = allocInts( cellCount );
+		totalScores = allocInts( cellCount );
 		#else
 		isChosen = [for( i in 0...cellCount ) 0];
 		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
@@ -77,6 +83,8 @@ class AiWood1 {
 		opponentPad = [for( i in 0...numberRounds ) 0];
 		
 		tempCells = [for( i in 0...numberRounds ) 0];
+		visits = [for( i in 0...cellCount ) 0];
+		totalScores = [for( i in 0...cellCount ) 0];
 		#end
 		
 		emittedCount = 0;
@@ -87,6 +95,10 @@ class AiWood1 {
 	}
 
 	public function process( opponentRow:Int, opponentCol:Int ):String {
+		for( i in 0...cellCount ) {
+			visits[i] = 0;
+			totalScores[i] = 0;
+		}
 		if( opponentRow == -2 ) {
 			resetRound();
 			antStartsWithMe = false;
@@ -121,10 +133,6 @@ class AiWood1 {
 			tempCells[i] = padIndex[raw];
 		}
 
-		var maxScore = -1000000;
-		var bestMove = 0;
-		while( isChosen[bestMove] < 0 ) bestMove++;
-		
 		var numSims = 0;
 		
 		final endTime = haxe.Timer.stamp() + 0.18;
@@ -141,21 +149,39 @@ class AiWood1 {
 				// Complete the game, starting with the opponent
 				final score = rollout( emittedCount + 1, opponentCount, false );
 
-				if( score > maxScore ) {
-					maxScore = score;
-					bestMove = move;
-				}
+				visits[move]++;
+				totalScores[move] = totalScores[move] + score;
 
 				numSims++;
+			}
+		}
+
+		var fallBackMove = 0;
+		while( isChosen[fallBackMove] < 0 ) fallBackMove++;
+
+		var bestMove = fallBackMove;
+		var bestVisits = 0;
+		var bestAverage = -1000000.0;
+
+		for( i in 0...cellCount ) {
+			final v = visits[i];
+			if( v == 0 ) continue;
+
+			final average = totalScores[i] * 1.0 / v;
+
+			if( average > bestAverage || ( average == bestAverage && v > bestVisits )) {
+				bestAverage = average;
+				bestVisits = v;
+				bestMove = i;
 			}
 		}
 
 		final x = bestMove % dimension;
 		final y = int( bestMove / dimension );
 
-		fixedRaw[emittedCount] = bestMove;
+		fixedRaw[emittedCount++] = bestMove;
 
-		printErr( 'turn $turn numSims: $numSims, bestScore: $maxScore' );
+		printErr( 'turn $turn numSims $numSims bestMove $bestMove visits $bestVisits avg $bestAverage' );
 
 		turn++;
 		
