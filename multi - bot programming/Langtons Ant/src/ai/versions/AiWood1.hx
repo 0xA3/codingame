@@ -148,39 +148,49 @@ class AiWood1 {
 
 		final explorationConstant = 1.4;
 		final rewardScale = 1.0 / ( 2.0 * pathLength );
+		final batchSize = 16;
 		
 		final endTime = haxe.Timer.stamp() + 0.18;
 		final simsPerCheck = 64;
 
+		// First give every candidate one visit.
+		while( nextUnvisited < candidateCount && haxe.Timer.stamp() < endTime ) {
+			chosenMark++;
+
+			final move = candidates[nextUnvisited++];
+			isChosen[move] = chosenMark;
+			tempCells[emittedCount] = padIndex[move];
+
+			final score = rollout( emittedCount + 1, opponentCount, false );
+
+			visits[move]++;
+			totalScores[move] = totalScores[move] + score;
+			numSims++;
+		}
+		// Then run UCB in batches.
 		while( haxe.Timer.stamp() < endTime ) {
-			for( _ in 0...simsPerCheck ) {
-				chosenMark++;
-				
-				var move = -1;
+			final logN = Math.log( numSims * 1.0 );
+			var move = candidates[0];
+			var bestUct = -1e20;
 
-				if( nextUnvisited < candidateCount ) {
-					move = candidates[nextUnvisited++];
-				} else {
-					final logN = Math.log( numSims * 1.0 );
-					var bestUct = -1e20;
+			for( i in 0...candidateCount ) {
+				final raw = candidates[i];
+				final v = visits[raw];
+				final average = totalScores[raw] * 1.0 / v;
+				final normalizedAverage = 0.5 + average * rewardScale;
 
-					for( i in 0...candidateCount ) {
-						final raw = candidates[i];
-						final v = visits[raw];
-						final average = totalScores[raw] * 1.0 / v;
-						final normalizedAverage = 0.5 + average * rewardScale;
+				final uct = normalizedAverage + explorationConstant * Math.sqrt( logN / v );
 
-						final uct = normalizedAverage + explorationConstant * Math.sqrt( logN / v );
-
-						if( uct > bestUct ) {
-							bestUct = uct;
-							move = raw;
-						}
-					}
+				if( uct > bestUct ) {
+					bestUct = uct;
+					move = raw;
 				}
+			}
+
+			for( _ in 0...batchSize ) {
+				chosenMark++;
 
 				isChosen[move] = chosenMark;
-
 				tempCells[emittedCount] = padIndex[move];
 
 				// Complete the game, starting with the opponent
