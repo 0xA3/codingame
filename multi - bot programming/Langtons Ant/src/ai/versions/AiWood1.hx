@@ -1,6 +1,7 @@
 package ai.versions;
 
 import CodinGame.printErr;
+import Std.int;
 import ai.contexts.Simulator;
 import xa3.MTRandom;
 
@@ -78,7 +79,6 @@ class AiWood1 {
 		tempCells = [for( i in 0...numberRounds ) 0];
 		#end
 		
-		cells = [for( i in 0...numberRounds ) 0];
 		emittedCount = 0;
 		opponentCount = 0;
 		chosenMark = 0;
@@ -122,43 +122,43 @@ class AiWood1 {
 		}
 
 		var maxScore = -1000000;
+		var bestMove = 0;
+		while( isChosen[bestMove] < 0 ) bestMove++;
+		
 		var numSims = 0;
+		
 		final endTime = haxe.Timer.stamp() + 0.18;
 		final simsPerCheck = 64;
 
 		while( haxe.Timer.stamp() < endTime ) {
 			for( _ in 0...simsPerCheck ) {
 				chosenMark++;
-				var tempCount = emittedCount;
-				while( tempCount < numberRounds ) {
-					final idx = mtRandom.nextInt( cellCount );
-					final mark = isChosen[idx];
-					if( mark != chosenMark && mark != -1 && mark != -2 ) {
-						isChosen[idx] = chosenMark;
-						tempCells[tempCount++] = padIndex[idx];
-					}
-				}
-				#if cxx
-				final score = simulator.simulate( antStartsWithMe, tempCells, numberRounds, opponentPad, opponentCount );
-				#else
-				final score = simulator.simulate( antStartsWithMe, tempCells, opponentPad, opponentCount );
-				#end
+				
+				// select our next move
+				final move = getRandomFreeCell();
+				tempCells[emittedCount] = padIndex[move];
+
+				// Complete the game, starting with the opponent
+				final score = rollout( emittedCount + 1, opponentCount, false );
+
 				if( score > maxScore ) {
 					maxScore = score;
-					for( i in 0...numberRounds ) cells[i] = tempCells[i];
+					bestMove = move;
 				}
+
 				numSims++;
 			}
 		}
 
-		final pad = cells[emittedCount];
-		final x = pad % width - 1;
-		final y = Std.int( pad / width ) - 1;
-		fixedRaw[emittedCount] = y * dimension + x;
-		emittedCount++;
+		final x = bestMove % dimension;
+		final y = int( bestMove / dimension );
+
+		fixedRaw[emittedCount] = bestMove;
 
 		printErr( 'turn $turn numSims: $numSims, bestScore: $maxScore' );
+
 		turn++;
+		
 		return '$y $x';
 	}
 
@@ -168,5 +168,45 @@ class AiWood1 {
 		turn = 0;
 		for( i in 0...cellCount ) isChosen[i] = 0;
 		chosenMark = 0;
+	}
+
+	inline function getRandomFreeCell() {
+		var idx:Int;
+
+		do {
+			idx = mtRandom.nextInt( cellCount );
+		} while( isChosen[idx] < 0 || isChosen[idx] == chosenMark );
+
+		isChosen[idx] = chosenMark;
+
+		return idx;
+	}
+
+	inline function rollout( myCount:Int, oppCount:Int, myTurn:Bool ) {
+		while( myCount < numberRounds || oppCount < numberRounds ) {
+			final raw = getRandomFreeCell();
+
+			if( myTurn ) tempCells[myCount++] = padIndex[raw];
+			else opponentPad[oppCount++] = padIndex[raw];
+			
+			myTurn = !myTurn;
+		}
+
+		#if cxx
+		return simulator.simulate(
+			antStartsWithMe,
+			tempCells,
+			numberRounds,
+			opponentPad,
+			numberRounds
+		);
+		#else
+		return simulator.simulate(
+			antStartsWithMe,
+			tempCells,
+			opponentPad,
+			numberRounds
+		);
+		#end
 	}
 }
