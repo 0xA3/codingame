@@ -143,9 +143,11 @@ class AiWood1 {
 			if( isChosen[i] >= 0 ) candidates[candidateCount++] = i;
 		}
 
-		var nextCandidate = mtRandom.nextInt( candidateCount );
-
+		var nextUnvisited = 0;
 		var numSims = 0;
+
+		final explorationConstant = 1.4;
+		final rewardScale = 1.0 / ( 2.0 * pathLength );
 		
 		final endTime = haxe.Timer.stamp() + 0.18;
 		final simsPerCheck = 64;
@@ -154,9 +156,28 @@ class AiWood1 {
 			for( _ in 0...simsPerCheck ) {
 				chosenMark++;
 				
-				// select our next move
-				final move = candidates[nextCandidate++];
-				if( nextCandidate >= candidateCount ) nextCandidate = 0;
+				var move = -1;
+
+				if( nextUnvisited < candidateCount ) {
+					move = candidates[nextUnvisited++];
+				} else {
+					final logN = Math.log( numSims * 1.0 );
+					var bestUct = -1e20;
+
+					for( i in 0...candidateCount ) {
+						final raw = candidates[i];
+						final v = visits[raw];
+						final average = totalScores[raw] * 1.0 / v;
+						final normalizedAverage = 0.5 + average * rewardScale;
+
+						final uct = normalizedAverage + explorationConstant * Math.sqrt( logN / v );
+
+						if( uct > bestUct ) {
+							bestUct = uct;
+							move = raw;
+						}
+					}
+				}
 
 				isChosen[move] = chosenMark;
 
@@ -185,9 +206,9 @@ class AiWood1 {
 
 			final average = totalScores[i] * 1.0 / v;
 
-			if( average > bestAverage || ( average == bestAverage && v > bestVisits )) {
-				bestAverage = average;
+			if( v > bestVisits || ( v == bestVisits && average > bestAverage )) {
 				bestVisits = v;
+				bestAverage = average;
 				bestMove = i;
 			}
 		}
