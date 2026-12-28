@@ -10,6 +10,7 @@ class AiWood1 {
 	public var aiId = "AiWood1";
 
 	static inline var MAX_TREE_NODES = 100000;
+	static inline var EXPLORATION_CONSTANT = 1.4;
 
 	final mtRandom:MTRandom;
 	final simulator:Simulator;
@@ -19,7 +20,6 @@ class AiWood1 {
 	var cellCount = 0;
 	var width = 0;
 
-	var cells:Array<Int> = [];
 	#if cxx
 	var isChosen:cxx.CArray<Int>;
 	var padIndex:cxx.CArray<Int>;
@@ -27,8 +27,6 @@ class AiWood1 {
 	var opponentRaw:cxx.CArray<Int>;
 	var opponentPad:cxx.CArray<Int>;
 	var tempCells:cxx.CArray<Int>;
-	var visits:cxx.CArray<Int>;
-	var totalScores:cxx.CArray<Int>;
 	var candidates:cxx.CArray<Int>;
 	#else
 	var isChosen:Array<Int> = [];
@@ -37,8 +35,6 @@ class AiWood1 {
 	var opponentRaw:Array<Int> = [];
 	var opponentPad:Array<Int> = [];
 	var tempCells:Array<Int> = [];
-	var visits:Array<Int> = [];
-	var totalScores:Array<Int> = [];
 	var candidates:Array<Int> = [];
 	#end
 
@@ -51,6 +47,8 @@ class AiWood1 {
 	var treeVisits:cxx.CArray<Int>;
 	var treeTotalScore:cxx.CArray<Int>;
 	var treeDepth:cxx.CArray<Int>;
+	var treeNextCandidate:cxx.CArray<Int>;
+	var treeUntriedCount:cxx.CArray<Int>;
 	#else
 	var treeParent:Array<Int> = [];
 	var treeFirstChild:Array<Int> = [];
@@ -59,9 +57,12 @@ class AiWood1 {
 	var treeVisits:Array<Int> = [];
 	var treeTotalScore:Array<Int> = [];
 	var treeDepth:Array<Int> = [];
+	var treeNextCandidate:Array<Int> = [];
+	var treeUntriedCount:Array<Int> = [];
 	#end
 
 	var treeNodeCount = 0;
+	var rewardScale = 0.0;	
 
 	var emittedCount = 0;
 	var opponentCount = 0;
@@ -99,8 +100,6 @@ class AiWood1 {
 		opponentPad = allocInts( numberRounds );
 		
 		tempCells = allocInts( numberRounds );
-		visits = allocInts( cellCount );
-		totalScores = allocInts( cellCount );
 		candidates = allocInts( cellCount );
 		#else
 		isChosen = [for( i in 0...cellCount ) 0];
@@ -110,8 +109,6 @@ class AiWood1 {
 		opponentPad = [for( i in 0...numberRounds ) 0];
 		
 		tempCells = [for( i in 0...numberRounds ) 0];
-		visits = [for( i in 0...cellCount ) 0];
-		totalScores = [for( i in 0...cellCount ) 0];
 		candidates = [for( i in 0...cellCount ) 0];
 		#end
 
@@ -124,6 +121,8 @@ class AiWood1 {
 		treeVisits = allocInts( MAX_TREE_NODES );
 		treeTotalScore = allocInts( MAX_TREE_NODES );
 		treeDepth = allocInts( MAX_TREE_NODES );
+		treeNextCandidate = allocInts( MAX_TREE_NODES );
+		treeUntriedCount = allocInts( MAX_TREE_NODES );
 		#else
 		treeParent = [for( i in 0...MAX_TREE_NODES ) -1];
 		treeFirstChild = [for( i in 0...MAX_TREE_NODES ) -1];
@@ -132,6 +131,8 @@ class AiWood1 {
 		treeVisits = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeTotalScore = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeDepth = [for( i in 0...MAX_TREE_NODES ) 0];
+		treeNextCandidate = [for( i in 0...MAX_TREE_NODES ) 0];
+		treeUntriedCount = [for( i in 0...MAX_TREE_NODES ) 0];
 		#end
 		
 		emittedCount = 0;
@@ -139,14 +140,10 @@ class AiWood1 {
 		chosenMark = 0;
 		turn = 0;
 		roundActive = false;
+		rewardScale = 1.0 / ( 2.0 * pathLength );
 	}
 
 	public function process( opponentRow:Int, opponentCol:Int ):String {
-		for( i in 0...cellCount ) {
-			visits[i] = 0;
-			totalScores[i] = 0;
-		}
-
 		if( opponentRow == -2 ) {
 			resetRound();
 			antStartsWithMe = false;
@@ -186,67 +183,84 @@ class AiWood1 {
 			if( isChosen[i] >= 0 ) candidates[candidateCount++] = i;
 		}
 
-		var nextUnvisited = 0;
-		var numSims = 0;
+		final rootMyCount = emittedCount;
+		final rootOppCount = opponentCount;
+		final remainingPlacements = ( numberRounds - rootMyCount ) + ( numberRounds - rootOppCount );
 
-		final explorationConstant = 1.4;
-		final rewardScale = 1.0 / ( 2.0 * pathLength );
-		final batchSize = 16;
-		
+		resetTree( candidateCount );
+
 		final endTime = haxe.Timer.stamp() + 0.18;
-		final simsPerCheck = 64;
+		var iterations = 0;
 
-		resetTree();
-
-		// First give every candidate one visit.
-		while( nextUnvisited < candidateCount && haxe.Timer.stamp() < endTime ) {
+		while( haxe.Timer.stamp() < endTime ) {
 			chosenMark++;
 
-			final move = candidates[nextUnvisited++];
-			isChosen[move] = chosenMark;
-			tempCells[emittedCount] = padIndex[move];
+			var node = 0;
+			var myCount = rootMyCount;
+			var oppCount = rootOppCount;
 
-			final score = rollout( emittedCount + 1, opponentCount, false );
+			// Selection
+			while( treeDepth[node] < remainingPlacements && treeUntriedCount[node] == 0 ) {
+				final child = selectChild( node );
+				final raw = treeMove[child];
 
-			visits[move]++;
-			totalScores[move] = totalScores[move] + score;
-			numSims++;
-		}
-		
-		// Then run UCB in batches.
-		while( haxe.Timer.stamp() < endTime ) {
-			final logN = Math.log( numSims * 1.0 );
-			var move = candidates[0];
-			var bestUct = -1e20;
+				isChosen[raw] = chosenMark;
 
-			for( i in 0...candidateCount ) {
-				final raw = candidates[i];
-				final v = visits[raw];
-				final average = totalScores[raw] * 1.0 / v;
-				final normalizedAverage = 0.5 + average * rewardScale;
-
-				final uct = normalizedAverage + explorationConstant * Math.sqrt( logN / v );
-
-				if( uct > bestUct ) {
-					bestUct = uct;
-					move = raw;
-				}
+				if( isMyTurnAt( node )) tempCells[myCount++] = padIndex[raw];
+				else opponentPad[oppCount++] = padIndex[raw];
+				
+				node = child;
 			}
 
-			for( _ in 0...batchSize ) {
-				chosenMark++;
+			var score:Int;
 
-				isChosen[move] = chosenMark;
-				tempCells[emittedCount] = padIndex[move];
+			if( treeDepth[node] >= remainingPlacements ) {
+				// Terminal node: all placements are already applied.
+				#if cxx
+				score = simulator.simulate(
+					antStartsWithMe,
+					tempCells,
+					numberRounds,
+					opponentPad,
+					numberRounds
+				);
+				#else
+				score = simulator.simulate(
+					antStartsWithMe,
+					tempCells,
+					opponentPad,
+					numberRounds
+				);
+				#end
+			} else if( treeNodeCount >= MAX_TREE_NODES ) {
+				// Tree full: finish with a normal random rollout.
+				score = rollout( myCount, oppCount, isMyTurnAt( node ));
+			} else {
+				// Expansion
+				final raw = chooseUntriedMove( node, candidateCount );
+				isChosen[raw] = chosenMark;
 
-				// Complete the game, starting with the opponent
-				final score = rollout( emittedCount + 1, opponentCount, false );
+				if( isMyTurnAt( node )) tempCells[myCount++] = padIndex[raw];
+				else opponentPad[oppCount++] = padIndex[raw];
 
-				visits[move]++;
-				totalScores[move] = totalScores[move] + score;
+				final childDepth = treeDepth[node] + 1;
+				final child = createNode( raw, node, childDepth, candidateCount );
 
-				numSims++;
+				// Rollout: whose turn is it after the expanded move?
+				score = rollout( myCount, oppCount, childDepth % 2 == 0 );
+
+				node = child;
 			}
+
+			// Minimal update; detailed backpropagation is Step 6.
+			var n = node;
+			while( n != -1 ) {
+				treeVisits[n] = treeVisits[n] + 1;
+				treeTotalScore[n] = treeTotalScore[n] + score;
+				n = treeParent[n];
+			}
+
+			iterations++;
 		}
 
 		var fallBackMove = 0;
@@ -256,25 +270,25 @@ class AiWood1 {
 		var bestVisits = 0;
 		var bestAverage = -1000000.0;
 
-		for( i in 0...cellCount ) {
-			final v = visits[i];
-			if( v == 0 ) continue;
+		var child = treeFirstChild[0];
+		while( child != -1 ) {
+			final v = treeVisits[child];
 
-			final average = totalScores[i] * 1.0 / v;
-
-			if( v > bestVisits || ( v == bestVisits && average > bestAverage )) {
+			if( v > bestVisits || ( v == bestVisits && getNodeAverage( child ) > bestAverage )) {
 				bestVisits = v;
-				bestAverage = average;
-				bestMove = i;
+				bestAverage = getNodeAverage( child );
+				bestMove = treeMove[child];
 			}
-		}
 
+			child = treeNextSibling[child];
+		}
+		
 		final x = bestMove % dimension;
 		final y = int( bestMove / dimension );
 
 		fixedRaw[emittedCount++] = bestMove;
 
-		printErr( 'turn $turn numSims $numSims bestMove $bestMove visits $bestVisits avg $bestAverage' );
+		printErr( 'turn $turn iterations $iterations rootVisits ${treeVisits[0]} bestMove $bestMove visits $bestVisits avg $bestAverage' );
 
 		turn++;
 		
@@ -289,7 +303,7 @@ class AiWood1 {
 		chosenMark = 0;
 	}
 
-	function resetTree() {
+	function resetTree( candidateCount:Int ) {
 		treeNodeCount = 1;
 		treeParent[0] = -1;
 		treeFirstChild[0] = -1;
@@ -298,6 +312,9 @@ class AiWood1 {
 		treeVisits[0] = 0;
 		treeTotalScore[0] = 0;
 		treeDepth[0] = 0;
+
+		treeNextCandidate[0] = mtRandom.nextInt( candidateCount );
+		treeUntriedCount[0] = candidateCount;
 	}
 
 	inline function getRandomFreeCell() {
@@ -340,7 +357,7 @@ class AiWood1 {
 		#end
 	}
 
-	inline function createNode( move:Int, parent:Int, depth:Int ) {
+	inline function createNode( move:Int, parent:Int, depth:Int, candidateCount:Int ) {
 		if( treeNodeCount >= MAX_TREE_NODES ) return -1;
 
 		final node = treeNodeCount++;
@@ -353,12 +370,64 @@ class AiWood1 {
 		treeTotalScore[node] = 0;
 		treeDepth[node] = depth;
 
+		treeNextCandidate[node] = mtRandom.nextInt( candidateCount );
+		treeUntriedCount[node] = candidateCount - depth;
+
 		if( parent >= 0 ) {
 			treeNextSibling[node] = treeFirstChild[parent];
 			treeFirstChild[parent] = node;
 		}
 
 		return node;
+	}
+
+	function selectChild( node:Int ) {
+		final logN = Math.log( treeVisits[node] * 1.0 );
+		final myTurn = isMyTurnAt( node );
+
+		var bestChild = -1;
+		var bestUct = -1e20;
+
+		var child = treeFirstChild[node];
+		while( child != -1 ) {
+			final v = treeVisits[child];
+
+			if( v == 0 ) return child;
+
+			final average = treeTotalScore[child] * 1.0 / v;
+			final normalizedAverage = 0.5 + average * rewardScale;
+			final exploitation = myTurn ? normalizedAverage : -normalizedAverage;
+
+			final uct = exploitation + EXPLORATION_CONSTANT * Math.sqrt( logN / v );
+
+			if( uct > bestUct ) {
+				bestUct = uct;
+				bestChild = child;
+			}
+
+			child = treeNextSibling[child];
+		}
+
+		return bestChild;
+	}
+
+	inline function chooseUntriedMove( node:Int, candidateCount:Int ) {
+		var idx = treeNextCandidate[node];
+		var raw = -1;
+
+		while( raw == -1 ) {
+			final candidate = candidates[idx];
+
+			idx++;
+			if( idx >= candidateCount ) idx = 0;
+
+			if( isChosen[candidate] != chosenMark ) raw = candidate;
+		}
+
+		treeNextCandidate[node] = idx;
+		treeUntriedCount[node] = treeUntriedCount[node] - 1;
+
+		return raw;
 	}
 
 	inline function isMyTurnAt( node:Int ) {
