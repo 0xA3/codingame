@@ -252,13 +252,7 @@ class AiWood1 {
 				node = child;
 			}
 
-			// Minimal update; detailed backpropagation is Step 6.
-			var n = node;
-			while( n != -1 ) {
-				treeVisits[n] = treeVisits[n] + 1;
-				treeTotalScore[n] = treeTotalScore[n] + score;
-				n = treeParent[n];
-			}
+			backpropagate( node, score );
 
 			iterations++;
 		}
@@ -394,9 +388,7 @@ class AiWood1 {
 
 			if( v == 0 ) return child;
 
-			final average = treeTotalScore[child] * 1.0 / v;
-			final normalizedAverage = 0.5 + average * rewardScale;
-			final exploitation = myTurn ? normalizedAverage : -normalizedAverage;
+			final exploitation = getNodeReward( child, myTurn );
 
 			final uct = exploitation + EXPLORATION_CONSTANT * Math.sqrt( logN / v );
 
@@ -428,6 +420,21 @@ class AiWood1 {
 		treeUntriedCount[node] = treeUntriedCount[node] - 1;
 
 		return raw;
+	}
+
+	inline function backpropagate( node:Int, score:Int ) {
+		var n = node;
+
+		while( n != -1 ) {
+			treeVisits[n] = treeVisits[n] + 1;
+			treeTotalScore[n] = treeTotalScore[n] + score;
+			n = treeParent[n];
+		}
+	}
+
+	inline function getNodeReward( node:Int, myTurn:Bool ) {
+		final normalizedAverage = 0.5 + getNodeAverage( node ) * rewardScale;
+		return myTurn ? normalizedAverage : -normalizedAverage;
 	}
 
 	inline function isMyTurnAt( node:Int ) {
