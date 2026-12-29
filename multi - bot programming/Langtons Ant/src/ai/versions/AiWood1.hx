@@ -11,6 +11,8 @@ class AiWood1 {
 
 	static inline var MAX_TREE_NODES = 100000;
 	static inline var EXPLORATION_CONSTANT = 1.4;
+	static inline var CHILD_GROWTH = 1.5; // tune later
+	static inline var MAX_CHILDREN_PER_NODE = 64;
 
 	final mtRandom:MTRandom;
 	final simulator:Simulator;
@@ -49,6 +51,7 @@ class AiWood1 {
 	var treeDepth:cxx.CArray<Int>;
 	var treeNextCandidate:cxx.CArray<Int>;
 	var treeUntriedCount:cxx.CArray<Int>;
+	var treeChildCount:cxx.CArray<Int>;
 	#else
 	var treeParent:Array<Int> = [];
 	var treeFirstChild:Array<Int> = [];
@@ -59,10 +62,11 @@ class AiWood1 {
 	var treeDepth:Array<Int> = [];
 	var treeNextCandidate:Array<Int> = [];
 	var treeUntriedCount:Array<Int> = [];
+	var treeChildCount:Array<Int> = [];
 	#end
 
 	var treeNodeCount = 0;
-	var rewardScale = 0.0;	
+	var rewardScale = 0.0;
 
 	var emittedCount = 0;
 	var opponentCount = 0;
@@ -123,6 +127,7 @@ class AiWood1 {
 		treeDepth = allocInts( MAX_TREE_NODES );
 		treeNextCandidate = allocInts( MAX_TREE_NODES );
 		treeUntriedCount = allocInts( MAX_TREE_NODES );
+		treeChildCount = allocInts( MAX_TREE_NODES );
 		#else
 		treeParent = [for( i in 0...MAX_TREE_NODES ) -1];
 		treeFirstChild = [for( i in 0...MAX_TREE_NODES ) -1];
@@ -133,6 +138,7 @@ class AiWood1 {
 		treeDepth = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeNextCandidate = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeUntriedCount = [for( i in 0...MAX_TREE_NODES ) 0];
+		treeChildCount = [for( i in 0...MAX_TREE_NODES ) 0];
 		#end
 		
 		emittedCount = 0;
@@ -182,7 +188,16 @@ class AiWood1 {
 		for( i in 0...cellCount ) {
 			if( isChosen[i] >= 0 ) candidates[candidateCount++] = i;
 		}
-
+		
+		var si = candidateCount - 1;
+		while( si > 0 ) {
+			final sj = mtRandom.nextInt( si + 1 );
+			final tmp = candidates[si];
+			candidates[si] = candidates[sj];
+			candidates[sj] = tmp;
+			si--;
+		}
+		
 		final rootMyCount = emittedCount;
 		final rootOppCount = opponentCount;
 		final remainingPlacements = ( numberRounds - rootMyCount ) + ( numberRounds - rootOppCount );
@@ -200,7 +215,7 @@ class AiWood1 {
 			var oppCount = rootOppCount;
 
 			// Selection
-			while( treeDepth[node] < remainingPlacements && treeUntriedCount[node] == 0 ) {
+			while( treeDepth[node] < remainingPlacements && !canExpand( node, candidateCount )) {
 				final child = selectChild( node );
 				final raw = treeMove[child];
 
@@ -306,6 +321,7 @@ class AiWood1 {
 		treeVisits[0] = 0;
 		treeTotalScore[0] = 0;
 		treeDepth[0] = 0;
+		treeChildCount[0] = 0;
 
 		treeNextCandidate[0] = mtRandom.nextInt( candidateCount );
 		treeUntriedCount[0] = candidateCount;
@@ -362,6 +378,7 @@ class AiWood1 {
 		treeMove[node] = move;
 		treeVisits[node] = 0;
 		treeTotalScore[node] = 0;
+		treeChildCount[node] = 0;
 		treeDepth[node] = depth;
 
 		treeNextCandidate[node] = mtRandom.nextInt( candidateCount );
@@ -370,6 +387,7 @@ class AiWood1 {
 		if( parent >= 0 ) {
 			treeNextSibling[node] = treeFirstChild[parent];
 			treeFirstChild[parent] = node;
+			treeChildCount[parent] = treeChildCount[parent] + 1;
 		}
 
 		return node;
@@ -446,5 +464,16 @@ class AiWood1 {
 		if( v == 0 ) return 0.0;
 
 		return treeTotalScore[node] * 1.0 / v;
+	}
+
+	inline function getMaxChildren( node:Int, candidateCount:Int ) {
+		final legalCount = candidateCount - treeDepth[node];
+		final limit = 1 + int( CHILD_GROWTH * Math.sqrt( treeVisits[node] * 1.0 ));
+		
+		return int( Math.min( Math.min( limit, legalCount ), MAX_CHILDREN_PER_NODE ));
+	}
+
+	inline function canExpand( node:Int, candidateCount:Int ) {
+		return treeUntriedCount[node] > 0 && treeChildCount[node] < getMaxChildren( node, candidateCount );
 	}
 }
