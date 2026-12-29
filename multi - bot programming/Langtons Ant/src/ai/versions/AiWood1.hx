@@ -21,6 +21,7 @@ class AiWood1 {
 	var pathLength = 0;
 	var cellCount = 0;
 	var width = 0;
+	var boardSize = 0;
 
 	#if cxx
 	var isChosen:cxx.CArray<Int>;
@@ -30,6 +31,11 @@ class AiWood1 {
 	var opponentPad:cxx.CArray<Int>;
 	var tempCells:cxx.CArray<Int>;
 	var candidates:cxx.CArray<Int>;
+	var traceBoard:cxx.CArray<Int>;
+	var traceVisit:cxx.CArray<Int>;
+	var traceDist:cxx.CArray<Int>;
+	var traceQueue:cxx.CArray<Int>;
+	var cellScore:cxx.CArray<Int>;
 	#else
 	var isChosen:Array<Int> = [];
 	var padIndex:Array<Int> = [];
@@ -38,6 +44,11 @@ class AiWood1 {
 	var opponentPad:Array<Int> = [];
 	var tempCells:Array<Int> = [];
 	var candidates:Array<Int> = [];
+	var traceBoard:Array<Int> = [];
+	var traceVisit:Array<Int> = [];
+	var traceDist:Array<Int> = [];
+	var traceQueue:Array<Int> = [];
+	var cellScore:Array<Int> = [];
 	#end
 
 	// tree
@@ -92,28 +103,34 @@ class AiWood1 {
 		this.pathLength = pathLength;
 		cellCount = dimension * dimension;
 		width = dimension + 2;
+		boardSize = width * width;
 
 		#if cxx
-		isChosen = allocInts( cellCount );
-		for( i in 0...cellCount ) isChosen[i] = 0;
-		padIndex = allocInts( cellCount );
-		for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
-		
+		isChosen = allocInts( cellCount ); for( i in 0...cellCount ) isChosen[i] = 0;
+		padIndex = allocInts( cellCount ); for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
 		fixedRaw = allocInts( numberRounds );
 		opponentRaw = allocInts( numberRounds );
 		opponentPad = allocInts( numberRounds );
-		
 		tempCells = allocInts( numberRounds );
 		candidates = allocInts( cellCount );
+		traceBoard = allocInts( boardSize );
+		traceVisit = allocInts( boardSize );
+		traceDist = allocInts( boardSize );
+		traceQueue = allocInts( boardSize );
+		cellScore = allocInts( cellCount );
 		#else
 		isChosen = [for( i in 0...cellCount ) 0];
 		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
 		fixedRaw = [for( i in 0...numberRounds ) 0];
 		opponentRaw = [for( i in 0...numberRounds ) 0];
 		opponentPad = [for( i in 0...numberRounds ) 0];
-		
 		tempCells = [for( i in 0...numberRounds ) 0];
 		candidates = [for( i in 0...cellCount ) 0];
+		traceBoard = [for( i in 0...boardSize ) 0];
+		traceVisit = [for( i in 0...boardSize ) 0];
+		traceDist = [for( i in 0...boardSize ) -1];
+		traceQueue = [for( i in 0...boardSize ) 0];
+		cellScore = [for( i in 0...cellCount ) 0];
 		#end
 
 		// tree
@@ -198,6 +215,9 @@ class AiWood1 {
 			si--;
 		}
 		
+		buildCandidateScores( candidateCount );
+		sortCandidates( candidateCount );
+
 		final rootMyCount = emittedCount;
 		final rootOppCount = opponentCount;
 		final remainingPlacements = ( numberRounds - rootMyCount ) + ( numberRounds - rootOppCount );
@@ -323,7 +343,7 @@ class AiWood1 {
 		treeDepth[0] = 0;
 		treeChildCount[0] = 0;
 
-		treeNextCandidate[0] = mtRandom.nextInt( candidateCount );
+		treeNextCandidate[0] = 0;
 		treeUntriedCount[0] = candidateCount;
 	}
 
@@ -381,7 +401,7 @@ class AiWood1 {
 		treeChildCount[node] = 0;
 		treeDepth[node] = depth;
 
-		treeNextCandidate[node] = mtRandom.nextInt( candidateCount );
+		treeNextCandidate[node] = 0;
 		treeUntriedCount[node] = candidateCount - depth;
 
 		if( parent >= 0 ) {
@@ -476,5 +496,139 @@ class AiWood1 {
 
 	inline function canExpand( node:Int, candidateCount:Int ) {
 		return treeUntriedCount[node] > 0 && treeChildCount[node] < getMaxChildren( node, candidateCount );
+	}
+
+	function buildCandidateScores( candidateCount:Int ) {
+		for( i in 0...boardSize ) {
+			traceBoard[i] = 0;
+			traceVisit[i] = 0;
+			traceDist[i] = -1;
+		}
+
+		for( x in 0...width ) {
+			traceBoard[x] = -1;
+			traceBoard[(width - 1) * width + x] = -1;
+		}
+
+		for( y in 0...width ) {
+			traceBoard[y * width] = -1;
+			traceBoard[y * width + width - 1] = -1;
+		}
+		
+		for( i in 0...emittedCount ) traceBoard[padIndex[fixedRaw[i]]] = 1;
+		for( i in 0...opponentCount ) traceBoard[padIndex[opponentRaw[i]]] = 2;
+
+		// Baseline walk on the board with committed tiles only.
+		final center = int( dimension / 2 ) + 1;
+		var pos = center * width + center;
+		var dir = 0;
+		var antMark = antStartsWithMe ? 1 : 2;
+
+		for( step in 0...pathLength ) {
+			traceVisit[pos] = traceVisit[pos] + 1;
+			final cell = traceBoard[pos];
+
+			if( cell == 1 || cell == 2 ) {
+				traceBoard[pos] = 0;
+				antMark = cell;
+				dir--;
+				if( dir < 0 ) dir = 3;
+			} else {
+				traceBoard[pos] = antMark;
+				dir++;
+				if( dir > 3 ) dir = 0;
+			}
+
+			if( dir == 0 ) pos -= width;
+			else if( dir == 1 ) pos += 1;
+			else if( dir == 2 ) pos += width;
+			else pos -= 1;
+
+			if( traceBoard[pos] == -1 ) break;
+		}
+
+		// BFS distance from the walked trajectory.
+		var qHead = 0;
+		var qTail = 0;
+		for( y in 1...width - 1 ) {
+			for( x in 1...width - 1 ) {
+				final idx = y * width + x;
+				if( traceVisit[idx] > 0 ) {
+					traceDist[idx] = 0;
+					traceQueue[qTail] = idx;
+					qTail++;
+				}
+			}
+		}
+
+		while( qHead < qTail ) {
+			final idx = traceQueue[qHead];
+			qHead++;
+			final nd = traceDist[idx] + 1;
+
+			var nb = idx - width;
+			if( traceBoard[nb] != -1 && traceDist[nb] < 0 ) { traceDist[nb] = nd; traceQueue[qTail] = nb; qTail++; }
+			nb = idx + width;
+			if( traceBoard[nb] != -1 && traceDist[nb] < 0 ) { traceDist[nb] = nd; traceQueue[qTail] = nb; qTail++; }
+			nb = idx - 1;
+			if( traceBoard[nb] != -1 && traceDist[nb] < 0 ) { traceDist[nb] = nd; traceQueue[qTail] = nb; qTail++; }
+			nb = idx + 1;
+			if( traceBoard[nb] != -1 && traceDist[nb] < 0 ) { traceDist[nb] = nd; traceQueue[qTail] = nb; qTail++; }
+		}
+
+		// Score every candidate cell.
+		for( i in 0...candidateCount ) {
+			final raw = candidates[i];
+			final p = padIndex[raw];
+
+			final visits = traceVisit[p];
+			final adj = traceVisit[p - width - 1] + traceVisit[p - width] + traceVisit[p - width + 1]
+				+ traceVisit[p - 1] + traceVisit[p + 1]
+				+ traceVisit[p + width - 1] + traceVisit[p + width] + traceVisit[p + width + 1];
+
+			final dist = traceDist[p];
+			final proximity = dist < 0 ? 0 : dimension - dist;
+
+			final base = visits * 1000 + adj * 100 + proximity * 4;
+			cellScore[raw] = base * 16 + mtRandom.nextInt( 16 );
+		}
+	}
+
+	inline function swapCandidates( a:Int, b:Int ) {
+		final tmp = candidates[a];
+		candidates[a] = candidates[b];
+		candidates[b] = tmp;
+	}
+
+	function siftDownCandidates( root:Int, count:Int ) {
+		var r = root;
+		while( true ) {
+			var child = r * 2 + 1;
+			if( child >= count ) break;
+
+			final right = child + 1;
+			if( right < count && cellScore[candidates[right]] < cellScore[candidates[child]] ) child = right;
+
+			if( cellScore[candidates[r]] <= cellScore[candidates[child]] ) break;
+
+			swapCandidates( r, child );
+			r = child;
+		}
+	}
+
+	function sortCandidates( count:Int ) {
+		// Min-heap, then place smallest at the end -> descending scores from index 0.
+		var start = int( ( count - 2 ) / 2 );
+		while( start >= 0 ) {
+			siftDownCandidates( start, count );
+			start--;
+		}
+
+		var end = count - 1;
+		while( end > 0 ) {
+			swapCandidates( 0, end );
+			end--;
+			siftDownCandidates( 0, end + 1 );
+		}
 	}
 }
