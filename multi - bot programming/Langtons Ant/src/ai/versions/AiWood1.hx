@@ -11,8 +11,8 @@ class AiWood1 {
 
 	static inline var MAX_TREE_NODES = 100000;
 	static inline var EXPLORATION_CONSTANT = 1.4;
-	static inline var CHILD_GROWTH = 1.5; // tune later
-	static inline var MAX_CHILDREN_PER_NODE = 64;
+	static inline var CHILD_GROWTH = 8.0;
+	static inline var MAX_CHILDREN_PER_NODE = 256;
 
 	final mtRandom:MTRandom;
 	final simulator:Simulator;
@@ -468,6 +468,7 @@ class AiWood1 {
 
 	inline function getMaxChildren( node:Int, candidateCount:Int ) {
 		final legalCount = candidateCount - treeDepth[node];
+		if( node == 0 ) return legalCount;
 		final limit = 1 + int( CHILD_GROWTH * Math.sqrt( treeVisits[node] * 1.0 ));
 		
 		return int( Math.min( Math.min( limit, legalCount ), MAX_CHILDREN_PER_NODE ));
