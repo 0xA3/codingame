@@ -11,8 +11,9 @@ class AiWood1 {
 
 	static inline var MAX_TREE_NODES = 100000;
 	static inline var EXPLORATION_CONSTANT = 0.7;
-	static inline var CHILD_GROWTH = 8.0;
-	static inline var MAX_CHILDREN_PER_NODE = 256;
+	static inline var CHILD_GROWTH = 4.0;
+	static inline var MAX_CHILDREN_PER_NODE = 64;
+	static inline var ENABLE_TREE_REUSE = false;
 	static inline var MIN_REUSE_VISITS = 32;
 	static inline var MAX_ROOT_CANDIDATES = 96;
 	static inline var EXACT_TWO_PLY_TIME = 0.22;
@@ -311,7 +312,7 @@ class AiWood1 {
 		rootCandidateCount = candidateCount > MAX_ROOT_CANDIDATES ? MAX_ROOT_CANDIDATES : candidateCount;
 
 		var reused = false;
-		if( treeValid && remainingPlacements > 0 && opponentRow >= 0 && opponentCount > 0 ) {
+		if( ENABLE_TREE_REUSE && treeValid && remainingPlacements > 0 && opponentRow >= 0 && opponentCount > 0 ) {
 			reused = tryReuseTree( lastBestMove, opponentRaw[opponentCount - 1], totalCandidateCount );
 		}
 		if( !reused ) resetTree();
