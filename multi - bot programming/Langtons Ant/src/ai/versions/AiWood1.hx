@@ -14,6 +14,7 @@ class AiWood1 {
 	static inline var CHILD_GROWTH = 8.0;
 	static inline var MAX_CHILDREN_PER_NODE = 256;
 	static inline var MIN_REUSE_VISITS = 32;
+	static inline var EXACT_TWO_PLY_TIME = 0.22;
 
 	final mtRandom:MTRandom;
 	final simulator:Simulator;
@@ -34,6 +35,7 @@ class AiWood1 {
 	var opponentPad:cxx.CArray<Int>;
 	var tempCells:cxx.CArray<Int>;
 	var candidates:cxx.CArray<Int>;
+	var visitedCells:cxx.CArray<Int>;
 	var traceBoard:cxx.CArray<Int>;
 	var traceVisit:cxx.CArray<Int>;
 	var traceDist:cxx.CArray<Int>;
@@ -48,6 +50,7 @@ class AiWood1 {
 	var opponentPad:Array<Int> = [];
 	var tempCells:Array<Int> = [];
 	var candidates:Array<Int> = [];
+	var visitedCells:Array<Int> = [];
 	var traceBoard:Array<Int> = [];
 	var traceVisit:Array<Int> = [];
 	var traceDist:Array<Int> = [];
@@ -148,6 +151,7 @@ class AiWood1 {
 		opponentPad = allocInts( numberRounds );
 		tempCells = allocInts( numberRounds );
 		candidates = allocInts( cellCount );
+		visitedCells = allocInts( pathLength + 1 );
 		traceBoard = allocInts( boardSize );
 		traceVisit = allocInts( boardSize );
 		traceDist = allocInts( boardSize );
@@ -161,6 +165,7 @@ class AiWood1 {
 		opponentPad = [for( i in 0...numberRounds ) 0];
 		tempCells = [for( i in 0...numberRounds ) 0];
 		candidates = [for( i in 0...cellCount ) 0];
+		visitedCells = [for( i in 0...pathLength + 1 ) 0];
 		traceBoard = [for( i in 0...boardSize ) 0];
 		traceVisit = [for( i in 0...boardSize ) 0];
 		traceDist = [for( i in 0...boardSize ) -1];
@@ -281,6 +286,11 @@ class AiWood1 {
 		if( remainingPlacements == 1 ) {
 			final bestMove = solveFinalMove( candidateCount, rootMyCount );
 			return finishMove( bestMove, false, 'turn $turn exactFinalMove candidates $candidateCount bestMove $bestMove' );
+		}
+
+		if( remainingPlacements == 2 ) {
+			final bestMove = solveTwoPly( candidateCount, rootMyCount, rootOppCount );
+			return finishMove( bestMove, false, 'turn $turn exactTwoPly candidates $candidateCount bestMove $bestMove' );
 		}
 		
 		var si = candidateCount - 1;
@@ -432,6 +442,88 @@ class AiWood1 {
 		printErr( 'exactFinalMove candidates $candidateCount bestScore $bestScore ms ${ ( haxe.Timer.stamp() - startTime ) * 1000 }' );
 		return bestMove;
 	}
+
+	function solveTwoPly( candidateCount:Int, myCount:Int, oppCount:Int ):Int {
+		final startTime = haxe.Timer.stamp();
+		final myTotal = myCount + 1;
+		final oppTotal = oppCount + 1;
+
+		for( i in 0...candidateCount ) {
+			final raw = candidates[i];
+			tempCells[myCount] = padIndex[raw];
+			final baseline = simulateWithCounts( myTotal, oppCount );
+			cellScore[raw] = baseline * 4096 - raw;
+		}
+		sortCandidates( candidateCount );
+
+		final endTime = startTime + EXACT_TWO_PLY_TIME;
+		var bestMove = -1;
+		var bestWorst = -1000000000;
+		var simulations = 0;
+		var evaluated = 0;
+
+		for( i in 0...candidateCount ) {
+			if( bestMove != -1 && haxe.Timer.stamp() >= endTime ) break;
+
+			final raw = candidates[i];
+			tempCells[myCount] = padIndex[raw];
+
+			final baseline = simulateTraceWithCount( myTotal, oppCount );
+			simulations++;
+			final visitedCount = simulator.traceVisitedCount;
+
+			var worst = visitedCount < candidateCount - 1 ? baseline - 1 : 1000000000;
+			var pruned = false;
+			var aborted = false;
+
+			for( j in 0...visitedCount ) {
+				opponentPad[oppCount] = visitedCells[j];
+				final score = simulateWithCounts( myTotal, oppTotal );
+				simulations++;
+
+				if( score < worst ) worst = score;
+
+				if( worst <= bestWorst ) {
+					pruned = true;
+					break;
+				}
+
+				if( bestMove != -1 && ( j & 15 ) == 15 && haxe.Timer.stamp() >= endTime ) {
+					aborted = true;
+					break;
+				}
+			}
+
+			if( pruned || aborted ) continue;
+
+			evaluated++;
+			if( bestMove == -1 || worst > bestWorst ) {
+				bestWorst = worst;
+				bestMove = raw;
+			}
+		}
+
+		if( bestMove == -1 ) bestMove = candidates[0];
+
+		printErr( 'exactTwoPly candidates $candidateCount evaluated $evaluated simulations $simulations bestWorst $bestWorst ms ${ ( haxe.Timer.stamp() - startTime ) * 1000 }' );
+		return bestMove;
+	}
+
+	#if cxx
+	inline function simulateWithCounts( myCount:Int, oppCount:Int ):Int {
+		return simulator.simulate( antStartsWithMe, tempCells, myCount, opponentPad, oppCount );
+	}
+	inline function simulateTraceWithCount( myCount:Int, oppCount:Int ):Int {
+		return simulator.simulateTrace( antStartsWithMe, tempCells, myCount, opponentPad, oppCount, visitedCells );
+	}
+	#else
+	inline function simulateWithCounts( myCount:Int, oppCount:Int ):Int {
+		return simulator.simulate( antStartsWithMe, tempCells, opponentPad, oppCount );
+	}
+	inline function simulateTraceWithCount( myCount:Int, oppCount:Int ):Int {
+		return simulator.simulateTrace( antStartsWithMe, tempCells, opponentPad, oppCount, visitedCells );
+	}
+	#end
 
 	function resetRound() {
 		emittedCount = 0;
