@@ -10,7 +10,7 @@ class AiWood1 {
 	public var aiId = "AiWood1";
 
 	static inline var MAX_TREE_NODES = 100000;
-	static inline var EXPLORATION_CONSTANT = 1.4;
+	static inline var EXPLORATION_CONSTANT = 0.7;
 	static inline var CHILD_GROWTH = 8.0;
 	static inline var MAX_CHILDREN_PER_NODE = 256;
 	static inline var MIN_REUSE_VISITS = 32;
@@ -39,6 +39,7 @@ class AiWood1 {
 	var traceDist:cxx.CArray<Int>;
 	var traceQueue:cxx.CArray<Int>;
 	var cellScore:cxx.CArray<Int>;
+	var invSqrtTable:cxx.CArray<Float>;
 	#else
 	var isChosen:Array<Int> = [];
 	var padIndex:Array<Int> = [];
@@ -52,6 +53,7 @@ class AiWood1 {
 	var traceDist:Array<Int> = [];
 	var traceQueue:Array<Int> = [];
 	var cellScore:Array<Int> = [];
+	var invSqrtTable:Array<Float> = [];
 	#end
 
 	// tree
@@ -120,6 +122,9 @@ class AiWood1 {
 	#if cxx
 	static inline function allocInts( count:Int ):cxx.CArray<Int> {
 		return cxx.Stdlib.ccast( cxx.Stdlib.malloc( count * 4 ));
+	}
+	static inline function allocFloats( count:Int ):cxx.CArray<Float> {
+		return cxx.Stdlib.ccast( cxx.Stdlib.malloc( count * 8 ));
 	}
 	#end
 
@@ -212,6 +217,13 @@ class AiWood1 {
 		turn = 0;
 		roundActive = false;
 		rewardScale = 1.0 / ( 2.0 * pathLength );
+		#if cxx
+		invSqrtTable = allocFloats( MAX_TREE_NODES + 1 );
+		invSqrtTable[0] = 0.0;
+		for( i in 1...MAX_TREE_NODES + 1 ) invSqrtTable[i] = 1.0 / Math.sqrt( i * 1.0 );
+		#else
+		invSqrtTable = [for( i in 0...MAX_TREE_NODES + 1 ) i == 0 ? 0.0 : 1.0 / Math.sqrt( i * 1.0 )];
+		#end
 	}
 
 	public function process( opponentRow:Int, opponentCol:Int ):String {
@@ -472,6 +484,7 @@ class AiWood1 {
 
 	function selectChild( node:Int ) {
 		final logN = Math.log( treeVisits[node] * 1.0 );
+		final sqrtLogN = Math.sqrt( logN );
 		final myTurn = isMyTurnAt( node );
 
 		var bestChild = -1;
@@ -484,8 +497,9 @@ class AiWood1 {
 			if( v == 0 ) return child;
 
 			final exploitation = getNodeReward( child, myTurn );
+			final invSqrtV = v <= MAX_TREE_NODES ? invSqrtTable[v] : 1.0 / Math.sqrt( v * 1.0 );
 
-			final uct = exploitation + EXPLORATION_CONSTANT * Math.sqrt( logN / v );
+			final uct = exploitation + EXPLORATION_CONSTANT * sqrtLogN * invSqrtV;
 
 			if( uct > bestUct ) {
 				bestUct = uct;
