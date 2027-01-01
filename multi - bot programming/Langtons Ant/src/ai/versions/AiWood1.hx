@@ -351,7 +351,6 @@ class AiWood1 {
 		var bestMove = fallBackMove;
 		var bestVisits = 0;
 		var bestAverage = -1000000.0;
-		var bestNodeSelected = -1;
 
 		var child = treeFirstChild[0];
 		while( child != -1 ) {
@@ -361,35 +360,9 @@ class AiWood1 {
 				bestVisits = v;
 				bestAverage = getNodeAverage( child );
 				bestMove = treeMove[child];
-				bestNodeSelected = child;
 			}
 
 			child = treeNextSibling[child];
-		}
-
-		if( bestNodeSelected != -1 ) {
-			var c1 = 0;
-			var c2 = 0;
-			var c3 = 0;
-			var c4 = 0;
-			var c5 = 0;
-			var oppMax = 0;
-			var oppSum = 0;
-			var oppCount = 0;
-			var oc = treeFirstChild[bestNodeSelected];
-			while( oc != -1 ) {
-				final v = treeVisits[oc];
-				oppCount++;
-				oppSum += v;
-				if( v > oppMax ) oppMax = v;
-				if( v == 1 ) c1++;
-				else if( v <= 4 ) c2++;
-				else if( v <= 16 ) c3++;
-				else if( v <= 32 ) c4++;
-				else c5++;
-				oc = treeNextSibling[oc];
-			}
-			printErr( 'DIAG turn $turn bestVisits $bestVisits oppCount $oppCount oppSum $oppSum oppMax $oppMax bins $c1/$c2/$c3/$c4/$c5' );
 		}
 		
 		final x = bestMove % dimension;
@@ -680,9 +653,9 @@ class AiWood1 {
 
 			final dist = traceDist[p];
 			var tier:Int;
-			if( visits > 0 || adj >= 2 ) tier = 3;
-			else if( adj > 0 ) tier = 2;
-			else if( dist >= 0 && dist <= 3 ) tier = 1;
+			if( visits > 0 || adj >= 1 ) tier = 3;
+			else if( dist >= 0 && dist <= 2 ) tier = 2;
+			else if( dist >= 0 && dist <= 4 ) tier = 1;
 			else tier = 0;
 
 			if( tier == 3 ) topTierCount++;
