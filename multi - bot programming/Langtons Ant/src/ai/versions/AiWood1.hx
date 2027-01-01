@@ -64,6 +64,7 @@ class AiWood1 {
 	var treeMove:cxx.CArray<Int>;
 	var treeVisits:cxx.CArray<Int>;
 	var treeTotalScore:cxx.CArray<Int>;
+	var treeReward:cxx.CArray<Float>;
 	var treeDepth:cxx.CArray<Int>;
 	var treeNextCandidate:cxx.CArray<Int>;
 	var treeUntriedCount:cxx.CArray<Int>;
@@ -74,6 +75,7 @@ class AiWood1 {
 	var compactMove:cxx.CArray<Int>;
 	var compactVisits:cxx.CArray<Int>;
 	var compactTotalScore:cxx.CArray<Int>;
+	var compactReward:cxx.CArray<Float>;
 	var compactDepth:cxx.CArray<Int>;
 	var compactNextCandidate:cxx.CArray<Int>;
 	var compactUntriedCount:cxx.CArray<Int>;
@@ -86,6 +88,7 @@ class AiWood1 {
 	var treeMove:Array<Int> = [];
 	var treeVisits:Array<Int> = [];
 	var treeTotalScore:Array<Int> = [];
+	var treeReward:Array<Float> = [];
 	var treeDepth:Array<Int> = [];
 	var treeNextCandidate:Array<Int> = [];
 	var treeUntriedCount:Array<Int> = [];
@@ -96,6 +99,7 @@ class AiWood1 {
 	var compactMove:Array<Int> = [];
 	var compactVisits:Array<Int> = [];
 	var compactTotalScore:Array<Int> = [];
+	var compactReward:Array<Float> = [];
 	var compactDepth:Array<Int> = [];
 	var compactNextCandidate:Array<Int> = [];
 	var compactUntriedCount:Array<Int> = [];
@@ -172,6 +176,7 @@ class AiWood1 {
 		treeMove = allocInts( MAX_TREE_NODES );
 		treeVisits = allocInts( MAX_TREE_NODES );
 		treeTotalScore = allocInts( MAX_TREE_NODES );
+		treeReward = allocFloats( MAX_TREE_NODES );
 		treeDepth = allocInts( MAX_TREE_NODES );
 		treeNextCandidate = allocInts( MAX_TREE_NODES );
 		treeUntriedCount = allocInts( MAX_TREE_NODES );
@@ -182,6 +187,7 @@ class AiWood1 {
 		compactMove = allocInts( MAX_TREE_NODES );
 		compactVisits = allocInts( MAX_TREE_NODES );
 		compactTotalScore = allocInts( MAX_TREE_NODES );
+		compactReward = allocFloats( MAX_TREE_NODES );
 		compactDepth = allocInts( MAX_TREE_NODES );
 		compactNextCandidate = allocInts( MAX_TREE_NODES );
 		compactUntriedCount = allocInts( MAX_TREE_NODES );
@@ -194,6 +200,7 @@ class AiWood1 {
 		treeMove = [for( i in 0...MAX_TREE_NODES ) -1];
 		treeVisits = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeTotalScore = [for( i in 0...MAX_TREE_NODES ) 0];
+		treeReward = [for( i in 0...MAX_TREE_NODES ) 0.0];
 		treeDepth = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeNextCandidate = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeUntriedCount = [for( i in 0...MAX_TREE_NODES ) 0];
@@ -204,6 +211,7 @@ class AiWood1 {
 		compactMove = [for( i in 0...MAX_TREE_NODES ) -1];
 		compactVisits = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactTotalScore = [for( i in 0...MAX_TREE_NODES ) 0];
+		compactReward = [for( i in 0...MAX_TREE_NODES ) 0.0];
 		compactDepth = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactNextCandidate = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactUntriedCount = [for( i in 0...MAX_TREE_NODES ) 0];
@@ -409,6 +417,7 @@ class AiWood1 {
 		treeMove[0] = -1;
 		treeVisits[0] = 0;
 		treeTotalScore[0] = 0;
+		treeReward[0] = 0.0;
 		treeDepth[0] = 0;
 		treeChildCount[0] = 0;
 
@@ -467,6 +476,7 @@ class AiWood1 {
 		treeMove[node] = move;
 		treeVisits[node] = 0;
 		treeTotalScore[node] = 0;
+		treeReward[node] = 0.0;
 		treeChildCount[node] = 0;
 		treeDepth[node] = depth;
 
@@ -496,7 +506,8 @@ class AiWood1 {
 
 			if( v == 0 ) return child;
 
-			final exploitation = getNodeReward( child, myTurn );
+			final normalized = treeReward[child];
+			final exploitation = myTurn ? normalized : -normalized;
 			final invSqrtV = v <= MAX_TREE_NODES ? invSqrtTable[v] : 1.0 / Math.sqrt( v * 1.0 );
 
 			final uct = exploitation + EXPLORATION_CONSTANT * sqrtLogN * invSqrtV;
@@ -535,8 +546,11 @@ class AiWood1 {
 		var n = node;
 
 		while( n != -1 ) {
-			treeVisits[n] = treeVisits[n] + 1;
-			treeTotalScore[n] = treeTotalScore[n] + score;
+			final newVisits = treeVisits[n] + 1;
+			final newTotalScore = treeTotalScore[n] + score;
+			treeVisits[n] = newVisits;
+			treeTotalScore[n] = newTotalScore;
+			treeReward[n] = 0.5 + ( newTotalScore * 1.0 / newVisits ) * rewardScale;
 			n = treeParent[n];
 		}
 	}
@@ -764,6 +778,7 @@ class AiWood1 {
 			compactMove[newNode] = treeMove[oldNode];
 			compactVisits[newNode] = treeVisits[oldNode];
 			compactTotalScore[newNode] = treeTotalScore[oldNode];
+			compactReward[newNode] = treeReward[oldNode];
 			compactDepth[newNode] = relativeDepth;
 			compactChildCount[newNode] = treeChildCount[oldNode];
 			compactNextCandidate[newNode] = 0;
@@ -826,6 +841,10 @@ class AiWood1 {
 		final tmpTotalScore = treeTotalScore;
 		treeTotalScore = compactTotalScore;
 		compactTotalScore = tmpTotalScore;
+
+		final tmpReward = treeReward;
+		treeReward = compactReward;
+		compactReward = tmpReward;
 
 		final tmpDepth = treeDepth;
 		treeDepth = compactDepth;
