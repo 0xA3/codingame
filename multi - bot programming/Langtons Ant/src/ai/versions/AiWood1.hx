@@ -103,6 +103,7 @@ class AiWood1 {
 
 	var treeNodeCount = 0;
 	var rewardScale = 0.0;
+	var topTierCount = 0;
 
 	var emittedCount = 0;
 	var opponentCount = 0;
@@ -426,7 +427,7 @@ class AiWood1 {
 		treeDepth[0] = 0;
 		treeChildCount[0] = 0;
 
-		treeNextCandidate[0] = 0;
+		treeNextCandidate[0] = initialCandidateIndex();
 		treeUntriedCount[0] = candidateCount;
 	}
 
@@ -484,7 +485,7 @@ class AiWood1 {
 		treeChildCount[node] = 0;
 		treeDepth[node] = depth;
 
-		treeNextCandidate[node] = 0;
+		treeNextCandidate[node] = initialCandidateIndex();
 		treeUntriedCount[node] = candidateCount - depth;
 
 		if( parent >= 0 ) {
@@ -581,6 +582,13 @@ class AiWood1 {
 		return treeUntriedCount[node] > 0 && treeChildCount[node] < getMaxChildren( node, candidateCount );
 	}
 
+	inline function initialCandidateIndex() {
+		if( topTierCount <= 1 ) return 0;
+		final range = topTierCount > 96 ? topTierCount - 96 : topTierCount;
+		if( range <= 1 ) return 0;
+		return mtRandom.nextInt( range );
+	}
+
 	function buildCandidateScores( candidateCount:Int ) {
 		for( i in 0...boardSize ) {
 			traceBoard[i] = 0;
@@ -659,7 +667,8 @@ class AiWood1 {
 			if( traceBoard[nb] != -1 && traceDist[nb] < 0 ) { traceDist[nb] = nd; traceQueue[qTail] = nb; qTail++; }
 		}
 
-		// Score every candidate cell.
+		// Tiered scoring: keep heuristic direction, randomize inside each tier.
+		topTierCount = 0;
 		for( i in 0...candidateCount ) {
 			final raw = candidates[i];
 			final p = padIndex[raw];
@@ -670,10 +679,14 @@ class AiWood1 {
 				+ traceVisit[p + width - 1] + traceVisit[p + width] + traceVisit[p + width + 1];
 
 			final dist = traceDist[p];
-			final proximity = dist < 0 ? 0 : dimension - dist;
+			var tier:Int;
+			if( visits > 0 || adj >= 2 ) tier = 3;
+			else if( adj > 0 ) tier = 2;
+			else if( dist >= 0 && dist <= 3 ) tier = 1;
+			else tier = 0;
 
-			final base = visits * 1000 + adj * 100 + proximity * 4;
-			cellScore[raw] = base * 16 + mtRandom.nextInt( 16 );
+			if( tier == 3 ) topTierCount++;
+			cellScore[raw] = tier * 1048576 + mtRandom.nextInt( 1048576 );
 		}
 	}
 
