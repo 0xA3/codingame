@@ -14,6 +14,7 @@ class AiWood1 {
 	static inline var CHILD_GROWTH = 8.0;
 	static inline var MAX_CHILDREN_PER_NODE = 256;
 	static inline var MIN_REUSE_VISITS = 32;
+	static inline var MAX_ROOT_CANDIDATES = 96;
 	static inline var EXACT_TWO_PLY_TIME = 0.22;
 
 	final mtRandom:MTRandom;
@@ -113,6 +114,8 @@ class AiWood1 {
 	var treeNodeCount = 0;
 	var rewardScale = 0.0;
 	var topTierCount = 0;
+	var totalCandidateCount = 0;
+	var rootCandidateCount = 0;
 
 	var emittedCount = 0;
 	var opponentCount = 0;
@@ -304,12 +307,14 @@ class AiWood1 {
 		
 		buildCandidateScores( candidateCount );
 		sortCandidates( candidateCount );
+		totalCandidateCount = candidateCount;
+		rootCandidateCount = candidateCount > MAX_ROOT_CANDIDATES ? MAX_ROOT_CANDIDATES : candidateCount;
 
 		var reused = false;
 		if( treeValid && remainingPlacements > 0 && opponentRow >= 0 && opponentCount > 0 ) {
-			reused = tryReuseTree( lastBestMove, opponentRaw[opponentCount - 1], candidateCount );
+			reused = tryReuseTree( lastBestMove, opponentRaw[opponentCount - 1], totalCandidateCount );
 		}
-		if( !reused ) resetTree( candidateCount );
+		if( !reused ) resetTree();
 		treeValid = false;
 
 		final endTime = haxe.Timer.stamp() + 0.18;
@@ -323,7 +328,7 @@ class AiWood1 {
 			var oppCount = rootOppCount;
 
 			// Selection
-			while( treeDepth[node] < remainingPlacements && !canExpand( node, candidateCount )) {
+			while( treeDepth[node] < remainingPlacements && !canExpand( node )) {
 				final child = selectChild( node );
 				final raw = treeMove[child];
 
@@ -360,14 +365,14 @@ class AiWood1 {
 				score = rollout( myCount, oppCount, isMyTurnAt( node ));
 			} else {
 				// Expansion
-				final raw = chooseUntriedMove( node, candidateCount );
+				final raw = chooseUntriedMove( node );
 				isChosen[raw] = chosenMark;
 
 				if( isMyTurnAt( node )) tempCells[myCount++] = padIndex[raw];
 				else opponentPad[oppCount++] = padIndex[raw];
 
 				final childDepth = treeDepth[node] + 1;
-				final child = createNode( raw, node, childDepth, candidateCount );
+				final child = createNode( raw, node, childDepth );
 
 				// Rollout: whose turn is it after the expanded move?
 				score = rollout( myCount, oppCount, childDepth % 2 == 0 );
@@ -535,7 +540,7 @@ class AiWood1 {
 		lastBestMove = -1;
 	}
 
-	function resetTree( candidateCount:Int ) {
+	function resetTree() {
 		treeNodeCount = 1;
 		treeParent[0] = -1;
 		treeFirstChild[0] = -1;
@@ -548,7 +553,7 @@ class AiWood1 {
 		treeChildCount[0] = 0;
 
 		treeNextCandidate[0] = initialCandidateIndex();
-		treeUntriedCount[0] = candidateCount;
+		treeUntriedCount[0] = rootCandidateCount;
 	}
 
 	inline function getRandomFreeCell() {
@@ -591,7 +596,7 @@ class AiWood1 {
 		#end
 	}
 
-	inline function createNode( move:Int, parent:Int, depth:Int, candidateCount:Int ) {
+	inline function createNode( move:Int, parent:Int, depth:Int ) {
 		if( treeNodeCount >= MAX_TREE_NODES ) return -1;
 
 		final node = treeNodeCount++;
@@ -607,7 +612,7 @@ class AiWood1 {
 		treeDepth[node] = depth;
 
 		treeNextCandidate[node] = initialCandidateIndex();
-		treeUntriedCount[node] = candidateCount - depth;
+		treeUntriedCount[node] = totalCandidateCount - depth;
 
 		if( parent >= 0 ) {
 			treeNextSibling[node] = treeFirstChild[parent];
@@ -649,7 +654,8 @@ class AiWood1 {
 		return bestChild;
 	}
 
-	inline function chooseUntriedMove( node:Int, candidateCount:Int ) {
+	inline function chooseUntriedMove( node:Int ) {
+		final limit = node == 0 ? rootCandidateCount : totalCandidateCount;
 		var idx = treeNextCandidate[node];
 		var raw = -1;
 
@@ -657,7 +663,7 @@ class AiWood1 {
 			final candidate = candidates[idx];
 
 			idx++;
-			if( idx >= candidateCount ) idx = 0;
+			if( idx >= limit ) idx = 0;
 
 			if( isChosen[candidate] != chosenMark ) raw = candidate;
 		}
@@ -697,23 +703,23 @@ class AiWood1 {
 		return treeTotalScore[node] * 1.0 / v;
 	}
 
-	inline function getMaxChildren( node:Int, candidateCount:Int ) {
-		final legalCount = candidateCount - treeDepth[node];
-		if( node == 0 ) return legalCount;
+	inline function getMaxChildren( node:Int ) {
+		if( node == 0 ) return rootCandidateCount;
+
+		final legalCount = totalCandidateCount - treeDepth[node];
 		final limit = 1 + int( CHILD_GROWTH * Math.sqrt( treeVisits[node] * 1.0 ));
 		
 		return int( Math.min( Math.min( limit, legalCount ), MAX_CHILDREN_PER_NODE ));
 	}
 
-	inline function canExpand( node:Int, candidateCount:Int ) {
-		return treeUntriedCount[node] > 0 && treeChildCount[node] < getMaxChildren( node, candidateCount );
+	inline function canExpand( node:Int ) {
+		return treeUntriedCount[node] > 0 && treeChildCount[node] < getMaxChildren( node );
 	}
 
 	inline function initialCandidateIndex() {
-		if( topTierCount <= 1 ) return 0;
-		final range = topTierCount > 96 ? topTierCount - 96 : topTierCount;
-		if( range <= 1 ) return 0;
-		return mtRandom.nextInt( range );
+		final limit = topTierCount < rootCandidateCount ? topTierCount : rootCandidateCount;
+		if( limit <= 1 ) return 0;
+		return mtRandom.nextInt( limit );
 	}
 
 	function buildCandidateScores( candidateCount:Int ) {
@@ -794,7 +800,7 @@ class AiWood1 {
 			if( traceBoard[nb] != -1 && traceDist[nb] < 0 ) { traceDist[nb] = nd; traceQueue[qTail] = nb; qTail++; }
 		}
 
-		// Tiered scoring: keep heuristic direction, randomize inside each tier.
+		// Tiered scoring: prioritize current trajectory, then neighbors, then distance.
 		topTierCount = 0;
 		for( i in 0...candidateCount ) {
 			final raw = candidates[i];
@@ -806,14 +812,23 @@ class AiWood1 {
 				+ traceVisit[p + width - 1] + traceVisit[p + width] + traceVisit[p + width + 1];
 
 			final dist = traceDist[p];
-			var tier:Int;
-			if( visits > 0 || adj >= 1 ) tier = 3;
-			else if( dist >= 0 && dist <= 2 ) tier = 2;
-			else if( dist >= 0 && dist <= 4 ) tier = 1;
-			else tier = 0;
+			var score:Int;
+			if( visits > 0 ) {
+				topTierCount++;
+				final cappedVisits = visits > 16 ? 16 : visits;
+				score = 4194304 + cappedVisits * 65536;
+			} else if( adj > 0 ) {
+				final cappedAdj = adj > 16 ? 16 : adj;
+				score = 3145728 + cappedAdj * 32768;
+			} else if( dist >= 0 && dist <= 2 ) {
+				score = 2097152 + ( 3 - dist ) * 65536;
+			} else if( dist >= 0 && dist <= 4 ) {
+				score = 1048576 + ( 5 - dist ) * 32768;
+			} else {
+				score = 0;
+			}
 
-			if( tier == 3 ) topTierCount++;
-			cellScore[raw] = tier * 1048576 + mtRandom.nextInt( 1048576 );
+			cellScore[raw] = score + mtRandom.nextInt( 32768 );
 		}
 	}
 
@@ -913,6 +928,8 @@ class AiWood1 {
 			if( treeChildCount[oldNode] > 0 ) {
 				// Internal node: freeze breadth because the candidate order changed.
 				compactUntriedCount[newNode] = 0;
+			} else if( newNode == 0 ) {
+				compactUntriedCount[newNode] = rootCandidateCount;
 			} else {
 				// Leaf: no existing children, so it can safely expand in the new order.
 				final untried = candidateCount - relativeDepth;
