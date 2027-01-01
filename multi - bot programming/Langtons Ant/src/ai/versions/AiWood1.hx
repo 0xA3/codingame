@@ -273,6 +273,15 @@ class AiWood1 {
 		for( i in 0...cellCount ) {
 			if( isChosen[i] >= 0 ) candidates[candidateCount++] = i;
 		}
+
+		final rootMyCount = emittedCount;
+		final rootOppCount = opponentCount;
+		final remainingPlacements = ( numberRounds - rootMyCount ) + ( numberRounds - rootOppCount );
+
+		if( remainingPlacements == 1 ) {
+			final bestMove = solveFinalMove( candidateCount, rootMyCount );
+			return finishMove( bestMove, false, 'turn $turn exactFinalMove candidates $candidateCount bestMove $bestMove' );
+		}
 		
 		var si = candidateCount - 1;
 		while( si > 0 ) {
@@ -285,10 +294,6 @@ class AiWood1 {
 		
 		buildCandidateScores( candidateCount );
 		sortCandidates( candidateCount );
-
-		final rootMyCount = emittedCount;
-		final rootOppCount = opponentCount;
-		final remainingPlacements = ( numberRounds - rootMyCount ) + ( numberRounds - rootOppCount );
 
 		var reused = false;
 		if( treeValid && remainingPlacements > 0 && opponentRow >= 0 && opponentCount > 0 ) {
@@ -385,18 +390,47 @@ class AiWood1 {
 			child = treeNextSibling[child];
 		}
 		
+		return finishMove( bestMove, true, 'turn $turn iterations $iterations rootVisits ${treeVisits[0]} bestMove $bestMove visits $bestVisits avg $bestAverage' );
+	}
+
+	function finishMove( bestMove:Int, nextTreeValid:Bool, logLine:String ):String {
 		final x = bestMove % dimension;
 		final y = int( bestMove / dimension );
 
 		fixedRaw[emittedCount++] = bestMove;
 		lastBestMove = bestMove;
-		treeValid = true;
+		treeValid = nextTreeValid;
 
-		printErr( 'turn $turn iterations $iterations rootVisits ${treeVisits[0]} bestMove $bestMove visits $bestVisits avg $bestAverage' );
+		printErr( logLine );
 
 		turn++;
 		
 		return '$y $x';
+	}
+
+	function solveFinalMove( candidateCount:Int, myCount:Int ):Int {
+		final startTime = haxe.Timer.stamp();
+		var bestMove = -1;
+		var bestScore = -1000000000;
+
+		for( i in 0...candidateCount ) {
+			final raw = candidates[i];
+			tempCells[myCount] = padIndex[raw];
+
+			#if cxx
+			final score = simulator.simulate( antStartsWithMe, tempCells, numberRounds, opponentPad, numberRounds );
+			#else
+			final score = simulator.simulate( antStartsWithMe, tempCells, opponentPad, numberRounds );
+			#end
+
+			if( score > bestScore ) {
+				bestScore = score;
+				bestMove = raw;
+			}
+		}
+
+		printErr( 'exactFinalMove candidates $candidateCount bestScore $bestScore ms ${ ( haxe.Timer.stamp() - startTime ) * 1000 }' );
+		return bestMove;
 	}
 
 	function resetRound() {
