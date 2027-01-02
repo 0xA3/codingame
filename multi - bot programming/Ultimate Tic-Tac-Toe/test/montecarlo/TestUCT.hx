@@ -16,7 +16,8 @@ class TestUCT extends buddy.BuddySuite {
 	public function new() {
 	
 		final statePool = new StatePool();
-		final mct = new MonteCarloTreeSearch( Node.NO_NODE, new NodePool( statePool ), statePool, 0 );
+		final rootNode = new Node( new State( 1, BitBoard.create() ), [] );
+		final mct = new MonteCarloTreeSearch( rootNode, new NodePool( statePool ), statePool, 0 );
 
 		describe( "Test uctValue", {
 			
@@ -40,13 +41,13 @@ class TestUCT extends buddy.BuddySuite {
 		describe( "Test findBestNodeWithUCT", {
 			
 			it( "Test uctValue nodeVisit 0", {
-				final node = Node.create( State.create( 1, BitBoard.create() ));
+				final node = new Node( new State( 1, BitBoard.create() ), [] );
 				node.state.visitCount = 3;
 
-				final child1 = Node.create( State.create( 1, BitBoard.create() ));
+				final child1 = new Node( new State( 1, BitBoard.create() ), [] );
 				child1.state.visitCount = 2;
 				
-				final child2 = Node.create( State.create( 1, BitBoard.create() ));
+				final child2 = new Node( new State( 1, BitBoard.create() ), [] );
 				child2.state.visitCount = 2;
 				child2.state.winScore = 0.5;
 

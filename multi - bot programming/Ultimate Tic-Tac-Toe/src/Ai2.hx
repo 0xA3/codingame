@@ -30,7 +30,7 @@ class Ai2 {
 		this.validPositions = validPositions;
 		
 		if( oppY == -1 ) {
-			printErr( 'Player $player Ai2 makes first move\n' );
+			// printErr( 'Player $player Ai2 makes first move\n' );
 			return;
 		}
 		
@@ -41,14 +41,44 @@ class Ai2 {
 	}
 
 	public function process() {
-		board = mcts.findNextMove( player );
+		final boardBeforeSearch = board.copy();
+		var chosen:Position = Position.NO_POSITION;
+
+		try {
+			final resultBoard = mcts.findNextMove( player );
+			final move = resultBoard.move;
+
+			if( isLegal( move )) {
+				board = resultBoard;
+				chosen = move;
+			} else {
+				printErr( 'MCTS returned illegal move $move, using fallback' );
+			}
+		} catch ( e:Dynamic ) {
+			printErr( 'MCTS failed ($e), using fallback' );
+		}
 		
-		final move = board.move;
+		if( chosen == Position.NO_POSITION ) {
+			if( validPositions.length == 0 ) throw 'Error: no valid moves';
+
+			chosen = validPositions[0];
+
+			final fallbackBoard = boardBeforeSearch;
+			fallbackBoard.performMove( player, chosen );
+			mcts.reset( fallbackBoard, player );
+			board = fallbackBoard;
+		}
 		
 		turn++;
-		final y = Transform.getGlobalY( squareIndex, move.y );
-		final x = Transform.getGlobalX( squareIndex, move.x );
 		
-		return '$y $x';
+		return '${chosen.y} ${chosen.x}';
+	}
+
+	function isLegal( move:Position ) {
+		for( p in validPositions ) {
+			if( p.x == move.x && p.y == move.y ) return true;
+		}
+
+		return false;
 	}
 }

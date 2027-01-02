@@ -116,16 +116,16 @@ class MonteCarloTreeSearch {
 		nodePool.recycle( rootNode );
 		rootNode = winnerNode;
 		
-		printErr( 'recycle time ${round(( Timer.stamp() - recycleStart ) * 1000 )}ms' );
+		// printErr( 'recycle time ${round(( Timer.stamp() - recycleStart ) * 1000 )}ms' );
 
 		#if nodejs
 		js.html.Console.profileEnd();
 		#end
 		
-		printErr( 'player $player, $nodeCount nodes in ${round(( Timer.stamp() - startTime ) * 1000 )}ms   $numLoops loops, ${round( loopTime * 1000 )}ms' );
+		// printErr( 'player $player, $nodeCount nodes in ${round(( Timer.stamp() - startTime ) * 1000 )}ms   $numLoops loops, ${round( loopTime * 1000 )}ms' );
 		// printErr( 'winnerNode state player ${winnerNode.state.player}\n${winnerNode.state.board}' );
-		final poolNodeIds = [for( node in nodePool.pool ) node.id];
-		final poolStateIds = [for( state in statePool.pool ) state.id];
+		// final poolNodeIds = [for( node in nodePool.pool ) node.id];
+		// final poolStateIds = [for( state in statePool.pool ) state.id];
 		// printErr( 'pn: ${poolNodeIds.join(",")}\nps: ${poolStateIds.join(",")}' );
 		// for( i in 0...poolNodeIds.length ) if( poolNodeIds[i] != poolStateIds[i] ) printErr( 'difference at $i: ${poolNodeIds[i]} != ${poolStateIds[i]}' );
 		// printErr( 'nodePool length ${nodePool.length}\nstatePool length ${statePool.length}' );
@@ -211,5 +211,14 @@ class MonteCarloTreeSearch {
 			if( tempNode.state.player == playerNo ) tempNode.state.addScore( WIN_SCORE );
 			tempNode = tempNode.parent;
 		}
+	}
+
+	public function reset( board:IBoard, lastMover:Int ) {
+		final newState = statePool.get( lastMover, board );
+		final newNode = nodePool.get( newState );
+
+		nodePool.recycleBranch( rootNode );
+		rootNode = newNode;
+		opponent = 3 - lastMover;
 	}
 }

@@ -13,24 +13,24 @@ class TestNode extends buddy.BuddySuite {
 		describe( "Test Node", {
 			
 			it( "Test createEmpty", {
-				final node = Node.create( State.create( 1, BitBoard.create() ));
+				final node = new Node( new State( 1, BitBoard.create() ), [] );
 				node.state.should.not.be( null );
 				node.parent.should.be( Node.NO_NODE );
 				node.children.length.should.be( 0 );
 			});
 			
 			it( "Test fromState", {
-				final state = State.create( 1, BitBoard.create() );
-				final node = Node.fromState( state );
+				final state = new State( 1, BitBoard.create() );
+				final node = new Node( state, [] );
 				node.state.should.be( state );
 				node.parent.should.be( Node.NO_NODE );
 				node.children.length.should.be( 0 );
 			});
 			
 			it( "Test getRandomChildNode", {
-				final childNode1 = Node.create( State.create( 1, BitBoard.create() ));
-				final childNode2 = Node.create( State.create( 1, BitBoard.create() ));
-				final node = Node.create( State.create( 1, BitBoard.create() ));
+				final childNode1 = new Node( new State( 1, BitBoard.create() ), [] );
+				final childNode2 = new Node( new State( 1, BitBoard.create() ), [] );
+				final node = new Node( new State( 1, BitBoard.create() ), [] );
 				node.children.push( childNode1 );
 				node.children.push( childNode2 );
 
@@ -41,15 +41,15 @@ class TestNode extends buddy.BuddySuite {
 			});
 
 			it( "Test getChildWithMaxScore", {
-				final childNode1 = Node.create( State.create( 1, BitBoard.create() ));
-				final childNode2 = Node.create( State.create( 1, BitBoard.create() ));
-				final childNode3 = Node.create( State.create( 1, BitBoard.create() ));
+				final childNode1 = new Node( new State( 1, BitBoard.create() ), [] );
+				final childNode2 = new Node( new State( 1, BitBoard.create() ), [] );
+				final childNode3 = new Node( new State( 1, BitBoard.create() ), [] );
 
 				childNode1.state.visitCount = 1;
 				childNode2.state.visitCount = 3;
 				childNode3.state.visitCount = 2;
 
-				final node = Node.create( State.create( 1, BitBoard.create() ));
+				final node = new Node( new State( 1, BitBoard.create() ), [] );
 				node.children.push( childNode1 );
 				node.children.push( childNode2 );
 				node.children.push( childNode3 );

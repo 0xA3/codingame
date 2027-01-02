@@ -74,7 +74,7 @@ class UltimateBitBoard extends BitBoard implements IBoard {
 		final localX = Transform.getLocalX( p.x );
 		final localY = Transform.getLocalY( p.y );
 
-		final beforeMove = 'small\n${smallBoardsToString()}\nover\n${toString()}';
+		// final beforeMove = 'small\n${smallBoardsToString()}\nover\n${toString()}';
 
 		// printErr( 'player $player performMove $p in small board $boardIndex at ${localX}:${localY}  nextIndex ${localY * 3 + localX}' );
 		smallBoard.performMove( player, BitBoard.smallPositions[localY][localX] );

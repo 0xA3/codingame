@@ -19,7 +19,7 @@ class Main {
 		final rootBoard1:IBoard = UltimateBitBoard.create();
 		final rootState1 = statePool.get( UltimateBitBoard.P1, rootBoard1 );
 		final rootNode1 = nodePool.get( rootState1 );
-		final mcts1 = new MonteCarloTreeSearch( rootNode1, nodePool, statePool, 0.09 );
+		final mcts1 = new MonteCarloTreeSearch( rootNode1, nodePool, statePool, 0.08 );
 		
 		
 		final rootBoard2:IBoard = UltimateBitBoard.create();

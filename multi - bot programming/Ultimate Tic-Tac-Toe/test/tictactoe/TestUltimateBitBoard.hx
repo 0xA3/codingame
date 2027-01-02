@@ -12,7 +12,7 @@ class TestUltimateBitBoard extends buddy.BuddySuite {
 
 		UltimateBitBoard.createPositions();
 		
-		@include describe( "Test UltimateBitBoard performMove", {
+		describe( "Test UltimateBitBoard performMove", {
 
 			it( "Test cell 0 horizontal win", {
 				final bitBoard = UltimateBitBoard.create();
