@@ -16,6 +16,7 @@ class AiWood1 {
 	static inline var ENABLE_TREE_REUSE = false;
 	static inline var MIN_REUSE_VISITS = 32;
 	static inline var MAX_ROOT_CANDIDATES = 96;
+	static inline var ROLLOUT_INFORMED_STEPS = 6;
 	static inline var EXACT_TWO_PLY_TIME = 0.22;
 
 	final mtRandom:MTRandom;
@@ -32,6 +33,7 @@ class AiWood1 {
 	#if cxx
 	var isChosen:cxx.CArray<Int>;
 	var padIndex:cxx.CArray<Int>;
+	var padToRaw:cxx.CArray<Int>;
 	var fixedRaw:cxx.CArray<Int>;
 	var opponentRaw:cxx.CArray<Int>;
 	var opponentPad:cxx.CArray<Int>;
@@ -47,6 +49,7 @@ class AiWood1 {
 	#else
 	var isChosen:Array<Int> = [];
 	var padIndex:Array<Int> = [];
+	var padToRaw:Array<Int> = [];
 	var fixedRaw:Array<Int> = [];
 	var opponentRaw:Array<Int> = [];
 	var opponentPad:Array<Int> = [];
@@ -150,6 +153,8 @@ class AiWood1 {
 		#if cxx
 		isChosen = allocInts( cellCount ); for( i in 0...cellCount ) isChosen[i] = 0;
 		padIndex = allocInts( cellCount ); for( y in 0...dimension ) for( x in 0...dimension ) padIndex[y * dimension + x] = (y + 1) * width + x + 1;
+		padToRaw = allocInts( boardSize );
+		for( y in 0...dimension ) for( x in 0...dimension ) padToRaw[(y + 1) * width + x + 1] = y * dimension + x;
 		fixedRaw = allocInts( numberRounds );
 		opponentRaw = allocInts( numberRounds );
 		opponentPad = allocInts( numberRounds );
@@ -164,6 +169,8 @@ class AiWood1 {
 		#else
 		isChosen = [for( i in 0...cellCount ) 0];
 		padIndex = [for( y in 0...dimension ) for( x in 0...dimension ) (y + 1) * width + x + 1];
+		padToRaw = [for( i in 0...boardSize ) 0];
+		for( y in 0...dimension ) for( x in 0...dimension ) padToRaw[(y + 1) * width + x + 1] = y * dimension + x;
 		fixedRaw = [for( i in 0...numberRounds ) 0];
 		opponentRaw = [for( i in 0...numberRounds ) 0];
 		opponentPad = [for( i in 0...numberRounds ) 0];
@@ -527,7 +534,7 @@ class AiWood1 {
 		return simulator.simulate( antStartsWithMe, tempCells, opponentPad, oppCount );
 	}
 	inline function simulateTraceWithCount( myCount:Int, oppCount:Int ):Int {
-		return simulator.simulateTrace( antStartsWithMe, tempCells, opponentPad, oppCount, visitedCells );
+		return simulator.simulateTrace( antStartsWithMe, tempCells, myCount, opponentPad, oppCount, visitedCells );
 	}
 	#end
 
@@ -569,13 +576,79 @@ class AiWood1 {
 		return idx;
 	}
 
+	function sampleTrajectoryCell():Int {
+		final count = simulator.traceVisitedCount;
+		if( count <= 0 ) return -1;
+
+		var attempts = 0;
+		while( attempts < 8 ) {
+			final padded = visitedCells[mtRandom.nextInt( count )];
+			final raw = padToRaw[padded];
+			attempts++;
+
+			if( isChosen[raw] >= 0 && isChosen[raw] != chosenMark ) {
+				isChosen[raw] = chosenMark;
+				return raw;
+			}
+		}
+
+		return -1;
+	}
+
+	function sampleNearTrajectoryCell():Int {
+		final count = simulator.traceVisitedCount;
+		if( count <= 0 ) return -1;
+
+		var attempts = 0;
+		while( attempts < 8 ) {
+			final padded = visitedCells[mtRandom.nextInt( count )];
+			final base = padToRaw[padded];
+			final row = int( base / dimension );
+			final col = base % dimension;
+			final dr = mtRandom.nextInt( 3 ) - 1;
+			final dc = mtRandom.nextInt( 3 ) - 1;
+			attempts++;
+
+			if( dr == 0 && dc == 0 ) continue;
+			final nr = row + dr;
+			final nc = col + dc;
+			if( nr < 0 || nr >= dimension || nc < 0 || nc >= dimension ) continue;
+
+			final raw = nr * dimension + nc;
+			if( isChosen[raw] >= 0 && isChosen[raw] != chosenMark ) {
+				isChosen[raw] = chosenMark;
+				return raw;
+			}
+		}
+
+		return -1;
+	}
+
+	function getRolloutCell():Int {
+		final pick = mtRandom.nextInt( 100 );
+
+		if( pick < 60 ) {
+			final raw = sampleTrajectoryCell();
+			if( raw >= 0 ) return raw;
+		} else if( pick < 85 ) {
+			final raw = sampleNearTrajectoryCell();
+			if( raw >= 0 ) return raw;
+		}
+
+		return getRandomFreeCell();
+	}
+
 	inline function rollout( myCount:Int, oppCount:Int, myTurn:Bool ) {
+		var rolloutStep = 0;
+		if( ROLLOUT_INFORMED_STEPS > 0 && ( myCount < numberRounds || oppCount < numberRounds )) simulateTraceWithCount( myCount, oppCount );
+
 		while( myCount < numberRounds || oppCount < numberRounds ) {
-			final raw = getRandomFreeCell();
+			final raw = rolloutStep < ROLLOUT_INFORMED_STEPS ? getRolloutCell() : getRandomFreeCell();
 
 			if( myTurn ) tempCells[myCount++] = padIndex[raw];
 			else opponentPad[oppCount++] = padIndex[raw];
 			
+			rolloutStep++;
 			myTurn = !myTurn;
 		}
 

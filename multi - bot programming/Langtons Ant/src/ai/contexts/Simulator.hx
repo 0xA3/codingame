@@ -144,8 +144,7 @@ class Simulator {
 	#if cxx
 	public function simulateTrace( antStartsWithMe:Bool, cells:cxx.CArray<Int>, cellCount:Int, opponentCells:cxx.CArray<Int>, opponentCount:Int, visited:cxx.CArray<Int> ):Int {
 	#else
-	public function simulateTrace( antStartsWithMe:Bool, cells:Array<Int>, opponentCells:Array<Int>, opponentCount:Int, visited:Array<Int> ):Int {
-		final cellCount = cells.length;
+	public function simulateTrace( antStartsWithMe:Bool, cells:Array<Int>, cellCount:Int, opponentCells:Array<Int>, opponentCount:Int, visited:Array<Int> ):Int {
 	#end
 		var gen = generation + 3;
 		if( gen > 1000000000 ) {
