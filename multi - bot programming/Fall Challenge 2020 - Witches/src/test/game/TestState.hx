@@ -3,6 +3,8 @@ package test.game;
 import game.data.Action;
 import game.data.Action.ActionType;
 import game.data.State;
+import game.contexts.BeamSearch;
+import haxe.Timer;
 using buddy.Should;
 
 @:access( game.data.State )
@@ -176,9 +178,10 @@ class TestState extends buddy.BuddySuite {
 				];
 				final children = createState( 8, 0, 0, 0, 1, actions ).getChildStates();
 
-				children.length.should.be( 1 );
-				children[0].outputCommand().should.be( "CAST 78" );
-				children[0].p1Inv0.should.be( 9 );
+				children.length.should.be( 2 );
+				final castState = getChild( children, "CAST 78" );
+				castState.p1Inv0.should.be( 9 );
+				getChild( children, "WAIT" );
 			});
 
 			it( "emits every legal repetition count for a repeatable spell", {
@@ -187,10 +190,10 @@ class TestState extends buddy.BuddySuite {
 				];
 				final children = createState( 8, 0, 0, 0, 1, actions ).getChildStates();
 
-				children.length.should.be( 2 );
-				children[0].outputCommand().should.be( "CAST 78" );
-				children[1].outputCommand().should.be( "CAST 78 2" );
-				children[1].p1Inv0.should.be( 10 );
+				children.length.should.be( 3 );
+				getChild( children, "CAST 78" ).p1Inv0.should.be( 9 );
+				getChild( children, "CAST 78 2" ).p1Inv0.should.be( 10 );
+				getChild( children, "WAIT" );
 			});
 
 			it( "rejects a cast that would exceed the inventory limit", {
@@ -204,6 +207,83 @@ class TestState extends buddy.BuddySuite {
 			});
 
 		});
+
+		describe( "State V2 endgame", {
+
+			it( "is terminal at six potions for either player and at round 100", {
+				createFullState( [3, 0, 0, 0], 0, 5, [3, 0, 0, 0], 0, 0, [], 0 ).isTerminal().should.be( false );
+				createFullState( [3, 0, 0, 0], 0, 6, [3, 0, 0, 0], 0, 0, [], 0 ).isTerminal().should.be( true );
+				createFullState( [3, 0, 0, 0], 0, 0, [3, 0, 0, 0], 0, 6, [], 0 ).isTerminal().should.be( true );
+				createFullState( [3, 0, 0, 0], 0, 0, [3, 0, 0, 0], 0, 0, [], 99 ).isTerminal().should.be( false );
+				createFullState( [3, 0, 0, 0], 0, 0, [3, 0, 0, 0], 0, 0, [], 100 ).isTerminal().should.be( true );
+			});
+
+			it( "final score counts only tier-1 and higher inventory", {
+				final state = createFullState( [4, 3, 2, 1], 40, 0, [7, 2, 1, 3], 50, 0, [], 0 );
+
+				state.p1FinalScore().should.be( 46 );
+				state.p2FinalScore().should.be( 56 );
+			});
+
+			it( "scores a sixth brew by exact final margin including inventory bonus", {
+				final winning = brewSixthChild( 0 );
+				winning.isTerminal().should.be( true );
+				winning.p1Potions.should.be( 6 );
+				winning.round.should.be( 1 );
+				winning.score.should.be( State.ENDGAME_WIN_BONUS + 1 );
+
+				final drawn = brewSixthChild( 1 );
+				drawn.isTerminal().should.be( true );
+				drawn.score.should.be( 0.0 );
+
+				final losing = brewSixthChild( 2 );
+				losing.isTerminal().should.be( true );
+				losing.score.should.be( -State.ENDGAME_WIN_BONUS - 1 );
+			});
+
+			it( "ranks a winning sixth brew above waiting and a losing sixth brew below waiting", {
+				final winningBrew = brewSixthChild( 0 );
+				final winningWait = getChild( brewSixthState( 0 ).getChildStates(), "WAIT" );
+				( winningBrew.score > winningWait.score ).should.be( true );
+
+				final losingBrew = brewSixthChild( 2 );
+				final losingWait = getChild( brewSixthState( 2 ).getChildStates(), "WAIT" );
+				( losingBrew.score < losingWait.score ).should.be( true );
+			});
+
+			it( "round 100 is terminal and applies final inventory scoring", {
+				final state = createFullState( [1, 2, 1, 1], 10, 2, [0, 1, 0, 0], 12, 1, [], 99 );
+				state.isTerminal().should.be( false );
+
+				final child = getChild( state.getChildStates(), "WAIT" );
+				child.round.should.be( 100 );
+				child.isTerminal().should.be( true );
+				child.p1FinalScore().should.be( 14 );
+				child.p2FinalScore().should.be( 13 );
+				child.score.should.be( State.ENDGAME_WIN_BONUS + 1 );
+			});
+
+			it( "does not generate children from a terminal state", {
+				final actions = [
+					new Action( 60, Brew, -1, 0, 0, 0, 10, 0, 0, false, false )
+				];
+
+				createFullState( [2, 0, 0, 0], 10, 6, [3, 0, 0, 0], 0, 0, actions, 0 ).getChildStates().length.should.be( 0 );
+				createFullState( [2, 0, 0, 0], 10, 0, [3, 0, 0, 0], 0, 6, actions, 0 ).getChildStates().length.should.be( 0 );
+				createFullState( [2, 0, 0, 0], 10, 0, [3, 0, 0, 0], 0, 0, actions, 100 ).getChildStates().length.should.be( 0 );
+			});
+
+			it( "beam search returns a winning sixth brew and stops at terminal", {
+				final result = BeamSearch.search( brewSixthState( 0 ), 1000, Timer.stamp() + 5, 0 );
+				result.outputCommand().should.be( "BREW 60" );
+			});
+
+			it( "beam search avoids a losing sixth brew", {
+				final result = BeamSearch.search( brewSixthState( 2 ), 1000, Timer.stamp() + 5, 0 );
+				result.outputCommand().should.be( "WAIT" );
+			});
+
+		});
 	}
 
 	static function createState( inv0:Int, inv1:Int, inv2:Int, inv3:Int, spells:Int, actions:Array<Action> ):State {
@@ -212,6 +292,31 @@ class TestState extends buddy.BuddySuite {
 			0, 0, 0, 0, 0, 0, 0,
 			actions
 		);
+	}
+
+	static function createFullState(
+		p1Inv:Array<Int>, p1Score:Int, p1Potions:Int,
+		p2Inv:Array<Int>, p2Score:Int, p2Potions:Int,
+		actions:Array<Action>, round:Int
+	):State {
+		return new State(
+			p1Inv[0], p1Inv[1], p1Inv[2], p1Inv[3], p1Score, p1Potions, 0,
+			p2Inv[0], p2Inv[1], p2Inv[2], p2Inv[3], p2Score, p2Potions, 0,
+			actions,
+			0,
+			round
+		);
+	}
+
+	static function brewSixthState( p2Inv1:Int ):State {
+		final actions = [
+			new Action( 60, Brew, -1, 0, 0, 0, 10, 0, 0, false, false )
+		];
+		return createFullState( [5, 3, 2, 1], 40, 5, [6, p2Inv1, 2, 3], 50, 0, actions, 0 );
+	}
+
+	static function brewSixthChild( p2Inv1:Int ):State {
+		return getChild( brewSixthState( p2Inv1 ).getChildStates(), "BREW 60" );
 	}
 
 	static function getChild( states:Array<State>, command:String ):State {

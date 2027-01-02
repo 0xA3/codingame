@@ -21,15 +21,15 @@ class BeamSearch {
 		while( Timer.stamp() < end && loops + step < 100 ) {
 			final candidates = new MaxPriorityQueue<State>( compareStates );
 			for( state in states ) {
+				if( state.isTerminal()) continue;
+				
 				final childStates = state.getChildStates();
 				for( childState in childStates ) candidates.insert( childState );
-				// breakEnd = Timer.stamp();
-				// if( breakEnd >= end ) {
-				if( Timer.stamp() >= end ) {
-					break;
-				}
+
+				if( Timer.stamp() >= end ) break;
 			}
 			nodes += candidates.size();
+			if( candidates.isEmpty()) break;
 			
 			states.splice( 0, states.length );
 			for( i in 0...k ) {
@@ -38,7 +38,8 @@ class BeamSearch {
 				// trace( '$state score ${state.score}' );
 				states.push( state );
 			}
-			if( states[0].command.actionType == Wait ) break;
+			
+			if( states[0].isTerminal() ) break;
 			// for( state in states ) printErr( 'BeamSearch:37 ${state.toString()}' );
 			loops++;
 		}
@@ -67,5 +68,3 @@ class BeamSearch {
 		return 'depth: $loops, nodes: $nodes';
 	}
 }
-
-//

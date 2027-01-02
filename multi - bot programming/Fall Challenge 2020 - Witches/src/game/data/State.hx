@@ -4,6 +4,10 @@ using Lambda;
 
 class State {
 	
+	public static inline var END_POTIONS = 6;
+	public static inline var MAX_ROUNDS = 100;
+	static inline var ENDGAME_WIN_BONUS = 10000.0;
+	
 	static final restAction = new Action( -2, Rest );
 	static final waitAction = new Action( -1, Wait );
 
@@ -13,6 +17,7 @@ class State {
 	public final parent:State;
 	public final depth:Int;
 	public final command:Command;
+	public final round:Int;
 
 	public var score = 1.0;
 
@@ -33,7 +38,7 @@ class State {
 	final p2Spells:Int;
 
 	final actions:Array<Action>;
-	
+
 	public function new(
 		p1Inv0:Int,
 		p1Inv1:Int,
@@ -53,6 +58,7 @@ class State {
 
 		actions:Array<Action>,
 		depth = 0,
+		round = 0,
 		?command:Command,
 		?parent:State
 
@@ -73,13 +79,16 @@ class State {
 			this.p2Potions = p2Potions;
 			this.p2Spells = p2Spells;
 
-			this.command = command;
 			this.actions = actions;
 			this.depth = depth;
+			this.round = round;
+			this.command = command;
 			this.parent = parent;
 	}
 
 	public function getChildStates() {
+		if( isTerminal()) return [];
+		
 		final childStates:Array<State> = [];
 		for( inputAction in actions ) {
 			var isDoable = false;
@@ -103,13 +112,12 @@ class State {
 			restState.score = restState.calculateScore( score );
 			childStates.push( restState );
 		}
+		
+		final waitState = getWaitState();
+		waitState.score = waitState.calculateScore( score );
+		childStates.push( waitState );
 
-		if( childStates.length > 0 ) return childStates;
-		else {
-			final waitState = getWaitState();
-			waitState.score = waitState.calculateScore( score );
-			return [waitState];
-		}
+		return childStates;
 	}
 
 	function getChildState( inputAction:Action, times:Int ) {
@@ -146,6 +154,7 @@ class State {
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			childActions,
 			depth + 1,
+			round + 1,
 			Command.fromAction( inputAction ),
 			this
 		);
@@ -170,6 +179,7 @@ class State {
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			childActions,
 			depth + 1,
+			round + 1,
 			Command.fromAction( inputAction, times ),
 			this
 		);
@@ -205,6 +215,7 @@ class State {
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			childActions,
 			depth + 1,
+			round + 1,
 			Command.fromAction( inputAction ),
 			this
 		);
@@ -227,18 +238,24 @@ class State {
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			childActions,
 			depth + 1,
+			round + 1,
 			restCommand,
 			this
 		);
 	}
 
 	function calculateScore( parentScore:Float ) {
+		if( isTerminal() ) {
+			final margin = p1FinalScore() - p2FinalScore();
+
+			if( margin > 0 ) return ENDGAME_WIN_BONUS + margin;
+			if( margin < 0 ) return -ENDGAME_WIN_BONUS + margin;
+			return 0;
+		}
+
 		final stateScore = p1Score + p1Inv0 + p1Inv1 * 2 + p1Inv2 * 3 + p1Inv3 * 4 + p1Potions * 1.1 + p1Spells * 0.4;
-		// trace( 'calculateScore $p1Score + $p1Inv0 + $p1Inv1 * 2 + $p1Inv2 * 3 + $p1Inv3 * 4 + $p1Potions * 1.1 + $p1Spells * 0.4 = $stateScore' );
-		// trace( 'setScore to $parentScore * ${Math.log( 1 + stateScore )} = ${parentScore * Math.log( 1 + stateScore )}' );
 		
 		return stateScore * ( Math.pow( 0.95, depth ));
-		// return stateScore;
 	}
 
 	public function getWaitState() {
@@ -247,18 +264,19 @@ class State {
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			actions,
 			depth + 1,
+			round + 1,
 			waitCommand,
 			this
 		);
 	}
 
 	public function createRootState() {
-		
 		return new State(
 			p1Inv0, p1Inv1, p1Inv2, p1Inv3, p1Score, p1Potions, p1Spells,
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			actions,
-			0
+			0,
+			round
 		);
 	}
 
@@ -297,4 +315,13 @@ class State {
 	public function getAvailablePotions() {
 		return actions.fold(( action, sum ) -> action.actionType == Brew ? sum + 1 : sum, 0 );
 	}
+
+	public function isTerminal() {
+		return p1Potions >= END_POTIONS
+			|| p2Potions >= END_POTIONS
+			|| round >= MAX_ROUNDS;
+	}
+
+	public function p1FinalScore() return p1Score + p1Inv1 + p1Inv2 + p1Inv3;
+	public function p2FinalScore() return p2Score + p2Inv1 + p2Inv2 + p2Inv3;
 }
