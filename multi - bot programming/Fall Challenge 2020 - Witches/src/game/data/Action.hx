@@ -54,6 +54,15 @@ class Action {
 		}
 	}
 
+	public function addTax() {
+		return new Action(
+			actionId, actionType,
+			delta0, delta1, delta2, delta3,
+			price, tomeIndex, taxCount + 1,
+			castable, repeatable
+		);
+	}
+
 	inline function checkBrewable( inv0:Int, inv1:Int, inv2:Int, inv3:Int ) {
 		return inv0 + delta0 >= 0
 		&& inv1 + delta1 >= 0
@@ -67,7 +76,6 @@ class Action {
 		&& inv1 + delta1 * times >= 0
 		&& inv2 + delta2 * times >= 0
 		&& inv3 + delta3 * times >= 0
-		&& inv0 - tomeIndex * times >= 0
 		&& inventorySum( inv0, inv1, inv2, inv3 ) + inventoryChange( times ) <= MAX_INVENTORY;
 	}
 
@@ -107,7 +115,7 @@ class Action {
 	}
 
 	public function convertToCastAction() {
-		return new Action( actionId, Cast, delta0, delta1, delta2, delta3, price, tomeIndex, taxCount, true, repeatable );
+		return new Action( actionId, Cast, delta0, delta1, delta2, delta3, price, -1, 0, true, repeatable );
 	}
 
 	public function setCastable() {

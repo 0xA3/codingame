@@ -98,6 +98,12 @@ class State {
 			} while( inputAction.actionType == Cast && inputAction.repeatable && isDoable );
 		}
 		
+		if( hasExhaustedSpell()) {
+			final restState = executeRest();
+			restState.score = restState.calculateScore( score );
+			childStates.push( restState );
+		}
+
 		if( childStates.length > 0 ) return childStates;
 		else {
 			final waitState = getWaitState();
@@ -106,8 +112,7 @@ class State {
 		}
 	}
 
-	/*inline*/ function getChildState( inputAction:Action, times:Int ) {
-		
+	function getChildState( inputAction:Action, times:Int ) {
 		return switch inputAction.actionType {
 			case Brew: executeBrew( inputAction );
 			case Cast: executeCast( inputAction, times );
@@ -119,8 +124,14 @@ class State {
 
 	}
 
-	/*inline*/ function executeBrew( inputAction:Action ) {
-		
+	function hasExhaustedSpell() {
+		for( action in actions ) {
+			if( action.actionType == Cast && !action.castable ) return true;
+		}
+		return false;
+	}
+
+	function executeBrew( inputAction:Action ) {
 		final childActions = actions.filter( a -> a != inputAction );
 
 		final inv0 = p1Inv0 + inputAction.delta0;
@@ -140,16 +151,12 @@ class State {
 		);
 	}
 
-	/*inline*/ function executeCast( inputAction:Action, times:Int ) {
-		
+	inline function executeCast( inputAction:Action, times:Int ) {
 		final childActions:Array<Action> = [];
-		var hasRestAction = false;
 		for( a in actions ) {
-			if( a.actionType == Rest ) hasRestAction = true;
 			if( a != inputAction ) childActions.push( a );
 			if( a == inputAction ) childActions.push( a.setUncastable());
 		}
-		if( !hasRestAction ) childActions.push( restAction );
 
 		final inv0 = p1Inv0 + inputAction.delta0 * times;
 		final inv1 = p1Inv1 + inputAction.delta1 * times;
@@ -168,26 +175,29 @@ class State {
 		);
 	}
 
-	/*inline*/ function executeLearn( inputAction:Action ) {
+	function executeLearn( inputAction:Action ) {
 		final childActions:Array<Action> = [];
 		for( action in actions ) {
 			if( action == inputAction ) {
-				final learnedAction = inputAction.convertToCastAction();
-				// trace( 'push ${learnedAction.outputShort()}' );
-				childActions.push( learnedAction );
-			} else {
-				if( action.actionType == Learn && action.tomeIndex > inputAction.tomeIndex ) {
-					final reducedAction = action.reduceTomeIndex();
-					// trace( 'push ${reducedAction.outputShort()}' );
-					childActions.push( reducedAction );
+				childActions.push( inputAction.convertToCastAction() );
+			} else if( action.actionType == Learn ) {
+				if( action.tomeIndex < inputAction.tomeIndex ) {
+					childActions.push( action.addTax());
+				} else if( action.tomeIndex > inputAction.tomeIndex ) {
+					childActions.push( action.reduceTomeIndex());
 				} else {
-					// trace( 'push ${action.outputShort()}' );
 					childActions.push( action );
 				}
+			} else {
+				childActions.push( action );
 			}
 		}
 
-		final inv0 = p1Inv0 - inputAction.tomeIndex;
+		final inv0AfterTax = p1Inv0 - inputAction.tomeIndex;
+		final totalAfterTax = inv0AfterTax + p1Inv1 + p1Inv2 + p1Inv3;
+		final freeSpace = 10 - totalAfterTax;
+		final gained = inputAction.taxCount < freeSpace ? inputAction.taxCount : freeSpace;
+		final inv0 = inv0AfterTax + gained;
 		return new State(
 			inv0, p1Inv1, p1Inv2, p1Inv3, p1Score,
 			p1Potions,
@@ -200,7 +210,7 @@ class State {
 		);
 	}
 
-	/*inline*/ function executeRest() {
+	function executeRest() {
 		final childActions:Array<Action> = [];
 		for( action in actions )	{
 			switch action.actionType {
@@ -213,7 +223,7 @@ class State {
 		return new State(
 			p1Inv0, p1Inv1, p1Inv2, p1Inv3, p1Score,
 			p1Potions,
-			p1Spells + 1,
+			p1Spells,
 			p2Inv0, p2Inv1, p2Inv2, p2Inv3, p2Score, p2Potions, p2Spells,
 			childActions,
 			depth + 1,
@@ -222,7 +232,7 @@ class State {
 		);
 	}
 
-	/*inline*/ function calculateScore( parentScore:Float ) {
+	function calculateScore( parentScore:Float ) {
 		final stateScore = p1Score + p1Inv0 + p1Inv1 * 2 + p1Inv2 * 3 + p1Inv3 * 4 + p1Potions * 1.1 + p1Spells * 0.4;
 		// trace( 'calculateScore $p1Score + $p1Inv0 + $p1Inv1 * 2 + $p1Inv2 * 3 + $p1Inv3 * 4 + $p1Potions * 1.1 + $p1Spells * 0.4 = $stateScore' );
 		// trace( 'setScore to $parentScore * ${Math.log( 1 + stateScore )} = ${parentScore * Math.log( 1 + stateScore )}' );
