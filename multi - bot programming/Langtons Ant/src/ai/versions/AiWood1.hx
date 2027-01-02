@@ -10,7 +10,8 @@ class AiWood1 {
 	public var aiId = "AiWood1";
 
 	static inline var MAX_TREE_NODES = 100000;
-	static inline var EXPLORATION_CONSTANT = 0.7;
+	static inline var EXPLORATION_CONSTANT = 0.4;
+	static inline var REWARD_DIVISOR = 100.0;
 	static inline var CHILD_GROWTH = 4.0;
 	static inline var MAX_CHILDREN_PER_NODE = 64;
 	static inline var ENABLE_TREE_REUSE = false;
@@ -240,7 +241,7 @@ class AiWood1 {
 		chosenMark = 0;
 		turn = 0;
 		roundActive = false;
-		rewardScale = 1.0 / ( 2.0 * pathLength );
+		rewardScale = 1.0 / REWARD_DIVISOR;
 		#if cxx
 		invSqrtTable = allocFloats( MAX_TREE_NODES + 1 );
 		invSqrtTable[0] = 0.0;
@@ -314,6 +315,7 @@ class AiWood1 {
 		}
 		
 		buildCandidateScores( candidateCount );
+		evaluateTrajectoryCandidates( candidateCount );
 		sortCandidates( candidateCount );
 		totalCandidateCount = candidateCount;
 		rootCandidateCount = candidateCount > MAX_ROOT_CANDIDATES ? MAX_ROOT_CANDIDATES : candidateCount;
@@ -364,6 +366,7 @@ class AiWood1 {
 				score = simulator.simulate(
 					antStartsWithMe,
 					tempCells,
+					numberRounds,
 					opponentPad,
 					numberRounds
 				);
@@ -443,7 +446,7 @@ class AiWood1 {
 			#if cxx
 			final score = simulator.simulate( antStartsWithMe, tempCells, numberRounds, opponentPad, numberRounds );
 			#else
-			final score = simulator.simulate( antStartsWithMe, tempCells, opponentPad, numberRounds );
+			final score = simulator.simulate( antStartsWithMe, tempCells, numberRounds, opponentPad, numberRounds );
 			#end
 
 			if( score > bestScore ) {
@@ -531,7 +534,7 @@ class AiWood1 {
 	}
 	#else
 	inline function simulateWithCounts( myCount:Int, oppCount:Int ):Int {
-		return simulator.simulate( antStartsWithMe, tempCells, opponentPad, oppCount );
+		return simulator.simulate( antStartsWithMe, tempCells, myCount, opponentPad, oppCount );
 	}
 	inline function simulateTraceWithCount( myCount:Int, oppCount:Int ):Int {
 		return simulator.simulateTrace( antStartsWithMe, tempCells, myCount, opponentPad, oppCount, visitedCells );
@@ -664,6 +667,7 @@ class AiWood1 {
 		return simulator.simulate(
 			antStartsWithMe,
 			tempCells,
+			numberRounds,
 			opponentPad,
 			numberRounds
 		);
@@ -903,6 +907,30 @@ class AiWood1 {
 			}
 
 			cellScore[raw] = score + mtRandom.nextInt( 32768 );
+		}
+	}
+
+	function evaluateTrajectoryCandidates( candidateCount:Int ) {
+		final baseScore = simulateWithCounts( emittedCount, opponentCount );
+		final canDefend = opponentCount < numberRounds;
+
+		for( i in 0...candidateCount ) {
+			final raw = candidates[i];
+			final p = padIndex[raw];
+			if( traceVisit[p] <= 0 ) continue;
+
+			tempCells[emittedCount] = p;
+			final attack = simulateWithCounts( emittedCount + 1, opponentCount ) - baseScore;
+
+			var defense = 0;
+			if( canDefend ) {
+				opponentPad[opponentCount] = p;
+				defense = baseScore - simulateWithCounts( emittedCount, opponentCount + 1 );
+			}
+
+			final priority = attack + defense * 0.8;
+			final visits = traceVisit[p] > 16 ? 16 : traceVisit[p];
+			cellScore[raw] = 16777216 + visits * 65536 + int( priority * 8192.0 ) + mtRandom.nextInt( 4096 );
 		}
 	}
 

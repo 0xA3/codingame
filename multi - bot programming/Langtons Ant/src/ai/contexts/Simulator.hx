@@ -78,8 +78,7 @@ class Simulator {
 	#if cxx
 	public function simulate( antStartsWithMe:Bool, cells:cxx.CArray<Int>, cellCount:Int, opponentCells:cxx.CArray<Int>, opponentCount:Int ) {
 	#else
-	public function simulate( antStartsWithMe:Bool, cells:Array<Int>, opponentCells:Array<Int>, opponentCount:Int ) {
-		final cellCount = cells.length;
+	public function simulate( antStartsWithMe:Bool, cells:Array<Int>, cellCount:Int, opponentCells:Array<Int>, opponentCount:Int ) {
 	#end
 		var gen = generation + 3;
 		if( gen > 1000000000 ) {

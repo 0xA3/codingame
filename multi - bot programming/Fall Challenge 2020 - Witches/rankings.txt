@@ -1,0 +1,2 @@
+Date		Time	Position	Score
+2027_01_02	14:14	3750		18.47
