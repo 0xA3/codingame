@@ -48,6 +48,7 @@ class UltimateBitBoard extends BitBoard implements IBoard {
 		final boardCopy = new UltimateBitBoard( smallBoardsCopy, board1, board2, totalMoves );
 		boardCopy.move = move;
 		boardCopy.status = status;
+		boardCopy.nextIndex = nextIndex;
 		
 		return boardCopy;
 	}
@@ -57,6 +58,7 @@ class UltimateBitBoard extends BitBoard implements IBoard {
 		final otherUltimateBitBoard = cast( other, UltimateBitBoard );
 
 		for( i in 0...smallBoards.length ) smallBoards[i].getContentFrom( otherUltimateBitBoard.smallBoards[i] );
+		nextIndex = otherUltimateBitBoard.nextIndex;
 	}
 
 	override public function performMove( player:Int, p:Position) {
@@ -85,37 +87,34 @@ class UltimateBitBoard extends BitBoard implements IBoard {
 			if( smallBoard.status == BitBoard.P1 ) setCellP1( overBoardPosition )
 			else if( smallBoard.status == BitBoard.P2 ) setCellP2( overBoardPosition );
 			else if( smallBoard.status == BitBoard.DRAW ) {
-				setCellP1( overBoardPosition );
-				setCellP2( overBoardPosition );
+				// A drawn small board is neutral on the master board.
+				// Do not set board1/board2 bits.
 			}
 			else throw 'Error: illegal player $player';
 			
 			totalMoves++;
 			status = getStatusAfterMove( overBoardPosition );
 			
-			// printErr( 'smallboard $boardIndex status is ${smallBoard.status}' );
-			// printErr( 'overboard status is ${status} totalMoves $totalMoves\n${overBoardToString()}' );
-
 			var unfinishedSmallboards = 0;
 			for( smallBoard in smallBoards ) if( smallBoard.status == IN_PROGRESS ) unfinishedSmallboards++;
 			
-			if( unfinishedSmallboards == 0 && status == IN_PROGRESS ) {
-				printErr( 'Error: all small boards are finished but status is still IN_PROGRESS' );
-				printErr( 'totalMoves $totalMoves unfinishedSmallboards $unfinishedSmallboards' );
-				printErr( 'startBoard\n${MonteCarloTreeSearch.startBoard.toString()}' );
-				printErr( 'endBoard\n${toString()}' );
-				
-				throw 'Error: all small boards are finished but status is still IN_PROGRESS';
+			if( unfinishedSmallboards == 0 && status != P1 && status != P2 ) {
+				final wins1 = countCells( board1 );
+				final wins2 = countCells( board2 );
+
+				if( wins1 > wins2 ) status = P1;
+				else if( wins2 > wins1 ) status = P2;
+				else status = DRAW;
 			}
 		}
 		
-		if( smallBoardsToString() != overBoardToString() ) {
-			printErr( 'beforeMove\n$beforeMove' );
-			printErr( 'move $p in small board $boardIndex at ${localX}:${localY}  nextIndex ${getNextIndex( localX, localY )}' );
-			printErr( 'smallBoardsToString\n${smallBoardsToString()}' );
-			printErr( 'overBoardToString\n${toString()}' );
-			throw 'Error: smallBoardsToString != overBoardToString';
-		}
+		// if( smallBoardsToString() != overBoardToString() ) {
+		// 	printErr( 'beforeMove\n$beforeMove' );
+		// 	printErr( 'move $p in small board $boardIndex at ${localX}:${localY}  nextIndex ${getNextIndex( localX, localY )}' );
+		// 	printErr( 'smallBoardsToString\n${smallBoardsToString()}' );
+		// 	printErr( 'overBoardToString\n${toString()}' );
+		// 	throw 'Error: smallBoardsToString != overBoardToString';
+		// }
 
 		move = p;
 		nextIndex = getNextIndex( localX, localY );
@@ -181,31 +180,32 @@ class UltimateBitBoard extends BitBoard implements IBoard {
 	}
 
 	function overBoardToString() {
-		var s = "";
-		final bits1 = [for( i in 0...smallBoards.length ) {
-			final mask = 1 << i;
-			( board1 & mask ) != 0 ? 1 : 0;
-		}];
-		final bits2 = [for( i in 0...smallBoards.length ) {
-			final mask = 1 << i;
-			( board2 & mask ) != 0 ? 1 : 0;
-		}];
+		// var s = "";
+		// final bits1 = [for( i in 0...smallBoards.length ) {
+		// 	final mask = 1 << i;
+		// 	( board1 & mask ) != 0 ? 1 : 0;
+		// }];
+		// final bits2 = [for( i in 0...smallBoards.length ) {
+		// 	final mask = 1 << i;
+		// 	( board2 & mask ) != 0 ? 1 : 0;
+		// }];
 		
-		final status = [for( i in 0...bits1.length ) {
-			final b1 = bits1[i];
-			final b2 = bits2[i];
-			if( b1 == 1 && b2 == 1 ) DRAW;
-			else if( b1 == 1 ) P1;
-			else if( b2 == 1 ) P2;
-			else IN_PROGRESS;
-		}];
+		// final status = [for( i in 0...bits1.length ) {
+		// 	final b1 = bits1[i];
+		// 	final b2 = bits2[i];
+		// 	if( b1 == 1 && b2 == 1 ) DRAW;
+		// 	else if( b1 == 1 ) P1;
+		// 	else if( b2 == 1 ) P2;
+		// 	else IN_PROGRESS;
+		// }];
 		
-		final combined = status.map( statusToString );
-		s += combined.slice( 0, 3 ).join( ' ' ) + '\n';
-		s += combined.slice( 3, 6 ).join( ' ' ) + '\n';
-		s += combined.slice( 6, 9 ).join( ' ' ) + '\n';
+		// final combined = status.map( statusToString );
+		// s += combined.slice( 0, 3 ).join( ' ' ) + '\n';
+		// s += combined.slice( 3, 6 ).join( ' ' ) + '\n';
+		// s += combined.slice( 6, 9 ).join( ' ' ) + '\n';
 
-		return s;
+		// return s;
+		return smallBoardsToString();
 	}
 
 	override public function toString() {

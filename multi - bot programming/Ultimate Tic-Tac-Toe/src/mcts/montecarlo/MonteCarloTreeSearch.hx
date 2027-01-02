@@ -12,7 +12,7 @@ import mcts.tree.NodePool;
 
 class MonteCarloTreeSearch {
 	
-	public static inline var WIN_SCORE = 10;
+	public static inline var WIN_SCORE = 1.0;
 	
 	var rootNode:Node;
 	final nodePool:NodePool;
@@ -34,6 +34,7 @@ class MonteCarloTreeSearch {
 		this.responseTime = responseTime;
 		
 		rootNode.state.togglePlayer();
+		opponent = rootNode.state.player;
 	}
 
 	public function getNodeOfMove( p:Position ) {
@@ -41,6 +42,7 @@ class MonteCarloTreeSearch {
 		// printErr( 'getNodeOfMove $p. child moves: $childMoves' );
 
 		for( child in rootNode.children ) if( child.state.board.move == p ) {
+			nodePool.recycleChildren( rootNode, child );
 			nodePool.recycle( rootNode );
 			rootNode = child;
 			// printErr( 'new rootNode from child node ${child.id}' );
@@ -54,7 +56,7 @@ class MonteCarloTreeSearch {
 		final newNode = nodePool.get( newState );
 		newNode.state.board.performMove( opponent, p );
 		
-		nodePool.recycle( rootNode );
+		nodePool.recycleBranch( rootNode );
 		rootNode = newNode;
 		// printErr( 'get new root node ${newNode.id} player ${rootNode.state.player}' );
 
@@ -110,7 +112,7 @@ class MonteCarloTreeSearch {
 		final recycleStart = Timer.stamp();
 		
 		// recycle nodes
-		for( child in rootNode.children ) if( child != winnerNode ) nodePool.recycleBranch( child );
+		nodePool.recycleChildren( rootNode, winnerNode );
 		nodePool.recycle( rootNode );
 		rootNode = winnerNode;
 		
@@ -160,7 +162,10 @@ class MonteCarloTreeSearch {
 	}
 	
 	extern inline function uctValue( totalVisit:Int, nodeWinScore:Float, nodeVisit:Int ):Float {
-		return nodeVisit == 0 ? Integer.MAX_VALUE : nodeWinScore / nodeVisit + 1.41 * Math.sqrt( Math.log( totalVisit ) / nodeVisit );
+		if( nodeVisit == 0 ) return Integer.MAX_VALUE;
+		if( totalVisit <= 0 ) return nodeWinScore / nodeVisit;
+
+		return nodeWinScore / nodeVisit	+ 1.41 * Math.sqrt( Math.log( totalVisit ) / nodeVisit );
 	}
 
 	function expandNode( node:Node ) {
@@ -169,7 +174,7 @@ class MonteCarloTreeSearch {
 		final possibleStates = node.state.getAllPossibleStates( statePool, opponent );
 		// printErr( 'possibleStates ${possibleStates.length}: ' + [for( state in possibleStates ) state.id].join( ', ' ) );
 		for( state in possibleStates ) {
-			final newNode = nodePool.get( state );
+			final newNode = nodePool.get( state, node );
 			node.children.push( newNode );
 			nodeCount++;
 		}
@@ -181,29 +186,21 @@ class MonteCarloTreeSearch {
 	function simulateRandomPlayout( node:Node ) {
 		var boardStatus = node.state.board.status;
 		
-		if( boardStatus == opponent ) {
-			node.parent.state.winScore = Integer.MIN_VALUE;
-			return boardStatus;
-		}
+		// The game already ended on this node. Just return the result and
+		// let normal backpropagation update visits/scores along the path.
+		if( boardStatus != Board.IN_PROGRESS ) return boardStatus;
 
 		final tempState = statePool.get( node.state.player, node.state.board );
 		final tempNode = nodePool.get( tempState );
 		startBoard = node.state.board;
-		// var previousTime = 0.0;
+		
 		while( boardStatus == Board.IN_PROGRESS ) {
-			final currentTime = Timer.stamp();
-			// if( currentTime > endTime ) {
-			// 	printErr( 'break random playout ${round((currentTime - startTime ) * 1000)} (previousTime: ${round(previousTime * 1000)})' );
-			// 	break;
-			// }
-			// previousTime = currentTime - startTime;
 			tempState.togglePlayer();
 			tempState.randomPlay();
 			boardStatus = tempState.board.status;
 		}
-		// statePool.recycle( tempState );
+
 		nodePool.recycle( tempNode );
-		
 		return boardStatus;
 	}
 	

@@ -58,9 +58,7 @@ class State {
 	}
 
 	public function addScore( score:Float ) {
-		if( this.winScore != Integer.MIN_VALUE ) {
-			winScore += score;
-		}
+		winScore += score;
 	}
 
 	public function randomPlay() {

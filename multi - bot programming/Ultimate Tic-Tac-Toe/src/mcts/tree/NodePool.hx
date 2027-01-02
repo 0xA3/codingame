@@ -52,7 +52,7 @@ class NodePool {
 		statePool.recycle( node.state );
 		node.state = State.NO_STATE;
 
-		node.parent.children.remove( node );
+		if( node.parent != Node.NO_NODE ) node.parent.children.remove( node );
 
 		if( node.children.length > 0 ) for( child in node.children ) child.parent = Node.NO_NODE;
 		node.children.splice( 0, node.children.length );
@@ -74,7 +74,7 @@ class NodePool {
 		statePool.recycle( node.state );
 		node.state = State.NO_STATE;
 
-		if( depth == 0 ) node.parent.children.remove( node );
+		if( depth == 0 && node.parent != Node.NO_NODE ) node.parent.children.remove( node );
 		pool.add( node );
 
 		for( child in node.children ) {
@@ -87,5 +87,10 @@ class NodePool {
 		node.isInPool = true;
 		
 		length++;
+	}
+
+	public function recycleChildren( node:Node, ?except:Node ) {
+		final children = node.children.copy();
+		for( child in children ) if( child != except ) recycleBranch( child, 0 );
 	}
 }

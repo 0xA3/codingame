@@ -108,7 +108,15 @@ class BitBoard implements IBoard {
 		return playerAtBottomLeft;
 	}
 
-	function getValue( p:Position ) return getCell( board1, p ) == 1 ? 1 : getCell( board2, p ) == 1 ? 2 : 0;
+	function getValue( p:Position ) {
+		final isP1 = getCell( board1, p ) == 1;
+		final isP2 = getCell( board2, p ) == 1;
+
+		if( isP1 && isP2 ) return 0;
+		if( isP1 ) return 1;
+		if( isP2 ) return 2;
+		return 0;
+	}
 
 	function setCellP1( p:Position ) board1 = setCell( board1, p );
 	function setCellP2( p:Position ) board2 = setCell( board2, p );
