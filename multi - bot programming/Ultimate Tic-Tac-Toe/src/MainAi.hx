@@ -23,7 +23,7 @@ class MainAi {
 		final rootBoard1:IBoard = UltimateBitBoard.create();
 		final rootState1 = statePool.get( UltimateBitBoard.P1, rootBoard1 );
 		final rootNode1 = nodePool.get( rootState1 );
-		final mcts1 = new MonteCarloTreeSearch( rootNode1, nodePool, statePool, 0.09 );
+		final mcts1 = new MonteCarloTreeSearch( rootNode1, nodePool, statePool );
 		
 		// final ai = new AiRandom( UltimateBitBoard.P1, rootBoard1, tree1, mcts1 );
 		final ai = new Ai2( UltimateBitBoard.P1, rootBoard1, mcts1 );

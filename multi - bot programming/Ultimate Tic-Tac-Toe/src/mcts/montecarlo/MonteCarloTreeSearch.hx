@@ -17,8 +17,8 @@ class MonteCarloTreeSearch {
 	var rootNode:Node;
 	final nodePool:NodePool;
 	final statePool:StatePool;
-	final responseTime:Float;
 
+	public var responseTime = 0.07;
 	public var level = 3;
 	public var opponent:Int;
 	var nodeCount = 0;
@@ -27,18 +27,17 @@ class MonteCarloTreeSearch {
 	var startTime = 0.0;
 	var endTime = 0.0;
 
-	public function new( rootNode:Node, nodePool:NodePool, statePool:StatePool, responseTime:Float ) {
+	public function new( rootNode:Node, nodePool:NodePool, statePool:StatePool ) {
 		this.rootNode = rootNode;
 		this.nodePool = nodePool;
 		this.statePool = statePool;
-		this.responseTime = responseTime;
 		
 		rootNode.state.togglePlayer();
 		opponent = rootNode.state.player;
 	}
 
 	public function getNodeOfMove( p:Position ) {
-		final childMoves = [for( child in rootNode.children ) child.state.board.move].join(",");
+		// final childMoves = [for( child in rootNode.children ) child.state.board.move].join(",");
 		// printErr( 'getNodeOfMove $p. child moves: $childMoves' );
 
 		for( child in rootNode.children ) if( child.state.board.move == p ) {
@@ -86,7 +85,9 @@ class MonteCarloTreeSearch {
 			// if( Timer.stamp() > endTime ) printErr( 'after selectPromisingNode time ${round(( Timer.stamp() - selectStart ) * 1000 )}' );
 			// printErr( 'Phase 1 - Selection time ${int(( Timer.stamp() - startTime ) * 1000 )}' );
 			// Phase 2 - Expansion
-			if( promisingNode.state.board.status == Board.IN_PROGRESS ) expandNode( promisingNode );
+			if( promisingNode.children.length == 0 && promisingNode.state.board.status == Board.IN_PROGRESS ) {
+				expandNode( promisingNode );
+			}
 			// printErr( 'Phase 2 - Expansion time ${int(( Timer.stamp() - startTime ) * 1000 )}' );
 			// Phase 3 - Simulation
 			var nodeToExplore = promisingNode;
@@ -171,14 +172,17 @@ class MonteCarloTreeSearch {
 	function expandNode( node:Node ) {
 		// printErr( "expandNode" );
 		final opponent = node.state.getOpponent();
-		final possibleStates = node.state.getAllPossibleStates( statePool, opponent );
-		// printErr( 'possibleStates ${possibleStates.length}: ' + [for( state in possibleStates ) state.id].join( ', ' ) );
-		for( state in possibleStates ) {
+		final positions = node.state.board.getEmptyPositions();
+		
+		for( p in positions ) {
+			if( node.children.length > 0 && Timer.stamp() > endTime ) break;
+			
+			final state = statePool.get( opponent, node.state.board );
+			state.board.performMove( opponent, p );
 			final newNode = nodePool.get( state, node );
 			node.children.push( newNode );
 			nodeCount++;
 		}
-		// printErr( "end expandNode" );
 	}
 
 	public static var startBoard:IBoard;
@@ -194,10 +198,14 @@ class MonteCarloTreeSearch {
 		final tempNode = nodePool.get( tempState );
 		startBoard = node.state.board;
 		
+		var plies = 0;
 		while( boardStatus == Board.IN_PROGRESS ) {
+			if( ( plies & 7 ) == 0 && Timer.stamp() > endTime ) break;
+
 			tempState.togglePlayer();
 			tempState.randomPlay();
 			boardStatus = tempState.board.status;
+			plies++;
 		}
 
 		nodePool.recycle( tempNode );

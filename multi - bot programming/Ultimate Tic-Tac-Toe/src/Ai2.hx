@@ -44,6 +44,9 @@ class Ai2 {
 		final boardBeforeSearch = board.copy();
 		var chosen:Position = Position.NO_POSITION;
 
+		// First response has a 1000 ms limit; later turns have 100 ms.
+		mcts.responseTime = turn == 0 ? 0.85 : 0.07;
+		
 		try {
 			final resultBoard = mcts.findNextMove( player );
 			final move = resultBoard.move;
