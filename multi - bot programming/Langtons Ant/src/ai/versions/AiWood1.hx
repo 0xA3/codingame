@@ -14,8 +14,8 @@ class AiWood1 {
 	static inline var REWARD_DIVISOR = 100.0;
 	static inline var CHILD_GROWTH = 4.0;
 	static inline var MAX_CHILDREN_PER_NODE = 64;
-	static inline var ENABLE_TREE_REUSE = false;
-	static inline var MIN_REUSE_VISITS = 32;
+	static inline var ENABLE_TREE_REUSE = true;
+	static inline var MIN_REUSE_VISITS = 8;
 	static inline var MAX_ROOT_CANDIDATES = 96;
 	static inline var ROLLOUT_INFORMED_STEPS = 6;
 	static inline var EXACT_TWO_PLY_TIME = 0.22;
@@ -40,6 +40,8 @@ class AiWood1 {
 	var opponentPad:cxx.CArray<Int>;
 	var tempCells:cxx.CArray<Int>;
 	var candidates:cxx.CArray<Int>;
+	var candidatePosition:cxx.CArray<Int>;
+	var childMark:cxx.CArray<Int>;
 	var visitedCells:cxx.CArray<Int>;
 	var traceBoard:cxx.CArray<Int>;
 	var traceVisit:cxx.CArray<Int>;
@@ -56,6 +58,8 @@ class AiWood1 {
 	var opponentPad:Array<Int> = [];
 	var tempCells:Array<Int> = [];
 	var candidates:Array<Int> = [];
+	var candidatePosition:Array<Int> = [];
+	var childMark:Array<Int> = [];
 	var visitedCells:Array<Int> = [];
 	var traceBoard:Array<Int> = [];
 	var traceVisit:Array<Int> = [];
@@ -78,6 +82,7 @@ class AiWood1 {
 	var treeNextCandidate:cxx.CArray<Int>;
 	var treeUntriedCount:cxx.CArray<Int>;
 	var treeChildCount:cxx.CArray<Int>;
+	var treeChildSkip:cxx.CArray<Int>;
 	var compactParent:cxx.CArray<Int>;
 	var compactFirstChild:cxx.CArray<Int>;
 	var compactNextSibling:cxx.CArray<Int>;
@@ -89,6 +94,7 @@ class AiWood1 {
 	var compactNextCandidate:cxx.CArray<Int>;
 	var compactUntriedCount:cxx.CArray<Int>;
 	var compactChildCount:cxx.CArray<Int>;
+	var compactChildSkip:cxx.CArray<Int>;
 	var compactQueue:cxx.CArray<Int>;
 	#else
 	var treeParent:Array<Int> = [];
@@ -102,6 +108,7 @@ class AiWood1 {
 	var treeNextCandidate:Array<Int> = [];
 	var treeUntriedCount:Array<Int> = [];
 	var treeChildCount:Array<Int> = [];
+	var treeChildSkip:Array<Int> = [];
 	var compactParent:Array<Int> = [];
 	var compactFirstChild:Array<Int> = [];
 	var compactNextSibling:Array<Int> = [];
@@ -113,11 +120,13 @@ class AiWood1 {
 	var compactNextCandidate:Array<Int> = [];
 	var compactUntriedCount:Array<Int> = [];
 	var compactChildCount:Array<Int> = [];
+	var compactChildSkip:Array<Int> = [];
 	var compactQueue:Array<Int> = [];
 	#end
 
 	var treeNodeCount = 0;
 	var rewardScale = 0.0;
+	var childMarkStamp = 0;
 	var topTierCount = 0;
 	var totalCandidateCount = 0;
 	var rootCandidateCount = 0;
@@ -161,6 +170,9 @@ class AiWood1 {
 		opponentPad = allocInts( numberRounds );
 		tempCells = allocInts( numberRounds );
 		candidates = allocInts( cellCount );
+		candidatePosition = allocInts( cellCount );
+		childMark = allocInts( cellCount );
+		for( i in 0...cellCount ) childMark[i] = 0;
 		visitedCells = allocInts( pathLength + 1 );
 		traceBoard = allocInts( boardSize );
 		traceVisit = allocInts( boardSize );
@@ -177,6 +189,8 @@ class AiWood1 {
 		opponentPad = [for( i in 0...numberRounds ) 0];
 		tempCells = [for( i in 0...numberRounds ) 0];
 		candidates = [for( i in 0...cellCount ) 0];
+		candidatePosition = [for( i in 0...cellCount ) 0];
+		childMark = [for( i in 0...cellCount ) 0];
 		visitedCells = [for( i in 0...pathLength + 1 ) 0];
 		traceBoard = [for( i in 0...boardSize ) 0];
 		traceVisit = [for( i in 0...boardSize ) 0];
@@ -198,6 +212,7 @@ class AiWood1 {
 		treeNextCandidate = allocInts( MAX_TREE_NODES );
 		treeUntriedCount = allocInts( MAX_TREE_NODES );
 		treeChildCount = allocInts( MAX_TREE_NODES );
+		treeChildSkip = allocInts( MAX_TREE_NODES );
 		compactParent = allocInts( MAX_TREE_NODES );
 		compactFirstChild = allocInts( MAX_TREE_NODES );
 		compactNextSibling = allocInts( MAX_TREE_NODES );
@@ -209,6 +224,7 @@ class AiWood1 {
 		compactNextCandidate = allocInts( MAX_TREE_NODES );
 		compactUntriedCount = allocInts( MAX_TREE_NODES );
 		compactChildCount = allocInts( MAX_TREE_NODES );
+		compactChildSkip = allocInts( MAX_TREE_NODES );
 		compactQueue = allocInts( MAX_TREE_NODES );
 		#else
 		treeParent = [for( i in 0...MAX_TREE_NODES ) -1];
@@ -222,6 +238,7 @@ class AiWood1 {
 		treeNextCandidate = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeUntriedCount = [for( i in 0...MAX_TREE_NODES ) 0];
 		treeChildCount = [for( i in 0...MAX_TREE_NODES ) 0];
+		treeChildSkip = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactParent = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactFirstChild = [for( i in 0...MAX_TREE_NODES ) -1];
 		compactNextSibling = [for( i in 0...MAX_TREE_NODES ) -1];
@@ -233,12 +250,14 @@ class AiWood1 {
 		compactNextCandidate = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactUntriedCount = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactChildCount = [for( i in 0...MAX_TREE_NODES ) 0];
+		compactChildSkip = [for( i in 0...MAX_TREE_NODES ) 0];
 		compactQueue = [for( i in 0...MAX_TREE_NODES ) 0];
 		#end
 		
 		emittedCount = 0;
 		opponentCount = 0;
 		chosenMark = 0;
+		childMarkStamp = 0;
 		turn = 0;
 		roundActive = false;
 		rewardScale = 1.0 / REWARD_DIVISOR;
@@ -319,6 +338,7 @@ class AiWood1 {
 		sortCandidates( candidateCount );
 		totalCandidateCount = candidateCount;
 		rootCandidateCount = candidateCount > MAX_ROOT_CANDIDATES ? MAX_ROOT_CANDIDATES : candidateCount;
+		for( i in 0...totalCandidateCount ) candidatePosition[candidates[i]] = i;
 
 		var reused = false;
 		if( ENABLE_TREE_REUSE && treeValid && remainingPlacements > 0 && opponentRow >= 0 && opponentCount > 0 ) {
@@ -377,18 +397,22 @@ class AiWood1 {
 			} else {
 				// Expansion
 				final raw = chooseUntriedMove( node );
-				isChosen[raw] = chosenMark;
+				if( raw < 0 ) {
+					score = rollout( myCount, oppCount, isMyTurnAt( node ));
+				} else {
+					isChosen[raw] = chosenMark;
 
-				if( isMyTurnAt( node )) tempCells[myCount++] = padIndex[raw];
-				else opponentPad[oppCount++] = padIndex[raw];
+					if( isMyTurnAt( node )) tempCells[myCount++] = padIndex[raw];
+					else opponentPad[oppCount++] = padIndex[raw];
 
-				final childDepth = treeDepth[node] + 1;
-				final child = createNode( raw, node, childDepth );
+					final childDepth = treeDepth[node] + 1;
+					final child = createNode( raw, node, childDepth );
 
-				// Rollout: whose turn is it after the expanded move?
-				score = rollout( myCount, oppCount, childDepth % 2 == 0 );
+					// Rollout: whose turn is it after the expanded move?
+					score = rollout( myCount, oppCount, childDepth % 2 == 0 );
 
-				node = child;
+					node = child;
+				}
 			}
 
 			backpropagate( node, score );
@@ -416,7 +440,7 @@ class AiWood1 {
 			child = treeNextSibling[child];
 		}
 		
-		return finishMove( bestMove, true, 'turn $turn iterations $iterations rootVisits ${treeVisits[0]} bestMove $bestMove visits $bestVisits avg $bestAverage' );
+		return finishMove( bestMove, true, 'turn $turn iterations $iterations rootVisits ${treeVisits[0]} reused ${reused ? 1 : 0} bestMove $bestMove visits $bestVisits avg $bestAverage' );
 	}
 
 	function finishMove( bestMove:Int, nextTreeValid:Bool, logLine:String ):String {
@@ -562,6 +586,7 @@ class AiWood1 {
 		treeReward[0] = 0.0;
 		treeDepth[0] = 0;
 		treeChildCount[0] = 0;
+		treeChildSkip[0] = 0;
 
 		treeNextCandidate[0] = initialCandidateIndex();
 		treeUntriedCount[0] = rootCandidateCount;
@@ -687,6 +712,7 @@ class AiWood1 {
 		treeTotalScore[node] = 0;
 		treeReward[node] = 0.0;
 		treeChildCount[node] = 0;
+		treeChildSkip[node] = 0;
 		treeDepth[node] = depth;
 
 		treeNextCandidate[node] = initialCandidateIndex();
@@ -736,14 +762,43 @@ class AiWood1 {
 		final limit = node == 0 ? rootCandidateCount : totalCandidateCount;
 		var idx = treeNextCandidate[node];
 		var raw = -1;
+		var scanned = 0;
 
-		while( raw == -1 ) {
-			final candidate = candidates[idx];
+		if( treeChildSkip[node] != 0 ) {
+			childMarkStamp++;
+			if( childMarkStamp >= 1500000000 ) {
+				for( i in 0...cellCount ) childMark[i] = 0;
+				childMarkStamp = 1;
+			}
 
-			idx++;
-			if( idx >= limit ) idx = 0;
+			var child = treeFirstChild[node];
+			while( child != -1 ) {
+				childMark[treeMove[child]] = childMarkStamp;
+				child = treeNextSibling[child];
+			}
 
-			if( isChosen[candidate] != chosenMark ) raw = candidate;
+			while( raw == -1 && scanned < limit ) {
+				final candidate = candidates[idx];
+				idx++;
+				if( idx >= limit ) idx = 0;
+				scanned++;
+
+				if( isChosen[candidate] != chosenMark && childMark[candidate] != childMarkStamp ) raw = candidate;
+			}
+		} else {
+			while( raw == -1 && scanned < limit ) {
+				final candidate = candidates[idx];
+				idx++;
+				if( idx >= limit ) idx = 0;
+				scanned++;
+
+				if( isChosen[candidate] != chosenMark ) raw = candidate;
+			}
+		}
+
+		if( raw == -1 ) {
+			treeUntriedCount[node] = 0;
+			return -1;
 		}
 
 		treeNextCandidate[node] = idx;
@@ -997,6 +1052,7 @@ class AiWood1 {
 		}
 		if( nextRoot == -1 ) return false;
 		if( treeVisits[nextRoot] < MIN_REUSE_VISITS ) return false;
+		if( treeDepth[nextRoot] % 2 != 0 ) return false;
 
 		compactSubtree( nextRoot, candidateCount );
 		
@@ -1023,24 +1079,18 @@ class AiWood1 {
 			compactTotalScore[newNode] = treeTotalScore[oldNode];
 			compactReward[newNode] = treeReward[oldNode];
 			compactDepth[newNode] = relativeDepth;
-			compactChildCount[newNode] = treeChildCount[oldNode];
-			compactNextCandidate[newNode] = 0;
+			compactNextCandidate[newNode] = initialCandidateIndex();
 			compactFirstChild[newNode] = -1;
 
-			if( treeChildCount[oldNode] > 0 ) {
-				// Internal node: freeze breadth because the candidate order changed.
-				compactUntriedCount[newNode] = 0;
-			} else if( newNode == 0 ) {
-				compactUntriedCount[newNode] = rootCandidateCount;
-			} else {
-				// Leaf: no existing children, so it can safely expand in the new order.
-				final untried = candidateCount - relativeDepth;
-				compactUntriedCount[newNode] = untried > 0 ? untried : 0;
-			}
-
 			var prevNewChild = -1;
+			var keptChildren = 0;
 			var oldChild = treeFirstChild[oldNode];
 			while( oldChild != -1 ) {
+				if( newNode == 0 && candidatePosition[treeMove[oldChild]] >= rootCandidateCount ) {
+					oldChild = treeNextSibling[oldChild];
+					continue;
+				}
+
 				final newChild = qTail;
 				compactQueue[qTail] = oldChild;
 				qTail++;
@@ -1052,7 +1102,20 @@ class AiWood1 {
 				else compactNextSibling[prevNewChild] = newChild;
 
 				prevNewChild = newChild;
+				keptChildren++;
 				oldChild = treeNextSibling[oldChild];
+			}
+
+			if( newNode == 0 ) {
+				compactChildCount[newNode] = keptChildren;
+				compactChildSkip[newNode] = keptChildren > 0 ? 1 : 0;
+				final untried = rootCandidateCount - keptChildren;
+				compactUntriedCount[newNode] = untried > 0 ? untried : 0;
+			} else {
+				compactChildCount[newNode] = keptChildren;
+				compactChildSkip[newNode] = keptChildren > 0 ? 1 : 0;
+				final untried = candidateCount - relativeDepth - keptChildren;
+				compactUntriedCount[newNode] = untried > 0 ? untried : 0;
 			}
 
 			qHead++;
@@ -1106,5 +1169,9 @@ class AiWood1 {
 		final tmpChildCount = treeChildCount;
 		treeChildCount = compactChildCount;
 		compactChildCount = tmpChildCount;
+
+		final tmpChildSkip = treeChildSkip;
+		treeChildSkip = compactChildSkip;
+		compactChildSkip = tmpChildSkip;
 	}
 }
